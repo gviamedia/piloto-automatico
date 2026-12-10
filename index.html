@@ -449,6 +449,25 @@
   .peg-fila .boton { white-space:nowrap; }
   @media (max-width:520px) { .peg-largo { display:none; } .peg-corto { display:inline; } }
   @media (max-width:600px) { .vr-head, .vr-tabla li { grid-template-columns:28px 1fr 62px 62px; gap:0 6px; } .vr-h { padding:5px 2px; } .vr-h b { font-size:13px; } }
+  /* portada: botón, comparar versiones y Esencial, en orden */
+  .portada .acciones { flex-direction:column; align-items:stretch; gap:12px; max-width:460px; }
+  .portada .acciones .boton { justify-content:center; text-align:center; margin:0; }
+  .portada .ver-versiones { display:flex; align-items:center; gap:12px; width:auto; margin:0; padding:12px 14px; background:#a9ccff; border:2px solid var(--tinta); border-style:solid; border-radius:6px; box-shadow:4px 4px 0 var(--tinta); text-decoration:none; color:var(--tinta); transition:transform .15s, box-shadow .15s; }
+  .portada .ver-versiones:hover { background:#a9ccff; color:var(--tinta); transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--tinta); }
+  .vv-ico { font-size:24px; line-height:1; }
+  .vv-txt { flex:1; line-height:1.2; } .vv-txt b { display:block; font-size:16.5px; } .vv-txt small { font-size:13.5px; font-weight:500; color:#253a5c; }
+  .portada .ver-versiones .vv-ir { background:var(--tinta); color:var(--papel); border-radius:3px; padding:5px 10px; font-size:14px; font-weight:700; white-space:nowrap; }
+  .acc-pie { margin:2px 0 0; display:flex; flex-direction:column; gap:6px; font-size:14px; }
+  .acc-pie .desde { font-size:14px; }
+  .acc-es { color:var(--tinta); font-weight:650; text-decoration:underline; text-underline-offset:3px; width:fit-content; }
+  .portada .ver-versiones .vv-ico, .portada .ver-versiones .vv-txt { background:none; color:var(--tinta); padding:0; border-radius:0; font-size:inherit; }
+  .portada .ver-versiones .vv-ico { font-size:24px; }
+  .portada .ver-versiones .vv-txt small { color:#253a5c; }
+  @media (max-width:520px) {
+    .portada .ver-versiones .vv-ir { padding:6px 9px; font-size:0; } .portada .ver-versiones .vv-ir::after { content:"↓"; font-size:18px; }
+    .portada .acciones .boton { font-size:15.5px; padding-left:10px; padding-right:10px; }
+    .pruebas dt { white-space:nowrap; font-size:clamp(30px, 9vw, 44px); }
+  }
 </style>
 </head>
 <body>
@@ -474,9 +493,8 @@
         <ul class="chips"><li class="c1">+35 estilos</li><li class="c2">Windows y Mac</li><li class="c3">Se publica solo</li><li class="c4">Sin cuotas</li></ul>
         <div class="acciones">
           <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
-          <span class="desde">Sin cuotas · Tuyo para siempre · Descarga al momento</span>
-          <a class="boton-2" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">¿Solo los vídeos? Esencial · 39 €</a>
-          <a class="ver-versiones" href="#versiones">🔍 ¿Qué incluye cada versión? <span>Compáralas ↓</span></a>
+          <a class="ver-versiones" href="#versiones"><span class="vv-ico">🔍</span><span class="vv-txt"><b>¿Qué incluye cada versión?</b><small>Esencial o Completo, de un vistazo</small></span><span class="vv-ir">Compáralas ↓</span></a>
+          <p class="acc-pie"><span class="desde">Sin cuotas · Tuyo para siempre · Descarga al momento</span><a class="acc-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">¿Solo los vídeos? Esencial · 39 €</a></p>
         </div>
       </div>
       <div class="p-pruebas">
