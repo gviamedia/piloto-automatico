@@ -9,7 +9,7 @@
 <style>
   :root {
     --papel:#f4efe4; --papel2:#e9e2d2; --tinta:#17150f; --suave:#5a554b; --regla:#d2c9b5;
-    --rojo:#c8361a; --rojo2:#a82b12; --claro:#fbf7ee;
+    --rojo:#c8361a; --rojo2:#a82b12; --claro:#fbf7ee; --cta:#c6ff1a; --cta2:#b2f000;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -31,11 +31,11 @@
   .rellenar { color:var(--rojo); border-bottom:1px dashed var(--rojo); }
 
   /* botones */
-  .boton { display:inline-flex; align-items:center; gap:10px; background:var(--rojo); color:var(--claro); text-decoration:none; font-weight:650; font-size:17px; padding:16px 26px; border-radius:3px; border:2px solid var(--tinta); box-shadow:0 0 0 var(--tinta); transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+  .boton { display:inline-flex; align-items:center; gap:10px; background:var(--cta); color:var(--tinta); text-decoration:none; font-weight:650; font-size:17px; padding:16px 26px; border-radius:3px; border:2px solid var(--tinta); box-shadow:0 0 0 var(--tinta); transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
   .boton::after { content:"\2192"; transition:transform .15s ease; }
   .boton:hover { transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--tinta); }
   .boton:hover::after { transform:translateX(3px); }
-  .boton:active { transform:translate(0,0); box-shadow:0 0 0 var(--tinta); background:var(--rojo2); }
+  .boton:active { transform:translate(0,0); box-shadow:0 0 0 var(--tinta); background:var(--cta2); }
   .boton:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--rojo); outline-offset:3px; }
   .boton.tinta { background:var(--tinta); color:var(--claro); border-color:var(--tinta); }
   .boton.tinta:hover { box-shadow:5px 5px 0 var(--claro); }
@@ -315,22 +315,61 @@
   .resena .quien { display:flex; gap:12px; align-items:center; margin-top:auto; font-size:15px; }
   .resena .av { width:40px; height:40px; border-radius:50%; background:var(--tinta); color:var(--claro); display:grid; place-items:center; font-weight:700; }
   .resena .tipo { color:var(--suave); font-size:13.5px; }
-  .resena-ejemplo { position:relative; border-style:dashed; border-color:var(--regla); background:transparent; color:var(--suave); }
-  .resena-ejemplo .ej { position:absolute; top:-11px; right:14px; background:var(--claro); border:1.5px dashed var(--regla); padding:1px 8px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-  .resena-ejemplo .est { color:var(--regla); }
-  .resena-ejemplo .hueco { font-style:italic; }
-  .resena-ejemplo .raya { display:block; height:9px; border-radius:5px; background:var(--regla); opacity:.5; }
-  .resena-ejemplo .raya.corta { width:60%; }
-  .resena-ejemplo .av { background:var(--regla); }
   .resenas-vacio { grid-column:1/-1; border:2px dashed var(--regla); padding:24px; text-align:center; color:var(--suave); }
-  .vistas { margin:36px 0 0; } .vistas img { width:100%; height:auto; border:2px solid var(--tinta); display:block; }
-  .vistas figcaption { font-size:14px; color:var(--suave); margin-top:8px; }
   .cookies { position:fixed; left:16px; right:16px; bottom:118px; max-width:560px; margin:0 auto; background:var(--claro); border:2px solid var(--tinta); padding:16px; z-index:20; display:flex; flex-direction:column; gap:10px; font-size:15px; box-shadow:5px 5px 0 var(--tinta); }
   .cookies[hidden] { display:none; }
   .cookies p { margin:0; } .cookies div { display:flex; gap:10px; justify-content:flex-end; }
   .cookies button { font:inherit; font-weight:650; padding:9px 16px; border:2px solid var(--tinta); background:var(--claro); cursor:pointer; }
   .cookies #ck-si { background:var(--tinta); color:var(--claro); }
   @media (max-width:760px) { .resenas { grid-template-columns:1fr; } .sello { left:22px; } }
+  .formatos { padding:72px 0 40px; }
+  .formatos .etiqueta { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13.5px; color:var(--rojo); margin:0 0 8px; }
+  .refs { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:26px max(20px, calc((100vw - 1080px)/2)) 18px; }
+  .ref { flex:0 0 190px; aspect-ratio:9/16; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px; padding:16px; background:var(--tinta); color:var(--claro); text-decoration:none; border:2px solid var(--tinta); border-radius:10px; transition:transform .15s; }
+  .ref:hover { transform:translateY(-4px); }
+  .ref-tipo { align-self:flex-start; background:var(--rojo); font-size:12px; font-weight:700; padding:3px 8px; border-radius:3px; }
+  .ref-gancho { font-family:Georgia,serif; font-size:19px; line-height:1.25; }
+  .ref-v { margin-top:auto; font-size:30px; font-weight:750; }
+  .ref-h { font-size:14px; color:#bdb5a4; word-break:break-all; }
+  .ref-ir { font-size:12.5px; font-weight:650; border-top:1px solid #3a362c; padding-top:8px; }
+  .refs-total { font-size:20px; margin:8px 0 4px; }
+  .cinta { overflow-x:auto !important; scroll-snap-type:x proximity; scrollbar-width:thin; cursor:grab; }
+  .cinta .reel { scroll-snap-align:start; }
+  .boton-2 { display:inline-block; margin-top:12px; color:var(--tinta); font-weight:650; font-size:15.5px; padding:10px 16px; border:2px solid var(--tinta); border-radius:3px; text-decoration:none; background:transparent; }
+  .boton-2:hover { background:var(--tinta); color:var(--claro); }
+  .pegajoso small a { color:var(--tinta); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+  /* === CTA lima: el único elemento de ese color en toda la web === */
+  .boton { background:var(--cta) !important; color:var(--tinta) !important; border:2px solid var(--tinta) !important; font-weight:750; box-shadow:0 0 0 0 rgba(198,255,26,.7); animation:late 2.4s ease-out infinite; }
+  .boton:hover { box-shadow:5px 5px 0 var(--tinta) !important; animation:none; }
+  @keyframes late { 0% { box-shadow:0 0 0 0 rgba(198,255,26,.75); } 70% { box-shadow:0 0 0 14px rgba(198,255,26,0); } 100% { box-shadow:0 0 0 0 rgba(198,255,26,0); } }
+  @media (prefers-reduced-motion: reduce) { .boton { animation:none; } }
+  .pegajoso { background:var(--tinta) !important; border-top:0 !important; color:var(--claro); }
+  .pegajoso small, .pegajoso small a { color:var(--claro) !important; }
+  .boton-2.ancho-total { display:block; text-align:center; margin-top:auto; }
+  /* chips de color en la portada */
+  .chips { list-style:none; padding:0; margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .chips li { font-size:14.5px; font-weight:700; padding:6px 12px; border-radius:99px; border:2px solid var(--tinta); }
+  .chips .c1 { background:#ffd23f; } .chips .c2 { background:#7cc6fe; } .chips .c3 { background:#ff8fab; } .chips .c4 { background:#b8e0d2; }
+  .entradilla b { background:linear-gradient(transparent 60%, #ffd23f 60%); }
+  /* tarjetas de otras cuentas, de colores */
+  .formatos { background:linear-gradient(180deg,var(--papel) 0%,#efe6ff 100%); }
+  .ref { border:0 !important; box-shadow:0 10px 24px rgba(23,21,15,.18); }
+  .ref.k0 { background:#5b3df5; } .ref.k1 { background:#ff5a36; } .ref.k2 { background:#0b8f6f; }
+  .ref.k3 { background:#1d6ff2; } .ref.k4 { background:#d6246e; } .ref.k5 { background:#17150f; }
+  .ref .ref-tipo { background:rgba(255,255,255,.95) !important; color:var(--tinta); }
+  .ref .ref-h { color:rgba(255,255,255,.8) !important; }
+  .ref .ref-ir { border-top-color:rgba(255,255,255,.3) !important; }
+  .ref-v { font-size:34px !important; }
+  /* estilos */
+  .muestras { background:radial-gradient(120% 80% at 10% 0%, #2a1f5c 0%, var(--tinta) 60%) !important; }
+  .muestras h2 { background:linear-gradient(90deg,#ffd23f,#ff8fab,#7cc6fe); -webkit-background-clip:text; background-clip:text; color:transparent !important; max-width:none; }
+  .reel figcaption b { color:#ffd23f !important; }
+  /* números de la portada con color */
+  .pruebas dt { color:var(--rojo); }
+  .proceso li::before { background:#ffd23f; color:var(--tinta); border-radius:50%; width:34px; height:34px; display:grid; place-items:center; font-size:18px; border:2px solid var(--tinta); }
+  .vs-b { background:linear-gradient(135deg,#2a1f5c,#17150f) !important; }
+  .vs-b b { color:#ffd23f !important; }
+  .sello { background:#ffd23f !important; color:var(--tinta) !important; }
 </style>
 </head>
 <body>
@@ -352,18 +391,20 @@
         <h1>De una frase a un reel <em>terminado</em>… y se publica solo.</h1>
       </div>
       <div class="p-cuerpo">
-        <p class="entradilla">Escribes el tema en español. Claude Code busca fuentes, escribe el guion, pone la voz, anima, añade música y subtítulos, revisa el montaje y te entrega el vídeo listo para publicar.</p>
+        <p class="entradilla">Escribes el tema. Claude hace el guion, la voz, la animación, la música y los subtítulos. <b>Tú solo apruebas.</b></p>
+        <ul class="chips"><li class="c1">+35 estilos</li><li class="c2">Windows y Mac</li><li class="c3">Se publica solo</li><li class="c4">Sin cuotas</li></ul>
         <div class="acciones">
           <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
           <span class="desde">Sin cuotas · Tuyo para siempre · Descarga al momento</span>
+          <a class="boton-2" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">¿Solo los vídeos? Esencial · 39 €</a>
         </div>
       </div>
       <div class="p-pruebas">
         <dl class="pruebas">
-          <div><dt>1 frase</dt><dd>Es lo que escribes. El guion lo apruebas tú.</dd></div>
-          <div><dt>½ – 2 h</dt><dd>Por vídeo, según la complejidad. Claude trabaja solo; tú no tienes que estar delante.</dd></div>
+          <div><dt>1 frase</dt><dd>Es lo que escribes.</dd></div>
+          <div><dt>30 min</dt><dd>Por vídeo. Sin ti delante.</dd></div>
         </dl>
-        <p class="ficha-corta">mp4 1080 × 1920, de 20 a 70 s · Windows 10 y 11, macOS · Sin cuotas, con uso comercial</p>
+        <p class="ficha-corta">Vertical 1080 × 1920 · 20 a 70 s · Uso comercial</p>
       </div>
       <div class="escena" id="escena" aria-label="Tres fotogramas de reels hechos con la skill">
         <div class="bloque"></div>
@@ -379,37 +420,124 @@
   <section class="oferta" id="oferta">
     <div class="ancho">
       <div class="of-cab">
-        <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Primera tanda: solo 6 licencias de cada versión. Después, el precio sube.</span></div>
+        <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Solo 6 licencias por versión. Luego sube.</span></div>
       </div>
       <div class="of-pack">
         <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b><span class="of-luego">Después, 49 €</span></span><span class="of-quedan">Quedan <b id="quedan-esencial">6</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
         <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b><span class="of-luego">Después, 89 €</span></span><span class="of-quedan">Quedan <b id="quedan-completo">6</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
       </div>
       <div class="of-pie">
-        <p>Sin cuotas · Tuyo para siempre · Descarga al momento. Las licencias que quedan se actualizan a mano tras cada venta.</p>
-        <a class="boton tinta" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+        <p>Sin cuotas · Tuyo para siempre · Descarga al momento</p>
+        <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 2b. FORMATOS QUE YA FUNCIONAN: reels REALES de OTRAS cuentas (no son nuestros ni están hechos con la skill). Solo enlazamos, no alojamos sus vídeos. Datos de vidIQ a 10/12/2026. -->
+  <section class="formatos" id="formatos">
+    <div class="ancho">
+      <p class="etiqueta">Lo que ya funciona</p>
+      <h2>Formatos que ya arrasan en Instagram</h2>
+      <p class="suave">Reels reales de otras cuentas. Los mismos formatos que hace la skill. Toca uno y míralo.</p>
+    </div>
+    <div class="refs" tabindex="0" aria-label="Reels de otras cuentas, desliza para ver más">
+        <a class="ref k0" href="https://www.instagram.com/reel/Dd6ULBLCxnS/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @manicato, 21,5 M reproducciones">
+          <span class="ref-tipo">Humor en 2D</span><span class="ref-gancho">«Alguien que me explique esto»</span>
+          <span class="ref-v">▶ 21,5 M</span><span class="ref-h">@manicato</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k1" href="https://www.instagram.com/reel/DgILi-5hHuW/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @adrianvegadmente, 19,0 M reproducciones">
+          <span class="ref-tipo">Personaje 2D</span><span class="ref-gancho">«Hoy me levanté…»</span>
+          <span class="ref-v">▶ 19,0 M</span><span class="ref-h">@adrianvegadmente</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k2" href="https://www.instagram.com/reel/De0PcnxR4kF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ingenioculto, 15,1 M reproducciones">
+          <span class="ref-tipo">Explicativo 3D</span><span class="ref-gancho">«¿Por qué las escaleras tienen cepillos?»</span>
+          <span class="ref-v">▶ 15,1 M</span><span class="ref-h">@ingenioculto</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k3" href="https://www.instagram.com/reel/Df-vwOLgxC7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @elchicodatos, 11,4 M reproducciones">
+          <span class="ref-tipo">Historia 3D</span><span class="ref-gancho">«Un niño nace…»</span>
+          <span class="ref-v">▶ 11,4 M</span><span class="ref-h">@elchicodatos</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k4" href="https://www.instagram.com/reel/DgA4NKJBHfv/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentrodetodo, 11,3 M reproducciones">
+          <span class="ref-tipo">3D por dentro</span><span class="ref-gancho">«Qué pasa debajo de tu piel»</span>
+          <span class="ref-v">▶ 11,3 M</span><span class="ref-h">@pordentrodetodo</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k5" href="https://www.instagram.com/reel/Ddv_BTAmxP_/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @datosinteresantes.123, 9,3 M reproducciones">
+          <span class="ref-tipo">Personaje 3D</span><span class="ref-gancho">«No me arranques, humano»</span>
+          <span class="ref-v">▶ 9,3 M</span><span class="ref-h">@datosinteresantes.123</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k0" href="https://www.instagram.com/reel/DfMv3v4tS96/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @inframundo3d, 8,6 M reproducciones">
+          <span class="ref-tipo">Misterio en 2D</span><span class="ref-gancho">«Mi novia hacía algo muy raro»</span>
+          <span class="ref-v">▶ 8,6 M</span><span class="ref-h">@inframundo3d</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k1" href="https://www.instagram.com/reel/DfXhItrhWIa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @duocare.es, 7,3 M reproducciones">
+          <span class="ref-tipo">Explicativo 2D</span><span class="ref-gancho">«¿Por qué el técnico se esconde?»</span>
+          <span class="ref-v">▶ 7,3 M</span><span class="ref-h">@duocare.es</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k2" href="https://www.instagram.com/reel/DeYdvDKyi2i/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pinchejuan_, 4,3 M reproducciones">
+          <span class="ref-tipo">Dibujo a mano</span><span class="ref-gancho">«Listo»</span>
+          <span class="ref-v">▶ 4,3 M</span><span class="ref-h">@pinchejuan_</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k3" href="https://www.instagram.com/reel/DfADZd1CQpa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @1volt1amp, 3,8 M reproducciones">
+          <span class="ref-tipo">Explicativo 2D</span><span class="ref-gancho">«Si arrancas un coche con pinzas»</span>
+          <span class="ref-v">▶ 3,8 M</span><span class="ref-h">@1volt1amp</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k4" href="https://www.instagram.com/reel/DfBM-K6Bq1Y/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @sovera.ia, 3,3 M reproducciones">
+          <span class="ref-tipo">Infografía</span><span class="ref-gancho">«Esto vive en tu casa»</span>
+          <span class="ref-v">▶ 3,3 M</span><span class="ref-h">@sovera.ia</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k5" href="https://www.instagram.com/reel/DgklXTkAq6X/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentro.origen, 3,2 M reproducciones">
+          <span class="ref-tipo">Personaje 2D</span><span class="ref-gancho">«Tu abuela es una rareza»</span>
+          <span class="ref-v">▶ 3,2 M</span><span class="ref-h">@pordentro.origen</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k0" href="https://www.instagram.com/reel/DfVEQqcu1vD/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @dateunshort, 3,0 M reproducciones">
+          <span class="ref-tipo">Historia animada</span><span class="ref-gancho">«¿Y si todos fueran tú?»</span>
+          <span class="ref-v">▶ 3,0 M</span><span class="ref-h">@dateunshort</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k1" href="https://www.instagram.com/reel/DfxISazRMP7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @tecnologiadescubierta, 2,9 M reproducciones">
+          <span class="ref-tipo">Personaje 3D</span><span class="ref-gancho">«Empuja una pared 30 segundos»</span>
+          <span class="ref-v">▶ 2,9 M</span><span class="ref-h">@tecnologiadescubierta</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k2" href="https://www.instagram.com/reel/DfSyNKxSBKo/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ponlecontexto, 2,8 M reproducciones">
+          <span class="ref-tipo">Historia en 2D</span><span class="ref-gancho">«Se metió en la ducha de su celda…»</span>
+          <span class="ref-v">▶ 2,8 M</span><span class="ref-h">@ponlecontexto</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref k3" href="https://www.instagram.com/reel/DgIoXOfB2QF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @entre_dientes_ec, 2,8 M reproducciones">
+          <span class="ref-tipo">Collage</span><span class="ref-gancho">«Tu pareja te debe 80 millones»</span>
+          <span class="ref-v">▶ 2,8 M</span><span class="ref-h">@entre_dientes_ec</span><span class="ref-ir">Ver en Instagram ↗</span></a>
     </div>
   </section>
 
   <!-- 3. REELS DE MUESTRA: fotogramas reales renderizados por la skill (img/). Cuando haya vídeos, sustituir cada <img> por <video src="..." muted loop playsinline autoplay preload="none"></video>. -->
   <section class="muestras" id="muestras">
     <div class="ancho cab-m rv">
-      <h2>Lo que sale de una frase.</h2>
-      <p>Fotogramas de reels hechos con la skill, sin retocar. Cada estilo se elige al pedir el vídeo.</p>
+      <h2>Más de 35 estilos. Tú eliges.</h2>
+      <p>2D, 3D, dibujo, collage, datos… Fotogramas reales de la skill. Desliza →</p>
     </div>
     <div class="cinta" id="cinta">
       <div class="pista" id="pista">
-        <figure class="reel"><div class="tel"><img src="img/historia-anden.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: andén del metro"></div><figcaption><b>Historia ilustrada</b>Personajes, escenarios y giro final</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/tienda-bombilla.webp" width="540" height="960" loading="lazy" alt="Motion graphics para una tienda"></div><figcaption><b>Motion graphics</b>Tienda: el gancho en el primer segundo</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/datos-grafica.webp" width="540" height="960" loading="lazy" alt="Gráfica animada de una asesoría"></div><figcaption><b>Datos</b>Gráficas y cifras con su fuente</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt="Reel de tono lujo con fotos de producto"></div><figcaption><b>Foto de producto</b>Tono lujo para un salón</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/curiosidad.webp" width="540" height="960" loading="lazy" alt="Reel de curiosidades con tipografía grande"></div><figcaption><b>Curiosidades</b>Mitos y tópicos, en serie</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/historia-final.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: final en un restaurante"></div><figcaption><b>Historia ilustrada</b>Cierre con pregunta al espectador</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/clinica.webp" width="540" height="960" loading="lazy" alt="Reel explicativo para una clínica"></div><figcaption><b>Explicativo</b>Clínica: consejo práctico paso a paso</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/datos-ahorro.webp" width="540" height="960" loading="lazy" alt="Contador de ahorro de una asesoría"></div><figcaption><b>Datos</b>Asesoría: el dato que importa al cliente</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/animales.webp" width="540" height="960" loading="lazy" alt="Reel con animales animados en un salón"></div><figcaption><b>Personajes animados</b>Animales con su propio movimiento</figcaption></figure>
-        <figure class="reel"><div class="tel"><img src="img/historia-cocina.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: cocina de un restaurante"></div><figcaption><b>Historia ilustrada</b>Subtítulos palabra a palabra</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/historia-anden.webp" width="540" height="960" loading="lazy" alt="Reel de estilo historia ilustrada"></div><figcaption><b>Historia ilustrada</b>Personajes y giro final</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-bar3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo 3d articulado"></div><figcaption><b>3D articulado</b>Muñecos con gestos</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-pop.webp" width="540" height="960" loading="lazy" alt="Reel de estilo cómic pop"></div><figcaption><b>Cómic pop</b>Rayos y color</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/tienda-bombilla.webp" width="540" height="960" loading="lazy" alt="Reel de estilo motion graphics"></div><figcaption><b>Motion graphics</b>El gancho, al segundo</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-sitcom3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo sitcom 3d"></div><figcaption><b>Sitcom 3D</b>Escenas en casa</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-asino.webp" width="540" height="960" loading="lazy" alt="Reel de estilo así no / así sí"></div><figcaption><b>Así no / así sí</b>Comparar de un vistazo</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/datos-grafica.webp" width="540" height="960" loading="lazy" alt="Reel de estilo gráficas"></div><figcaption><b>Gráficas</b>Cifras con su fuente</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-viaje3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo viajes 3d"></div><figcaption><b>Viajes 3D</b>Ciudades del mundo</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-retro.webp" width="540" height="960" loading="lazy" alt="Reel de estilo retro"></div><figcaption><b>Retro</b>Póster vintage</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-chat.webp" width="540" height="960" loading="lazy" alt="Reel de estilo chat"></div><figcaption><b>Chat</b>Conversación de móvil</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/animales.webp" width="540" height="960" loading="lazy" alt="Reel de estilo animales"></div><figcaption><b>Animales</b>Con su propio movimiento</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-mito.webp" width="540" height="960" loading="lazy" alt="Reel de estilo mito o verdad"></div><figcaption><b>Mito o verdad</b>Desmonta tópicos</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-granja3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo granja 3d"></div><figcaption><b>Granja 3D</b>Animales en 3D</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-flat.webp" width="540" height="960" loading="lazy" alt="Reel de estilo flat"></div><figcaption><b>Flat</b>Iconos planos</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt="Reel de estilo producto"></div><figcaption><b>Producto</b>Tono lujo</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-gym3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo tutorial 3d"></div><figcaption><b>Tutorial 3D</b>El gesto, de cerca</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-gym2d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo tutorial 2d"></div><figcaption><b>Tutorial 2D</b>Paso a paso</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-collagefoto.webp" width="540" height="960" loading="lazy" alt="Reel de estilo collage"></div><figcaption><b>Collage</b>Fotos reales recortadas</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-restaurante3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo tu local en 3d"></div><figcaption><b>Tu local en 3D</b>Tu negocio, animado</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-contador.webp" width="540" height="960" loading="lazy" alt="Reel de estilo contador"></div><figcaption><b>Contador</b>Cifras que suben</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/curiosidad.webp" width="540" height="960" loading="lazy" alt="Reel de estilo curiosidades"></div><figcaption><b>Curiosidades</b>Series de mitos</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-exterior3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo 3d exterior"></div><figcaption><b>3D exterior</b>Personajes en paisajes</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-moneda.webp" width="540" height="960" loading="lazy" alt="Reel de estilo objeto héroe"></div><figcaption><b>Objeto héroe</b>Un objeto, enorme</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-tipo.webp" width="540" height="960" loading="lazy" alt="Reel de estilo tipográfico"></div><figcaption><b>Tipográfico</b>Letras que mandan</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/historia-cocina.webp" width="540" height="960" loading="lazy" alt="Reel de estilo historia en cocina"></div><figcaption><b>Historia en cocina</b>Subtítulos palabra a palabra</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-paises.webp" width="540" height="960" loading="lazy" alt="Reel de estilo países"></div><figcaption><b>Países</b>Banderas y mapas</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-gato.webp" width="540" height="960" loading="lazy" alt="Reel de estilo ilustración pastel"></div><figcaption><b>Ilustración pastel</b>Suave y limpio</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-diagrama.webp" width="540" height="960" loading="lazy" alt="Reel de estilo diagrama"></div><figcaption><b>Diagrama</b>Cómo funciona por dentro</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-playa3d.webp" width="540" height="960" loading="lazy" alt="Reel de estilo verano 3d"></div><figcaption><b>Verano 3D</b>Playa y sol</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-ticket.webp" width="540" height="960" loading="lazy" alt="Reel de estilo ticket"></div><figcaption><b>Ticket</b>Precios reales</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/clinica.webp" width="540" height="960" loading="lazy" alt="Reel de estilo explicativo"></div><figcaption><b>Explicativo</b>Consejo práctico</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-comparativa.webp" width="540" height="960" loading="lazy" alt="Reel de estilo infografía"></div><figcaption><b>Infografía</b>Antes y después</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-focos.webp" width="540" height="960" loading="lazy" alt="Reel de estilo dato en escena"></div><figcaption><b>Dato en escena</b>Focos y cifras</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-mecanica.webp" width="540" height="960" loading="lazy" alt="Reel de estilo mecánica"></div><figcaption><b>Mecánica</b>Piezas en detalle</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/datos-ahorro.webp" width="540" height="960" loading="lazy" alt="Reel de estilo ahorro"></div><figcaption><b>Ahorro</b>El dato que importa</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-calendario.webp" width="540" height="960" loading="lazy" alt="Reel de estilo fechas"></div><figcaption><b>Fechas</b>Plazos y trámites</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/e-pictos.webp" width="540" height="960" loading="lazy" alt="Reel de estilo pictogramas"></div><figcaption><b>Pictogramas</b>Hábitos y salud</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/historia-final.webp" width="540" height="960" loading="lazy" alt="Reel de estilo final con pregunta"></div><figcaption><b>Final con pregunta</b>Para que comenten</figcaption></figure>
       </div>
     </div>
     <div class="ancho">
@@ -419,7 +547,7 @@
             <video src="demo.mp4" poster="img/historia-cocina.webp" controls playsinline preload="none"></video>
           </div>
         </figure>
-        <div><h3>De la frase escrita al vídeo final.</h3><p>La frase que se escribió y el reel que salió, sin retocar. En medio, el trabajo de la skill resumido en cinco segundos.</p></div>
+        <div><h3>De la frase al vídeo.</h3><p>La frase escrita y el reel que salió. Sin retocar.</p></div>
       </div>
     </div>
   </section>
@@ -427,12 +555,12 @@
   <!-- 4. CÓMO TRABAJA -->
   <section id="como">
     <div class="ancho fila rv">
-      <header><h2>Tú decides el tema. Claude Code hace el resto.</h2><p class="suave">Todo ocurre en tu ordenador. Nada se genera sin tu visto bueno al guion.</p></header>
+      <header><h2>Tú pones el tema. Claude hace el resto.</h2><p class="suave">En tu ordenador. Nada sin tu visto bueno.</p></header>
       <ol class="proceso">
-        <li><div><b>Escribes una frase con el tema.</b><span class="suave">En español, como se lo contarías a alguien.</span></div></li>
-        <li><div><b>Eliges gancho y apruebas el guion.</b><span class="suave">Propone cuatro ganchos y un guion con fuentes. No se genera la voz hasta que das el visto bueno.</span></div></li>
-        <li><div><b>Produce y revisa el vídeo.</b><span class="suave">Voz, animación, música y subtítulos. Una revisión automática busca solapes, desincronías y planos quietos antes de entregarlo.</span></div></li>
-        <li><div><b>Recibes los archivos.</b><span class="suave">El mp4, la portada y el texto del post para Instagram y TikTok. Con Completo, además, se publica.</span></div></li>
+        <li><div><b>Escribes el tema.</b><span class="suave">Una frase, como se lo dirías a alguien.</span></div></li>
+        <li><div><b>Apruebas el guion.</b><span class="suave">Te da 4 ganchos y un guion con fuentes.</span></div></li>
+        <li><div><b>Hace y revisa el vídeo.</b><span class="suave">Voz, animación, música y subtítulos. Se revisa solo antes de entregarlo.</span></div></li>
+        <li><div><b>Listo para subir.</b><span class="suave">Vídeo, portada y texto del post. Con Completo, se publica solo.</span></div></li>
       </ol>
     </div>
   </section>
@@ -442,13 +570,13 @@
     <div class="ancho fila rv">
       <header><h2>Qué hace</h2></header>
       <dl class="ficha">
-        <div><dt>Calidad</dt><dd>Tres niveles: buena (la más rápida), mejor (la predeterminada) y máxima (más vueltas de revisión, la más lenta).</dd></div>
-        <div><dt>Estilos</dt><dd>Motion graphics 2D, ilustración, collage con fotos reales y 3D con personajes y animales.</dd></div>
+        <div><dt>Calidad</dt><dd>Tres niveles: rápida, mejor o máxima.</dd></div>
+        <div><dt>Estilos</dt><dd>Más de 35: 2D, 3D, dibujo, collage y datos.</dd></div>
         <div><dt>Tono</dt><dd>Serio, cercano, divertido, lujo o técnico.</dd></div>
-        <div><dt>Datos</dt><dd>Cada dato del guion lleva su fuente. Si no la tiene, no entra.</dd></div>
-        <div><dt>Voz</dt><dd>ElevenLabs con tu cuenta, o una voz local gratuita incluida.</dd></div>
-        <div><dt>Música</dt><dd>Generada por la skill con licencia comercial, la tuya o ninguna.</dd></div>
-        <div><dt>Subtítulos</dt><dd>Palabra a palabra, sincronizados con la voz.</dd></div>
+        <div><dt>Datos</dt><dd>Cada dato, con su fuente.</dd></div>
+        <div><dt>Voz</dt><dd>ElevenLabs o una voz gratis incluida.</dd></div>
+        <div><dt>Música</dt><dd>Propia y con uso comercial. O la tuya.</dd></div>
+        <div><dt>Subtítulos</dt><dd>Palabra a palabra.</dd></div>
       </dl>
     </div>
   </section>
@@ -459,9 +587,9 @@
       <h2>Para quién es</h2>
       <div class="dos">
         <div><h3>Encaja si tienes</h3>
-          <ul class="lista"><li>Un negocio que necesita explicar lo que hace.</li><li>Una marca personal y no quieres salir en cámara.</li><li>Una cuenta de divulgación, curiosidades o series.</li></ul></div>
+          <ul class="lista"><li>Un negocio que quiere explicarse.</li><li>Una marca personal.</li><li>Una cuenta de curiosidades o series.</li></ul></div>
         <div><h3>No encaja si buscas</h3>
-          <ul class="lista"><li>Algo gratuito: necesitas un plan de Claude.</li><li>Grabarte a ti: los vídeos son animados.</li><li>Visitas garantizadas: nadie puede garantizarlas.</li><li>Vídeos largos u horizontales: son de 20 a 70 s, verticales.</li></ul></div>
+          <ul class="lista"><li>Algo gratis: necesitas Claude de pago.</li><li>Visitas garantizadas: nadie puede darlas.</li><li>Vídeos largos u horizontales.</li></ul></div>
       </div>
     </div>
   </section>
@@ -470,39 +598,39 @@
     <div class="ancho rv">
       <header><h2>Lo que haría falta sin ella.</h2></header>
       <ol class="oficios">
-        <li><b>Redactor</b><span>Guion</span><i>½ día</i></li>
+        <li><b>Redactor</b><span>Guion</span><i>4 h</i></li>
         <li><b>Locutor</b><span>Voz</span><i>1 día</i></li>
         <li><b>Ilustrador</b><span>Dibujos</span><i>1–2 días</i></li>
         <li><b>Animador</b><span>Animación</span><i>1–3 días</i></li>
-        <li><b>Editor</b><span>Montaje y música</span><i>½ día</i></li>
+        <li><b>Editor</b><span>Montaje y música</span><i>4 h</i></li>
       </ol>
       <div class="versus">
         <div class="vs-a"><h3 class="vs-tit">Por encargo</h3>
           <ul class="vs-lineas"><li><b>5</b> personas</li><li><b>3–7</b> días</li><li><b>300–1.000 €</b> por vídeo</li></ul></div>
         <div class="vs-b"><h3 class="vs-tit">Con la skill</h3>
-          <ul class="vs-lineas"><li><b>1</b> frase</li><li><b>30 min – 2 h</b> sin ti delante</li><li><b>39 €</b> una vez</li></ul></div>
+          <ul class="vs-lineas"><li><b>1</b> frase</li><li><b>30 min</b> sin ti delante</li><li><b>39 €</b> una vez</li></ul></div>
       </div>
-      <p class="suave peq nota">Por encargo: estimación con tarifas freelance habituales en España. Con la skill: según la complejidad y el nivel de calidad.</p>
+      <p class="suave peq nota">Tarifas freelance habituales en España.</p>
     </div>
   </section>
 
   <!-- 7. REQUISITOS Y QUÉ RECIBES -->
   <section style="padding-top:0">
     <div class="ancho fila rv">
-      <header><h2>Requisitos y costes aparte</h2><p class="suave">Lo que necesitas además de la skill, y quién lo cobra.</p></header>
+      <header><h2>Qué necesitas</h2><p class="suave">Además de la skill.</p></header>
       <dl class="ficha">
-        <div><dt>Plan de Claude</dt><dd>Pro o superior, con Claude Code. Lo pagas a Anthropic, no está incluido. Para varios vídeos al día, Max.</dd></div>
-        <div><dt>Ordenador</dt><dd>Windows 10 u 11, o macOS. 8 GB de RAM (16 GB recomendados) y 3 GB de disco libre.</dd></div>
-        <div><dt>Instalación</dt><dd>De 20 a 30 minutos con la guía, sin programar.</dd></div>
-        <div><dt>Opcional</dt><dd>ElevenLabs para la voz y Gemini como revisor, con tus cuentas y a tu cargo. Sin ellos, voz local gratuita.</dd></div>
-        <div><dt>Solo Completo</dt><dd>Apps propias de Meta y Google (gratuitas, unos 60 min de configuración) y la API de Anthropic para el bot de comentarios, que se paga según uso.</dd></div>
+        <div><dt>Claude</dt><dd>Plan Pro o superior. Se paga aparte, a Anthropic.</dd></div>
+        <div><dt>Ordenador</dt><dd>Windows 10/11 o Mac. 8 GB de RAM.</dd></div>
+        <div><dt>Instalación</dt><dd>20 minutos. Sin programar.</dd></div>
+        <div><dt>Opcional</dt><dd>ElevenLabs y Gemini, con tus cuentas.</dd></div>
+        <div><dt>Solo Completo</dt><dd>Apps gratis de Meta y Google. Claude te guía. El bot usa la API de Anthropic (pago por uso).</dd></div>
       </dl>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="ancho fila rv">
-      <header><h2>Qué recibes</h2><p class="suave">Un archivo .zip que descargas desde Gumroad nada más pagar.</p></header>
+      <header><h2>Qué recibes</h2><p class="suave">Un .zip, al momento.</p></header>
       <div>
         <table class="archivos">
           <thead><tr><th>Contenido</th><th>Qué es</th></tr></thead>
@@ -523,25 +651,25 @@
   <!-- 8. PRECIOS -->
   <section id="comprar" style="padding-top:0">
     <div class="ancho rv">
-      <div class="precios-cab"><h2>Dos versiones. Sin cuotas.</h2><p class="suave">Completo hace los vídeos, los publica solo y responde comentarios. Esencial, solo los vídeos.</p></div>
+      <div class="precios-cab"><h2>Dos versiones. Sin cuotas.</h2><p class="suave">Completo: hace, publica y responde. Esencial: solo hace.</p></div>
       <div class="precios">
-        <div class="precio recomendada"><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Para hacerlos, publicarlos y atender comentarios.</p>
+        <div class="precio recomendada"><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Hace, publica y responde.</p>
           <div class="cifra">69 €</div>
-          <div class="despues">Precio de lanzamiento. Después, 89 €.</div>
-          <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo, paso a paso</li><li>Bot que responde comentarios con tu tono</li><li>Plantillas por cuenta y producción en tanda</li><li>Métricas semanales</li></ul>
+          <div class="despues">Después, 89 €.</div>
+          <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo</li><li>Bot que responde comentarios</li><li>Vídeos en tanda</li><li>Métricas semanales</li></ul>
           <a class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
-        <div class="precio"><h3>Esencial</h3><p class="suave peq para">Para hacer los vídeos.</p>
+        <div class="precio"><h3>Esencial</h3><p class="suave peq para">Solo hace los vídeos.</p>
           <div class="cifra">39 €</div>
-          <div class="despues">Precio de lanzamiento. Después, 49 €.</div>
-          <ul class="lista"><li>De una frase a un reel terminado</li><li>2D, ilustración, collage y 3D</li><li>Revisión automática y música propia</li><li>Guías de uso y por sectores</li><li>Instalación guiada en Windows y Mac</li></ul>
-          <a class="boton tinta" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
+          <div class="despues">Después, 49 €.</div>
+          <ul class="lista"><li>De una frase a un reel</li><li>Más de 35 estilos</li><li>Revisión y música propias</li><li>Guías por sectores</li><li>Windows y Mac</li></ul>
+          <a class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
       </div>
       <p class="garantia-boton">✅ Si no consigues instalarla en Windows o Mac, te devolvemos el dinero.</p>
       <!-- PRECIOS: 39 € / 69 € de lanzamiento; después 49 € / 89 €. -->
       <div class="consent"><b>Entrega inmediata y desistimiento.</b> Es contenido digital que se entrega al instante. Al comprar, aceptas expresamente que la entrega empiece de inmediato y que, una vez entregado, pierdes el derecho de desistimiento de 14 días. No afecta a tus derechos de conformidad ni a la garantía de instalación.</div>
-      <p class="suave peq pie-precio">IVA incluido. El pago se hace en Gumroad, que cobra, gestiona el IVA y te envía la factura. No vemos ni guardamos tus datos de pago. <a href="#terminos">Licencia y términos de venta</a>.</p>
+      <p class="suave peq pie-precio">IVA incluido. Pagas en Gumroad. <a href="#terminos">Licencia y términos</a>.</p>
     </div>
   </section>
 
@@ -550,24 +678,23 @@
     <div class="ancho rv">
       <div class="tres">
         <div><h3>Garantía de instalación</h3>
-          <p class="peq">Si en los 14 días siguientes a la compra no consigues instalarla siguiendo la guía, escribe a <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a> con el error. Si en 7 días no lo resolvemos, te devolvemos el importe completo.</p>
-          <p class="peq suave">La skill se entrega tal cual, sin garantía de resultados ni de visitas.</p></div>
+          <p class="peq">¿No se instala en 14 días? Escríbenos a <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a>. Si no lo arreglamos en 7 días, te devolvemos el dinero.</p>
+          <p class="peq suave">Sin garantía de visitas.</p></div>
         <div><h3>Quién la vende</h3>
           <p class="peq">GVIA Media.</p>
-          <p class="peq">Soporte por email en <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a>. Respuesta en 48 horas laborables.</p></div>
+          <p class="peq">Soporte por email. Respuesta en 48 h.</p></div>
         <div><h3>Versión</h3>
-          <p class="peq">Versión 1, publicada en diciembre de 2026, para Windows 10 y 11 y macOS.</p>
-          <p class="peq suave">Licencia de uso incluida en el .zip: uso comercial de tus vídeos, para ti y para tus clientes.</p></div>
+          <p class="peq">Versión 1, diciembre de 2026.</p>
+          <p class="peq suave">Uso comercial, para ti y tus clientes.</p></div>
       </div>
     </div>
   </section>
 
   <!-- OPINIONES: se pintan desde resenas.json (solo las que tienen texto y nombre: reseñas REALES con permiso). -->
-  <section id="resenas" style="padding-top:0">
+  <section id="resenas" style="padding-top:0" hidden>
     <div class="ancho rv">
       <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p></header>
       <div class="resenas" id="resenas-lista"></div>
-      <figure class="vistas"><img src="img/vistas-reales.webp" width="800" height="550" loading="lazy" alt="Vistas reales en Instagram de cuatro reels de nuestras cuentas @chivatonipon y @mamaestoybien: 204.136, 143.431, 93.972 y 82.256 vistas"><figcaption>Reels de nuestras cuentas, con sus vistas reales (datos de Instagram a 10/12/2026).</figcaption></figure>
     </div>
   </section>
 
@@ -576,12 +703,12 @@
     <div class="ancho fila rv">
       <header><h2>Preguntas frecuentes</h2></header>
       <div class="preguntas">
-        <details><summary>¿Necesito saber programar?</summary><p>No. Copias y pegas unas líneas de la guía de instalación y después hablas con Claude en español.</p></details>
-        <details><summary>¿Cuánto tarda un vídeo?</summary><p>Entre 30 minutos y 2 horas, según la complejidad, el nivel de calidad y tu ordenador. Claude trabaja solo: tú escribes la frase y no tienes que estar delante.</p></details>
-        <details><summary>¿Tengo que pagar algo más?</summary><p>Tu plan de Claude, Pro o superior. Opcional: ElevenLabs y Gemini. En Completo, la API de Anthropic para el bot. La skill no es una suscripción: se paga una vez.</p></details>
-        <details><summary>¿Los vídeos salen sin errores?</summary><p>No siempre. La revisión automática detecta los fallos más comunes, y si quieres cambiar un plano se lo pides y rehace solo ese. Revisa los datos antes de publicar: la responsabilidad del contenido es tuya.</p></details>
-        <details><summary>¿Puedo usarlos para mi negocio o mis clientes?</summary><p>Sí, con uso comercial y monetizado. Si usas música o voz de ElevenLabs propias, rigen sus condiciones. Si una red pide marcar el contenido hecho con IA, márcalo.</p></details>
-        <details><summary>¿Tengo derecho de desistimiento de 14 días?</summary><p>No. Es contenido digital con entrega inmediata y lo aceptas al comprar. Para cubrir ese caso existe la garantía de instalación.</p></details>
+        <details><summary>¿Necesito saber programar?</summary><p>No. Sigues la guía y hablas con Claude en español.</p></details>
+        <details><summary>¿Cuánto tarda un vídeo?</summary><p>Unos 30 minutos. Los más complejos, algo más. Claude trabaja solo.</p></details>
+        <details><summary>¿Tengo que pagar algo más?</summary><p>Tu plan de Claude (Pro o más). Lo demás es opcional. La skill se paga una vez.</p></details>
+        <details><summary>¿Los vídeos salen sin errores?</summary><p>Se revisa solo y caza los fallos típicos. ¿Quieres cambiar un plano? Lo pides y lo rehace. Revisa los datos antes de publicar.</p></details>
+        <details><summary>¿Puedo usarlos para mi negocio o mis clientes?</summary><p>Sí, también monetizados. Si una red pide marcar la IA, márcalo.</p></details>
+        <details><summary>¿Tengo derecho de desistimiento de 14 días?</summary><p>No: es digital y se entrega al momento. Para eso está la garantía de instalación.</p></details>
       </div>
     </div>
   </section>
@@ -591,14 +718,14 @@
     <div class="ancho">
       <div class="rv">
         <h2>Tu próximo reel empieza con una frase.</h2>
-        <p>Completo hace los vídeos, los publica solo y responde comentarios. Esencial, solo los vídeos. Para Windows y Mac.</p>
+        <p>Hace los vídeos. Los publica. Responde. Windows y Mac.</p>
         <div class="mini" aria-hidden="true">
           <div class="tel"><img src="img/historia-final.webp" width="540" height="960" loading="lazy" alt=""></div>
           <div class="tel"><img src="img/datos-grafica.webp" width="540" height="960" loading="lazy" alt=""></div>
           <div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt=""></div>
         </div>
       </div>
-      <a class="boton tinta" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+      <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
     </div>
   </section>
 
@@ -618,7 +745,7 @@
 <!-- Barra de compra fija (móvil y escritorio) -->
 <div class="pegajoso" id="pegajoso">
   <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
-  <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">6</b> de 6</small>
+  <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">6</b> de 6 · <a href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">o la Esencial · 39 €</a></small>
 </div>
 <div class="cookies" id="cookies" hidden>
   <p>Usamos el píxel de Meta para saber qué anuncios funcionan. ¿Lo aceptas? <a href="licencia.html">Más info</a></p>
@@ -643,28 +770,19 @@ var PIXEL = "1517382723618493";
 (function () {
   var lista = document.getElementById("resenas-lista"), media = document.getElementById("resenas-media");
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
-  function vacio() { lista.innerHTML = '<div class="resenas-vacio">Acabamos de lanzar: aún no hay valoraciones de compradores. Las primeras saldrán aquí tal cual nos lleguen.</div>'; media.textContent = ""; }
-  // Hueco «Ejemplo»: tarjeta maquetada sin texto ni nombre (nada inventado), hasta que llegue una reseña real.
-  function ejemplo(x) {
-    return '<article class="resena resena-ejemplo"><span class="ej">Ejemplo</span><div class="est" aria-hidden="true">★★★★★</div>' +
-      '<p class="hueco">Aquí irá la opinión real de un comprador.</p><span class="raya"></span><span class="raya corta"></span>' +
-      '<div class="quien"><span class="av">?</span><span><b>Nombre</b> · @cuenta' + (x && x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
-  }
+  function vacio() { var sec = document.getElementById("resenas"); if (sec) sec.hidden = true; }
   fetch("resenas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    var todas = (Array.isArray(d) ? d : d.resenas || []).filter(Boolean);
-    function real(x) { return String(x.texto || "").trim() && String(x.nombre || "").trim(); }
-    var r = todas.filter(real), huecos = todas.filter(function (x) { return !real(x); });
-    if (!todas.length) return vacio();
+    var r = (Array.isArray(d) ? d : d.resenas || []).filter(function (x) { return x && String(x.texto || "").trim() && String(x.nombre || "").trim(); });
+    if (!r.length) return vacio();
+    document.getElementById("resenas").hidden = false;
     var suma = 0;
     lista.innerHTML = r.map(function (x) {
       var e = Math.max(1, Math.min(5, Math.round(+x.estrellas || 5))); suma += e;
       return '<article class="resena"><div class="est" aria-label="' + e + ' de 5 estrellas">' + "★★★★★".slice(0, e) + '<span style="opacity:.25">' + "★★★★★".slice(e) + '</span></div>' +
         '<p>' + esc(x.texto) + '</p><div class="quien"><span class="av">' + esc(String(x.nombre).trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(x.nombre) + '</b>' +
         (x.cuenta ? ' · ' + esc(x.cuenta) : '') + (x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
-    }).join("") + huecos.map(ejemplo).join("");
-    media.textContent = r.length
-      ? "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones")
-      : "Acabamos de lanzar: aún no hay valoraciones. Las tarjetas marcadas «Ejemplo» se cambian por reseñas reales según lleguen.";
+    }).join("");
+    media.textContent = "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones");
   }).catch(vacio);
 })();
 
@@ -700,12 +818,14 @@ var PIXEL = "1517382723618493";
   document.querySelectorAll(".rv, #escena").forEach(function (el) { obs.observe(el); });
 
   var pista = document.getElementById("pista");
-  Array.prototype.slice.call(pista.children).forEach(function (f) {
-    var c = f.cloneNode(true); c.setAttribute("aria-hidden", "true");
-    c.querySelectorAll("img").forEach(function (i) { i.alt = ""; });
-    pista.appendChild(c);
-  });
-  document.getElementById("cinta").classList.add("anima");
+  // La cinta no se mueve sola: se desliza con el dedo, la rueda o arrastrando con el ratón.
+})();
+(function () {
+  var c = document.getElementById("cinta"); if (!c) return;
+  var x0 = 0, s0 = 0, abajo = false;
+  c.addEventListener("mousedown", function (e) { abajo = true; x0 = e.pageX; s0 = c.scrollLeft; c.style.cursor = "grabbing"; e.preventDefault(); });
+  window.addEventListener("mouseup", function () { abajo = false; c.style.cursor = ""; });
+  window.addEventListener("mousemove", function (e) { if (abajo) c.scrollLeft = s0 - (e.pageX - x0); });
 })();
 </script>
 </body>
