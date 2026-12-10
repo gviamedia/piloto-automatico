@@ -370,6 +370,23 @@
   .vs-b { background:linear-gradient(135deg,#2a1f5c,#17150f) !important; }
   .vs-b b { color:#ffd23f !important; }
   .sello { background:#ffd23f !important; color:var(--tinta) !important; }
+  /* portada con el anuncio */
+  .video-portada { aspect-ratio:auto !important; max-width:400px !important; }
+  .video-portada .bloque { left:12% !important; right:-6% !important; top:6% !important; bottom:-4% !important; background:linear-gradient(135deg,#ff5a36,#5b3df5) !important; border-radius:6px; }
+  .tel.tv { position:relative !important; width:100% !important; transform:rotate(-2deg); box-shadow:14px 16px 0 rgba(23,21,15,.2); }
+  .tel.tv video { display:block; }
+  .sonido { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); font:inherit; font-size:14px; font-weight:700; padding:8px 14px; border-radius:99px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); cursor:pointer; }
+  .sonido[aria-pressed="true"] { opacity:.75; }
+  @media (max-width:960px) { .video-portada { max-width:300px !important; margin:6px auto 30px !important; } }
+  @media (max-width:720px) { .portada h1 { font-size:clamp(40px,11vw,56px) !important; } }
+  /* tarjetas: solo la portada */
+  .ref { position:relative; padding:0 !important; overflow:hidden; background:#000 !important; }
+  .ref img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ref::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%); }
+  .ref .ref-tipo { position:absolute; top:10px; left:10px; z-index:1; }
+  .ref-pie { position:absolute; left:12px; right:12px; bottom:12px; z-index:1; display:flex; flex-direction:column; color:#fff; }
+  .ref .ref-v { font-size:28px !important; font-weight:800; line-height:1.1; }
+  .ref .ref-h { font-size:13px; }
 </style>
 </head>
 <body>
@@ -406,12 +423,12 @@
         </dl>
         <p class="ficha-corta">Vertical 1080 × 1920 · 20 a 70 s · Uso comercial</p>
       </div>
-      <div class="escena" id="escena" aria-label="Tres fotogramas de reels hechos con la skill">
+      <div class="escena video-portada" id="escena">
         <div class="bloque"></div>
-        <div class="tel t1"><img src="img/tienda-bombilla.webp" width="540" height="960" alt="Reel de una tienda: «Tu bombilla es una estufa», con una bombilla animada y un termómetro"></div>
-        <div class="tel t2"><img src="img/datos-ahorro.webp" width="540" height="960" alt="Reel de datos de una asesoría: contador de 1.792 € a tu favor"></div>
-        <div class="tel t3"><img src="img/historia-anden.webp" width="540" height="960" alt="Reel de historia ilustrada: un cocinero y un anciano en el andén del metro"></div>
-        <span class="rotulo">Fotogramas reales de la skill</span>
+        <div class="tel tv">
+          <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de presentación de la skill"></video>
+          <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
+        </div>
       </div>
     </div>
   </section>
@@ -441,54 +458,51 @@
       <p class="suave">Reels reales de otras cuentas. Los mismos formatos que hace la skill. Toca uno y míralo.</p>
     </div>
     <div class="refs" tabindex="0" aria-label="Reels de otras cuentas, desliza para ver más">
-        <a class="ref k0" href="https://www.instagram.com/reel/Dd6ULBLCxnS/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @manicato, 21,5 M reproducciones">
-          <span class="ref-tipo">Humor en 2D</span><span class="ref-gancho">«Alguien que me explique esto»</span>
-          <span class="ref-v">▶ 21,5 M</span><span class="ref-h">@manicato</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k1" href="https://www.instagram.com/reel/DgILi-5hHuW/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @adrianvegadmente, 19,0 M reproducciones">
-          <span class="ref-tipo">Personaje 2D</span><span class="ref-gancho">«Hoy me levanté…»</span>
-          <span class="ref-v">▶ 19,0 M</span><span class="ref-h">@adrianvegadmente</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k2" href="https://www.instagram.com/reel/De0PcnxR4kF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ingenioculto, 15,1 M reproducciones">
-          <span class="ref-tipo">Explicativo 3D</span><span class="ref-gancho">«¿Por qué las escaleras tienen cepillos?»</span>
-          <span class="ref-v">▶ 15,1 M</span><span class="ref-h">@ingenioculto</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k3" href="https://www.instagram.com/reel/Df-vwOLgxC7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @elchicodatos, 11,4 M reproducciones">
-          <span class="ref-tipo">Historia 3D</span><span class="ref-gancho">«Un niño nace…»</span>
-          <span class="ref-v">▶ 11,4 M</span><span class="ref-h">@elchicodatos</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k4" href="https://www.instagram.com/reel/DgA4NKJBHfv/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentrodetodo, 11,3 M reproducciones">
-          <span class="ref-tipo">3D por dentro</span><span class="ref-gancho">«Qué pasa debajo de tu piel»</span>
-          <span class="ref-v">▶ 11,3 M</span><span class="ref-h">@pordentrodetodo</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k5" href="https://www.instagram.com/reel/Ddv_BTAmxP_/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @datosinteresantes.123, 9,3 M reproducciones">
-          <span class="ref-tipo">Personaje 3D</span><span class="ref-gancho">«No me arranques, humano»</span>
-          <span class="ref-v">▶ 9,3 M</span><span class="ref-h">@datosinteresantes.123</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k0" href="https://www.instagram.com/reel/DfMv3v4tS96/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @inframundo3d, 8,6 M reproducciones">
-          <span class="ref-tipo">Misterio en 2D</span><span class="ref-gancho">«Mi novia hacía algo muy raro»</span>
-          <span class="ref-v">▶ 8,6 M</span><span class="ref-h">@inframundo3d</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k1" href="https://www.instagram.com/reel/DfXhItrhWIa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @duocare.es, 7,3 M reproducciones">
-          <span class="ref-tipo">Explicativo 2D</span><span class="ref-gancho">«¿Por qué el técnico se esconde?»</span>
-          <span class="ref-v">▶ 7,3 M</span><span class="ref-h">@duocare.es</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k2" href="https://www.instagram.com/reel/DeYdvDKyi2i/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pinchejuan_, 4,3 M reproducciones">
-          <span class="ref-tipo">Dibujo a mano</span><span class="ref-gancho">«Listo»</span>
-          <span class="ref-v">▶ 4,3 M</span><span class="ref-h">@pinchejuan_</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k3" href="https://www.instagram.com/reel/DfADZd1CQpa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @1volt1amp, 3,8 M reproducciones">
-          <span class="ref-tipo">Explicativo 2D</span><span class="ref-gancho">«Si arrancas un coche con pinzas»</span>
-          <span class="ref-v">▶ 3,8 M</span><span class="ref-h">@1volt1amp</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k4" href="https://www.instagram.com/reel/DfBM-K6Bq1Y/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @sovera.ia, 3,3 M reproducciones">
-          <span class="ref-tipo">Infografía</span><span class="ref-gancho">«Esto vive en tu casa»</span>
-          <span class="ref-v">▶ 3,3 M</span><span class="ref-h">@sovera.ia</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k5" href="https://www.instagram.com/reel/DgklXTkAq6X/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentro.origen, 3,2 M reproducciones">
-          <span class="ref-tipo">Personaje 2D</span><span class="ref-gancho">«Tu abuela es una rareza»</span>
-          <span class="ref-v">▶ 3,2 M</span><span class="ref-h">@pordentro.origen</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k0" href="https://www.instagram.com/reel/DfVEQqcu1vD/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @dateunshort, 3,0 M reproducciones">
-          <span class="ref-tipo">Historia animada</span><span class="ref-gancho">«¿Y si todos fueran tú?»</span>
-          <span class="ref-v">▶ 3,0 M</span><span class="ref-h">@dateunshort</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k1" href="https://www.instagram.com/reel/DfxISazRMP7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @tecnologiadescubierta, 2,9 M reproducciones">
-          <span class="ref-tipo">Personaje 3D</span><span class="ref-gancho">«Empuja una pared 30 segundos»</span>
-          <span class="ref-v">▶ 2,9 M</span><span class="ref-h">@tecnologiadescubierta</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k2" href="https://www.instagram.com/reel/DfSyNKxSBKo/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ponlecontexto, 2,8 M reproducciones">
-          <span class="ref-tipo">Historia en 2D</span><span class="ref-gancho">«Se metió en la ducha de su celda…»</span>
-          <span class="ref-v">▶ 2,8 M</span><span class="ref-h">@ponlecontexto</span><span class="ref-ir">Ver en Instagram ↗</span></a>
-        <a class="ref k3" href="https://www.instagram.com/reel/DgIoXOfB2QF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @entre_dientes_ec, 2,8 M reproducciones">
-          <span class="ref-tipo">Collage</span><span class="ref-gancho">«Tu pareja te debe 80 millones»</span>
-          <span class="ref-v">▶ 2,8 M</span><span class="ref-h">@entre_dientes_ec</span><span class="ref-ir">Ver en Instagram ↗</span></a>
+        <a class="ref" href="https://www.instagram.com/reel/Dd6ULBLCxnS/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @manicato, 21,5 M reproducciones">
+          <img src="img/ref/Dd6ULBLCxnS.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @manicato">
+          <span class="ref-tipo">Humor en 2D</span><span class="ref-pie"><span class="ref-v">▶ 21,5 M</span><span class="ref-h">@manicato</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DgILi-5hHuW/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @adrianvegadmente, 19,0 M reproducciones">
+          <img src="img/ref/DgILi-5hHuW.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @adrianvegadmente">
+          <span class="ref-tipo">Personaje 2D</span><span class="ref-pie"><span class="ref-v">▶ 19,0 M</span><span class="ref-h">@adrianvegadmente</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/De0PcnxR4kF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ingenioculto, 15,1 M reproducciones">
+          <img src="img/ref/De0PcnxR4kF.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @ingenioculto">
+          <span class="ref-tipo">Explicativo 3D</span><span class="ref-pie"><span class="ref-v">▶ 15,1 M</span><span class="ref-h">@ingenioculto</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/Df-vwOLgxC7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @elchicodatos, 11,4 M reproducciones">
+          <img src="img/ref/Df-vwOLgxC7.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @elchicodatos">
+          <span class="ref-tipo">Historia 3D</span><span class="ref-pie"><span class="ref-v">▶ 11,4 M</span><span class="ref-h">@elchicodatos</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DgA4NKJBHfv/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentrodetodo, 11,3 M reproducciones">
+          <img src="img/ref/DgA4NKJBHfv.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @pordentrodetodo">
+          <span class="ref-tipo">3D por dentro</span><span class="ref-pie"><span class="ref-v">▶ 11,3 M</span><span class="ref-h">@pordentrodetodo</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/Ddv_BTAmxP_/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @datosinteresantes.123, 9,3 M reproducciones">
+          <img src="img/ref/Ddv_BTAmxP_.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @datosinteresantes.123">
+          <span class="ref-tipo">Personaje 3D</span><span class="ref-pie"><span class="ref-v">▶ 9,3 M</span><span class="ref-h">@datosinteresantes.123</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfMv3v4tS96/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @inframundo3d, 8,6 M reproducciones">
+          <img src="img/ref/DfMv3v4tS96.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @inframundo3d">
+          <span class="ref-tipo">Misterio en 2D</span><span class="ref-pie"><span class="ref-v">▶ 8,6 M</span><span class="ref-h">@inframundo3d</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfXhItrhWIa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @duocare.es, 7,3 M reproducciones">
+          <img src="img/ref/DfXhItrhWIa.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @duocare.es">
+          <span class="ref-tipo">Explicativo 2D</span><span class="ref-pie"><span class="ref-v">▶ 7,3 M</span><span class="ref-h">@duocare.es</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfADZd1CQpa/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @1volt1amp, 3,8 M reproducciones">
+          <img src="img/ref/DfADZd1CQpa.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @1volt1amp">
+          <span class="ref-tipo">Explicativo 2D</span><span class="ref-pie"><span class="ref-v">▶ 3,8 M</span><span class="ref-h">@1volt1amp</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfBM-K6Bq1Y/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @sovera.ia, 3,3 M reproducciones">
+          <img src="img/ref/DfBM-K6Bq1Y.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @sovera.ia">
+          <span class="ref-tipo">Infografía</span><span class="ref-pie"><span class="ref-v">▶ 3,3 M</span><span class="ref-h">@sovera.ia</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DgklXTkAq6X/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @pordentro.origen, 3,2 M reproducciones">
+          <img src="img/ref/DgklXTkAq6X.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @pordentro.origen">
+          <span class="ref-tipo">Personaje 2D</span><span class="ref-pie"><span class="ref-v">▶ 3,2 M</span><span class="ref-h">@pordentro.origen</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfVEQqcu1vD/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @dateunshort, 3,0 M reproducciones">
+          <img src="img/ref/DfVEQqcu1vD.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @dateunshort">
+          <span class="ref-tipo">Historia animada</span><span class="ref-pie"><span class="ref-v">▶ 3,0 M</span><span class="ref-h">@dateunshort</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfxISazRMP7/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @tecnologiadescubierta, 2,9 M reproducciones">
+          <img src="img/ref/DfxISazRMP7.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @tecnologiadescubierta">
+          <span class="ref-tipo">Personaje 3D</span><span class="ref-pie"><span class="ref-v">▶ 2,9 M</span><span class="ref-h">@tecnologiadescubierta</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DfSyNKxSBKo/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @ponlecontexto, 2,8 M reproducciones">
+          <img src="img/ref/DfSyNKxSBKo.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @ponlecontexto">
+          <span class="ref-tipo">Historia en 2D</span><span class="ref-pie"><span class="ref-v">▶ 2,8 M</span><span class="ref-h">@ponlecontexto</span></span></a>
+        <a class="ref" href="https://www.instagram.com/reel/DgIoXOfB2QF/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel de @entre_dientes_ec, 2,8 M reproducciones">
+          <img src="img/ref/DgIoXOfB2QF.webp" width="360" height="640" loading="lazy" alt="Portada del reel de @entre_dientes_ec">
+          <span class="ref-tipo">Collage</span><span class="ref-pie"><span class="ref-v">▶ 2,8 M</span><span class="ref-h">@entre_dientes_ec</span></span></a>
     </div>
   </section>
 
@@ -738,7 +752,7 @@
     <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata y renuncia al desistimiento aceptada al comprar; garantía de instalación de 14 días; sin garantía de resultados.</p>
     <p><b>Privacidad y cookies:</b> esta página solo usa el píxel de Meta (para medir los anuncios) si lo aceptas en el aviso de cookies; si lo rechazas, no se carga nada de terceros. <a href="#" id="cookies-cambiar">Cambiar mi elección</a>. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
     <p><b>Impuestos:</b> Gumroad actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
-    <p>Las imágenes de esta página son fotogramas de vídeos hechos con la skill. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
+    <p>Los fotogramas de estilos son de vídeos hechos con la skill. Las portadas de «Formatos que ya arrasan» son de cada cuenta y enlazan a su reel en Instagram. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
   </div>
 </footer>
 
@@ -826,6 +840,13 @@ var PIXEL = "1517382723618493";
   c.addEventListener("mousedown", function (e) { abajo = true; x0 = e.pageX; s0 = c.scrollLeft; c.style.cursor = "grabbing"; e.preventDefault(); });
   window.addEventListener("mouseup", function () { abajo = false; c.style.cursor = ""; });
   window.addEventListener("mousemove", function (e) { if (abajo) c.scrollLeft = s0 - (e.pageX - x0); });
+})();
+(function () {
+  var v = document.getElementById("anuncio"), b = document.getElementById("sonido"); if (!v || !b) return;
+  b.addEventListener("click", function () {
+    v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+    b.textContent = v.muted ? "🔊 Con sonido" : "🔇 Silenciar"; b.setAttribute("aria-pressed", String(!v.muted));
+  });
 })();
 </script>
 </body>
