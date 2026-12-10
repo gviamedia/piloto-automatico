@@ -397,6 +397,11 @@
   .vs-marca { display:inline-grid; place-items:center; width:1.15em; height:1.15em; border-radius:50%; font-family:var(--sans); font-size:.75em; font-weight:800; vertical-align:.08em; margin-right:6px; }
   .vs-a .vs-marca { background:#d93a1f; color:#fff; } .vs-b .vs-marca { background:#fff; color:#0f7a49; }
   .vs-ico { display:inline-block; width:1.5em; }
+  /* la subida de precio, bien visible */
+  .of-sube { display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; align-self:flex-start; margin-top:12px; background:#ffd23f; color:var(--tinta); border:2px solid var(--tinta); border-radius:6px; padding:8px 14px; font-weight:700; font-size:18px; box-shadow:4px 4px 0 var(--tinta); }
+  .of-sube b { font-family:var(--serif); font-size:32px; font-weight:600; line-height:1; }
+  .of-sube em { font-style:normal; background:#d93a1f; color:#fff; border-radius:4px; padding:2px 8px; font-size:16px; font-weight:800; }
+  .peq-sube { margin-top:14px; font-size:16px; } .peq-sube b { font-size:26px; }
 </style>
 </head>
 <body>
@@ -450,8 +455,8 @@
         <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Solo 6 licencias por versión. Luego sube.</span></div>
       </div>
       <div class="of-pack">
-        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b><span class="of-luego">Después, 49 €</span></span><span class="of-quedan">Quedan <b id="quedan-esencial">6</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
-        <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b><span class="of-luego">Después, 89 €</span></span><span class="of-quedan">Quedan <b id="quedan-completo">6</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>49 €</b> <em>+10 €</em></span><span class="of-quedan">Quedan <b id="quedan-esencial">6</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>89 €</b> <em>+20 €</em></span><span class="of-quedan">Quedan <b id="quedan-completo">6</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
       </div>
       <div class="of-pie">
         <p>Sin cuotas · Tuyo para siempre · Descarga al momento</p>
@@ -679,13 +684,13 @@
       <div class="precios">
         <div class="precio recomendada"><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Hace, publica y responde.</p>
           <div class="cifra">69 €</div>
-          <div class="despues">Después, 89 €.</div>
+          <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>89 €</b> <em>+20 €</em></div>
           <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo</li><li>Bot que responde comentarios</li><li>Vídeos en tanda</li><li>Métricas semanales</li></ul>
           <a class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
         <div class="precio"><h3>Esencial</h3><p class="suave peq para">Solo hace los vídeos.</p>
           <div class="cifra">39 €</div>
-          <div class="despues">Después, 49 €.</div>
+          <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>49 €</b> <em>+10 €</em></div>
           <ul class="lista"><li>De una frase a un reel</li><li>Más de 35 estilos</li><li>Revisión y música propias</li><li>Guías por sectores</li><li>Windows y Mac</li></ul>
           <a class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
