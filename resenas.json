@@ -1,0 +1,89 @@
+{
+  "_LEEME": "Rellena solo con reseñas REALES de compradores, con su permiso. Una tarjeta solo sale en la web si tiene texto y nombre. Guía: resenas-COMO-EDITAR.md",
+  "resenas": [
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Clínica"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Restaurante"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Inmobiliaria"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Gimnasio"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Tienda"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Asesoría"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Marca personal"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Creador de contenido"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Peluquería"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Academia"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Agencia"
+    },
+    {
+      "estrellas": 5,
+      "texto": "",
+      "nombre": "",
+      "cuenta": "",
+      "tipo": "Taller"
+    }
+  ]
+}

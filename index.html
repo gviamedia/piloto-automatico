@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contenido en Piloto Automático · Skill para Claude Code que hace reels verticales</title>
+<meta name="description" content="Skill para Claude Code: escribe un tema y recibe un reel vertical de 20 a 70 segundos con guion con fuentes, voz, animación, música y subtítulos. Para Windows y Mac. Sin cuotas.">
+<!-- Sin fuentes ni recursos externos. Píxel de Meta solo si el visitante lo acepta (banner de cookies). -->
+<style>
+  :root {
+    --papel:#f4efe4; --papel2:#e9e2d2; --tinta:#17150f; --suave:#5a554b; --regla:#d2c9b5;
+    --rojo:#c8361a; --rojo2:#a82b12; --claro:#fbf7ee;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  p { margin:0; }
+  img { display:block; max-width:100%; }
+  .ancho { max-width:1180px; margin:0 auto; padding:0 28px; }
+  h1,h2,h3 { font-family:var(--serif); font-weight:500; margin:0; }
+  h2 { font-size:clamp(32px,4.2vw,52px); line-height:1.04; letter-spacing:-.015em; max-width:18ch; }
+  h3 { font-size:22px; line-height:1.2; }
+  .etiqueta { display:inline-block; line-height:1.3; font-size:17px; letter-spacing:.02em; color:var(--suave); font-weight:650; }
+  .suave { color:var(--suave); }
+  .peq { font-size:14.5px; line-height:1.55; }
+  .rellenar { color:var(--rojo); border-bottom:1px dashed var(--rojo); }
+
+  /* botones */
+  .boton { display:inline-flex; align-items:center; gap:10px; background:var(--rojo); color:var(--claro); text-decoration:none; font-weight:650; font-size:17px; padding:16px 26px; border-radius:3px; border:2px solid var(--tinta); box-shadow:0 0 0 var(--tinta); transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+  .boton::after { content:"\2192"; transition:transform .15s ease; }
+  .boton:hover { transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--tinta); }
+  .boton:hover::after { transform:translateX(3px); }
+  .boton:active { transform:translate(0,0); box-shadow:0 0 0 var(--tinta); background:var(--rojo2); }
+  .boton:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--rojo); outline-offset:3px; }
+  .boton.tinta { background:var(--tinta); color:var(--claro); border-color:var(--tinta); }
+  .boton.tinta:hover { box-shadow:5px 5px 0 var(--claro); }
+  .boton.claro { background:var(--claro); color:var(--tinta); }
+  .boton.claro:hover { box-shadow:5px 5px 0 var(--tinta); }
+
+  /* cabecera */
+  .cab .ancho { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:18px; padding-bottom:18px; }
+  .marca { font-family:var(--serif); font-size:20px; text-decoration:none; line-height:1.1; }
+  .marca small { display:block; font-family:var(--sans); font-size:12px; color:var(--suave); letter-spacing:.02em; }
+  .cab nav { display:flex; align-items:center; gap:26px; font-size:14.5px; }
+  .cab nav a { text-decoration:none; color:var(--suave); }
+  .cab nav a:hover { color:var(--tinta); }
+  .cab nav .comprar { color:var(--tinta); font-weight:650; border-bottom:2px solid var(--rojo); }
+
+  section { padding:96px 0; }
+  .fila { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px 64px; }
+  .fila > header p { margin-top:16px; max-width:34ch; }
+
+  /* portada */
+  .portada { padding:40px 0 88px; }
+  .portada .ancho { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); grid-template-areas:"tit esc" "cuerpo esc" "pruebas esc"; gap:0 56px; align-items:start; }
+  .p-tit { grid-area:tit; } .p-cuerpo { grid-area:cuerpo; } .p-pruebas { grid-area:pruebas; } .escena { grid-area:esc; align-self:center; }
+  .portada h1 { font-size:clamp(52px,7.6vw,108px); line-height:.94; letter-spacing:-.03em; margin:18px 0 28px; max-width:10ch; }
+  .portada h1 em { font-style:italic; text-decoration:underline; text-decoration-color:var(--rojo); text-decoration-thickness:.09em; text-underline-offset:.1em; }
+  .entradilla { font-size:20px; line-height:1.5; max-width:38ch; }
+  .acciones { margin-top:34px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; }
+  .desde { font-size:15px; color:var(--suave); }
+  .desde b { color:var(--tinta); font-family:var(--serif); font-size:22px; font-weight:500; }
+  .pruebas { display:grid; grid-template-columns:auto auto; justify-content:start; gap:0 48px; margin:44px 0 0; padding-top:20px; border-top:2px solid var(--tinta); }
+  .pruebas dt { font-family:var(--serif); font-size:clamp(46px,5vw,68px); line-height:1; letter-spacing:-.02em; font-variant-numeric:lining-nums; }
+  .pruebas dd { margin:10px 0 0; font-size:19px; color:var(--tinta); max-width:24ch; line-height:1.45; }
+  .ficha-corta { margin-top:22px; font-size:17px; color:var(--suave); }
+
+  /* teléfonos */
+  .tel { aspect-ratio:9/16; border:7px solid var(--tinta); border-radius:28px; background:var(--tinta); overflow:hidden; position:relative; }
+  .tel img, .tel video { width:100%; height:100%; object-fit:cover; border-radius:20px; }
+  .escena { position:relative; width:100%; max-width:470px; aspect-ratio:470/610; justify-self:end; }
+  .escena .bloque { position:absolute; left:16%; right:0; top:9%; bottom:6%; background:var(--rojo); }
+  .escena .tel { position:absolute; width:44%; box-shadow:10px 12px 0 rgba(23,21,15,.18); }
+  .escena .t1 { left:0; top:14%; transform:rotate(-7deg); }
+  .escena .t2 { right:0; top:3%; transform:rotate(6deg); }
+  .escena .t3 { left:28%; top:22%; width:48%; z-index:2; transform:rotate(-1deg); }
+  .escena .rotulo { position:absolute; right:3%; bottom:-1%; z-index:3; font-size:13px; color:var(--claro); background:var(--tinta); padding:6px 10px; }
+
+  /* oferta de lanzamiento: bloque rojo a todo lo ancho */
+  .oferta { background:var(--rojo); color:var(--claro); padding:72px 0 76px; }
+  .of-cab { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px 48px; align-items:end; }
+  .oferta .etiqueta { color:var(--claro); opacity:.85; }
+  .of-tit { font-family:var(--serif); font-size:clamp(32px,4.4vw,56px); line-height:1.02; letter-spacing:-.015em; display:block; margin-top:10px; max-width:16ch; }
+  .reloj { display:flex; font-variant-numeric:tabular-nums lining-nums; }
+  .reloj div { display:flex; flex-direction:column; align-items:flex-start; padding:0 20px; border-left:1px solid rgba(251,247,238,.4); }
+  .reloj div:first-child { padding-left:0; border-left:0; }
+  .reloj b { font-family:var(--serif); font-size:60px; font-weight:500; line-height:1; letter-spacing:-.02em; min-width:1.15em; }
+  .reloj span { font-size:13px; opacity:.85; margin-top:8px; }
+  .of-estado:empty { display:none; }
+  .of-estado { margin-top:28px; font-weight:650; font-size:18px; }
+  .of-pack { display:grid; grid-template-columns:1fr 1fr; margin-top:44px; border-top:2px solid var(--claro); }
+  .of-item { display:grid; gap:4px; padding:26px 32px 4px 0; text-decoration:none; color:inherit; }
+  .of-item + .of-item { border-left:1px solid rgba(251,247,238,.4); padding-left:32px; }
+  .of-item:hover .of-nom { text-decoration:underline; text-underline-offset:5px; }
+  .of-nom { font-weight:650; font-size:22px; }
+  .of-pre { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .of-pre b { font-family:var(--serif); font-weight:500; font-size:clamp(72px,8vw,112px); line-height:1; letter-spacing:-.03em; font-variant-numeric:lining-nums tabular-nums; }
+  .of-luego { font-size:24px; font-weight:600; }
+  .of-quedan { font-size:16px; margin-top:14px; }
+  .of-quedan b { font-family:var(--serif); font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; }
+  .of-barra { display:flex; gap:5px; height:10px; margin-top:8px; max-width:280px; }
+  .of-barra i { flex:1; background:rgba(251,247,238,.28); }
+  .of-barra i.on { background:var(--claro); }
+  .of-pie { display:flex; justify-content:space-between; align-items:center; gap:20px 32px; flex-wrap:wrap; margin-top:40px; font-size:14.5px; }
+  .of-pie p { max-width:56ch; opacity:.9; }
+
+  /* reels de muestra: banda de tinta con cinta en movimiento */
+  .muestras { background:var(--tinta); color:var(--claro); padding:88px 0 80px; overflow:hidden; }
+  .muestras h2 { color:var(--claro); }
+  .muestras .cab-m { display:flex; justify-content:space-between; align-items:end; gap:20px 40px; flex-wrap:wrap; margin-bottom:48px; }
+  .muestras .cab-m p { max-width:40ch; color:#bdb5a4; }
+  .cinta { overflow:hidden; }
+  .pista { display:flex; gap:28px; width:max-content; padding:4px 28px 8px; }
+  .cinta.anima .pista { animation:desliza 70s linear infinite; }
+  .cinta.anima:hover .pista { animation-play-state:paused; }
+  @keyframes desliza { to { transform:translateX(-50%); } }
+  .reel { width:220px; flex:none; margin:0; }
+  .reel .tel { border-color:#2d2a22; }
+  .reel figcaption { margin-top:14px; font-size:14px; line-height:1.4; color:#bdb5a4; }
+  .reel figcaption b { display:block; color:var(--claro); font-weight:650; font-size:15px; }
+  .demo-fila { display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px 40px; align-items:center; margin-top:64px; padding-top:40px; border-top:1px solid #3a362c; }
+  .demo-fila .tel { border-color:#2d2a22; display:grid; place-items:center; }
+  .demo-fila .tel img { position:absolute; inset:0; opacity:.45; }
+  .demo-fila .tel span { position:relative; font-size:12.5px; line-height:1.35; text-align:center; padding:8px 10px; margin:0 8px; background:var(--tinta); }
+  .demo-fila h3 { font-size:28px; }
+  .demo-fila p { margin-top:10px; color:#bdb5a4; max-width:46ch; }
+  figure { margin:0; }
+
+  /* cómo trabaja */
+  .proceso { list-style:none; margin:0; padding:0; border-top:2px solid var(--tinta); counter-reset:p; }
+  .proceso li { display:grid; grid-template-columns:48px minmax(0,1fr); gap:0 12px; padding:20px 0; border-bottom:1px solid var(--regla); counter-increment:p; }
+  .proceso li::before { content:counter(p); font-family:var(--serif); font-size:20px; color:var(--rojo); line-height:1.3; }
+  .proceso b { display:block; font-weight:650; font-size:18px; }
+
+  /* fichas y tablas */
+  .ficha { margin:0; border-top:2px solid var(--tinta); }
+  .ficha div { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,8fr); gap:4px 24px; padding:15px 0; border-bottom:1px solid var(--regla); }
+  .ficha dt { font-weight:650; font-size:19px; }
+  .ficha dd { margin:0; color:var(--suave); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  th, td { text-align:left; vertical-align:top; padding:14px 16px 14px 0; border-bottom:1px solid var(--regla); }
+  thead th { border-bottom:2px solid var(--tinta); font-size:13px; color:var(--suave); font-weight:650; }
+  tbody th { font-weight:650; }
+  .col-nuestra { background:var(--tinta); color:var(--claro); padding-left:16px; }
+  thead .col-nuestra { color:var(--claro); border-bottom-color:var(--tinta); }
+  .mono { font-family:var(--mono); font-size:14px; }
+
+  /* para quién */
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; margin-top:36px; }
+  .dos h3 { font-size:26px; padding-bottom:12px; border-bottom:2px solid var(--tinta); }
+  .lista { list-style:none; margin:0; padding:0; }
+  .lista li { padding:12px 0; border-bottom:1px solid var(--regla); }
+  .nota { margin-top:22px; }
+
+  /* precios */
+  .precios-cab { display:flex; justify-content:space-between; align-items:end; gap:16px 40px; flex-wrap:wrap; margin-bottom:36px; }
+  .precios { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--tinta); }
+  .precio { padding:34px 34px 36px; display:flex; flex-direction:column; }
+  .precio + .precio { background:var(--tinta); color:var(--claro); }
+  .precio + .precio .suave, .precio + .precio .despues { color:#bdb5a4; }
+  .precio + .precio .lista li { border-color:#3a362c; }
+  .precio + .precio .lista { border-color:#3a362c; }
+  .precio h3 { font-size:30px; }
+  .precio .para { margin-top:4px; }
+  .cifra { font-family:var(--serif); font-size:clamp(84px,9vw,120px); line-height:.9; margin-top:24px; letter-spacing:-.03em; font-variant-numeric:lining-nums; }
+  .despues { font-size:20px; font-weight:600; color:var(--tinta); margin-top:10px; }
+  .precio .lista { margin:24px 0 30px; border-top:1px solid var(--regla); font-size:15.5px; }
+  .precio .lista li { padding:10px 0; }
+  .precio .boton { margin-top:auto; justify-content:center; }
+  .consent { border:2px solid var(--tinta); border-top:0; padding:18px 34px; font-size:14px; line-height:1.55; background:var(--papel2); }
+  .consent b { font-weight:650; }
+  .pie-precio { margin-top:16px; }
+
+  /* confianza */
+  .tres { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 44px; border-top:2px solid var(--tinta); }
+  .tres > div { padding-top:20px; }
+  .tres h3 { font-size:26px; margin-bottom:10px; }
+  .tres p + p { margin-top:8px; }
+  .opiniones { border:1px dashed var(--suave); padding:22px 24px; margin-top:52px; }
+
+  /* preguntas */
+  details { border-bottom:1px solid var(--regla); }
+  .preguntas { border-top:2px solid var(--tinta); }
+  summary { cursor:pointer; list-style:none; padding:18px 36px 18px 0; font-weight:650; position:relative; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:4px; top:12px; font-family:var(--serif); font-size:26px; font-weight:400; color:var(--rojo); transition:transform .2s ease; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { padding:0 0 20px; color:var(--suave); max-width:62ch; }
+
+  /* cierre */
+  .cierre { background:var(--rojo); color:var(--claro); padding:96px 0; }
+  .cierre .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px 56px; }
+  .cierre h2 { color:var(--claro); font-size:clamp(40px,6vw,84px); line-height:.98; max-width:13ch; }
+  .cierre p { margin-top:18px; max-width:46ch; opacity:.92; font-size:18px; }
+  .cierre .mini { display:flex; gap:12px; margin-top:34px; }
+  .cierre .mini .tel { width:92px; border-width:4px; border-radius:16px; }
+  .cierre .mini .tel img { border-radius:11px; }
+
+  footer { padding:36px 0 56px; font-size:13.5px; color:var(--suave); line-height:1.6; }
+  footer p { margin:0 0 8px; max-width:92ch; }
+  footer b { color:var(--tinta); font-weight:650; }
+
+  .pegajoso { position:fixed; left:0; right:0; bottom:0; background:var(--papel); border-top:2px solid var(--tinta); padding:10px 16px; display:none; justify-content:space-between; align-items:center; gap:12px; z-index:10; }
+  .pegajoso .boton { padding:11px 18px; font-size:15px; }
+  .pegajoso .boton:hover { transform:none; box-shadow:none; }
+  .pegajoso small { font-size:14px; font-weight:650; }
+
+  /* aparición al hacer scroll (solo con JS y sin reducir movimiento) */
+  .js .rv { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .js .rv.visto { opacity:1; transform:none; }
+  .js .escena .tel { transition:transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s ease; }
+  .js .escena:not(.visto) .t1 { transform:rotate(-2deg) translateY(30px); opacity:0; }
+  .js .escena:not(.visto) .t2 { transform:rotate(2deg) translateY(30px); opacity:0; }
+  .js .escena:not(.visto) .t3 { transform:translateY(40px); opacity:0; }
+  .js .escena .t2 { transition-delay:.12s; }
+  .js .escena .t3 { transition-delay:.24s; }
+
+  @media (max-width:960px) {
+    .fila, .portada .ancho, .of-cab, .cierre .ancho { grid-template-columns:1fr; }
+    .portada .ancho { grid-template-areas:"tit" "esc" "cuerpo" "pruebas"; }
+    .escena { justify-self:center; margin:4px 0 36px; }
+    .tres { grid-template-columns:1fr; }
+    .tres > div { padding:20px 0; border-bottom:1px solid var(--regla); }
+  }
+  @media (max-width:720px) {
+    body { font-size:16.5px; }
+    .ancho { padding:0 20px; }
+    .cab nav a:not(.comprar) { display:none; }
+    section { padding:64px 0; }
+    .portada { padding:20px 0 64px; }
+    .portada h1 { font-size:clamp(46px,13.2vw,64px); margin:14px 0 20px; }
+    .entradilla { font-size:18px; }
+    .pruebas { gap:0 28px; }
+    .pruebas dt { font-size:44px; }
+    .escena { max-width:330px; margin:0 0 28px; }
+    .oferta { padding:56px 0 60px; }
+    .reloj div { padding:0 14px; }
+    .reloj b { font-size:44px; }
+    .of-pack, .precios, .dos { grid-template-columns:1fr; }
+    .of-item { padding:22px 0 18px; }
+    .of-item + .of-item { border-left:0; border-top:1px solid rgba(251,247,238,.4); padding-left:0; }
+    .of-pie .boton { width:100%; justify-content:center; }
+    .muestras { padding:64px 0 60px; }
+    .reel { width:168px; }
+    .pista { gap:18px; padding:4px 20px 8px; }
+    .demo-fila { grid-template-columns:120px minmax(0,1fr); gap:20px; }
+    .demo-fila h3 { font-size:22px; }
+    .precio { padding:28px 22px 30px; }
+    .consent { padding:16px 22px; }
+    .dos > div + div { margin-top:40px; }
+    .ficha div { grid-template-columns:1fr; }
+    .tabla-scroll { overflow-x:auto; }
+    table { min-width:540px; }
+    table.archivos { min-width:0; }
+    .archivos th { padding-right:12px; }
+    .cierre { padding:64px 0; }
+    .cierre .boton { width:100%; justify-content:center; }
+    .pegajoso { display:flex; }
+    footer { padding-bottom:110px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .boton, .boton::after, summary::after { transition:none; }
+    .boton:hover { transform:none; }
+    .cinta { overflow-x:auto; scroll-snap-type:x mandatory; }
+    .reel { scroll-snap-align:start; }
+  }
+  .oficios { list-style:none; padding:0; margin:28px 0 0; display:grid; grid-template-columns:repeat(5,1fr); border-top:2px solid var(--tinta); }
+  .oficios li { padding:18px 14px 20px 0; border-right:1px solid var(--regla); display:flex; flex-direction:column; gap:4px; }
+  .oficios li + li { padding-left:14px; } .oficios li:last-child { border-right:0; }
+  .oficios b { font-family:var(--serif); font-size:24px; font-weight:500; }
+  .oficios span { color:var(--tinta); font-size:18px; }
+  .oficios i { font-style:normal; font-family:var(--serif); font-size:30px; margin-top:10px; font-variant-numeric:lining-nums; }
+  .versus { display:grid; grid-template-columns:1fr 1fr; margin-top:36px; }
+  .versus > div { padding:28px; }
+  .vs-a { background:var(--papel2); color:var(--suave); }
+  .vs-b { background:var(--tinta); color:var(--claro); } .vs-b .etiqueta { color:var(--claro); opacity:.75; }
+  .vs-b b { color:var(--claro); }
+  .vs-cifras { display:flex; gap:22px; flex-wrap:wrap; margin-top:14px; }
+  .vs-cifras div { display:flex; flex-direction:column; }
+  .vs-cifras b { white-space:nowrap; font-family:var(--serif); font-size:40px; font-weight:500; line-height:1; letter-spacing:-.02em; }
+  .vs-cifras span { font-size:13px; margin-top:6px; opacity:.8; }
+  @media (max-width:760px) { .oficios { grid-template-columns:1fr 1fr; } .oficios li { border-right:0; border-bottom:1px solid var(--regla); padding-left:0 !important; } .versus { grid-template-columns:1fr; } .vs-cifras b { font-size:36px; } }
+  .vs-tit { font-size:clamp(30px,3.6vw,44px); line-height:1.05; padding-bottom:14px; border-bottom:1px solid currentColor; }
+  .vs-a .vs-tit { color:var(--tinta); } .vs-b .vs-tit { color:var(--claro); }
+  .vs-cifras { margin-top:22px; }
+  .vs-lineas { list-style:none; padding:0; margin:22px 0 0; }
+  .vs-lineas li { font-family:var(--serif); font-size:clamp(26px,2.8vw,36px); line-height:1.15; padding:10px 0; border-bottom:1px solid rgba(127,127,127,.25); }
+  .vs-lineas li:last-child { border-bottom:0; }
+  .vs-lineas b { font-weight:600; }
+  .of-quedan { font-size:20px !important; } .of-quedan b { font-size:30px !important; }
+  /* barra fija siempre visible */
+  .pegajoso { display:flex !important; flex-direction:column; align-items:stretch; gap:4px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--papel); border-top:2px solid var(--tinta); }
+  .pegajoso .boton { justify-content:center; font-size:17px; padding:14px 18px; width:100%; max-width:560px; margin:0 auto; }
+  .pegajoso small { text-align:center; font-size:13.5px; font-weight:600; }
+  body { padding-bottom:104px; }
+  .bajo-boton { text-align:center; font-size:14px; margin:10px 0 0; opacity:.85; }
+  .garantia-boton { text-align:center; font-weight:650; margin:18px 0 0; }
+  .precio.recomendada { position:relative; background:var(--tinta); color:var(--claro); }
+  .precio.recomendada .suave, .precio.recomendada .despues { color:#bdb5a4; }
+  .precio.recomendada .lista, .precio.recomendada .lista li { border-color:#3a362c; }
+  .precio.recomendada + .precio { background:transparent; color:var(--tinta); }
+  .precio.recomendada + .precio .suave { color:var(--suave); } .precio.recomendada + .precio .despues { color:var(--tinta); }
+  .precio.recomendada + .precio .lista, .precio.recomendada + .precio .lista li { border-color:var(--regla); }
+  .sello { position:absolute; top:-14px; left:34px; background:var(--rojo); color:var(--claro); font-weight:700; font-size:14px; letter-spacing:.04em; padding:5px 12px; border:2px solid var(--tinta); }
+  .resenas { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; }
+  .resena { border:2px solid var(--tinta); background:var(--claro); padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .resena .est { color:var(--rojo); font-size:20px; letter-spacing:2px; }
+  .resena p { margin:0; }
+  .resena .quien { display:flex; gap:12px; align-items:center; margin-top:auto; font-size:15px; }
+  .resena .av { width:40px; height:40px; border-radius:50%; background:var(--tinta); color:var(--claro); display:grid; place-items:center; font-weight:700; }
+  .resena .tipo { color:var(--suave); font-size:13.5px; }
+  .resenas-vacio { grid-column:1/-1; border:2px dashed var(--regla); padding:24px; text-align:center; color:var(--suave); }
+  .vistas { margin:36px 0 0; } .vistas img { width:100%; height:auto; border:2px solid var(--tinta); display:block; }
+  .vistas figcaption { font-size:14px; color:var(--suave); margin-top:8px; }
+  .cookies { position:fixed; left:16px; right:16px; bottom:118px; max-width:560px; margin:0 auto; background:var(--claro); border:2px solid var(--tinta); padding:16px; z-index:20; display:flex; flex-direction:column; gap:10px; font-size:15px; box-shadow:5px 5px 0 var(--tinta); }
+  .cookies[hidden] { display:none; }
+  .cookies p { margin:0; } .cookies div { display:flex; gap:10px; justify-content:flex-end; }
+  .cookies button { font:inherit; font-weight:650; padding:9px 16px; border:2px solid var(--tinta); background:var(--claro); cursor:pointer; }
+  .cookies #ck-si { background:var(--tinta); color:var(--claro); }
+  @media (max-width:760px) { .resenas { grid-template-columns:1fr; } .sello { left:22px; } }
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <div class="ancho">
+    <a class="marca" href="#">Contenido en Piloto Automático<small>por GVIA Media</small></a>
+    <nav aria-label="Secciones"><a href="#muestras">Reels</a><a href="#como">Cómo trabaja</a><a href="#preguntas">Preguntas</a><a class="comprar" href="#comprar">Precios</a></nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. PORTADA -->
+  <section class="portada">
+    <div class="ancho">
+      <div class="p-tit">
+        <span class="etiqueta">Skill para Claude Code · versión 1, diciembre de 2026</span>
+        <h1>De una frase a un reel <em>terminado</em>… y se publica solo.</h1>
+      </div>
+      <div class="p-cuerpo">
+        <p class="entradilla">Escribes el tema en español. Claude Code busca fuentes, escribe el guion, pone la voz, anima, añade música y subtítulos, revisa el montaje y te entrega el vídeo listo para publicar.</p>
+        <div class="acciones">
+          <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+          <span class="desde">Sin cuotas · Tuyo para siempre · Descarga al momento</span>
+        </div>
+      </div>
+      <div class="p-pruebas">
+        <dl class="pruebas">
+          <div><dt>1 frase</dt><dd>Es lo que escribes. El guion lo apruebas tú.</dd></div>
+          <div><dt>½ – 2 h</dt><dd>Por vídeo, según la complejidad. Claude trabaja solo; tú no tienes que estar delante.</dd></div>
+        </dl>
+        <p class="ficha-corta">mp4 1080 × 1920, de 20 a 70 s · Windows 10 y 11, macOS · Sin cuotas, con uso comercial</p>
+      </div>
+      <div class="escena" id="escena" aria-label="Tres fotogramas de reels hechos con la skill">
+        <div class="bloque"></div>
+        <div class="tel t1"><img src="img/tienda-bombilla.webp" width="540" height="960" alt="Reel de una tienda: «Tu bombilla es una estufa», con una bombilla animada y un termómetro"></div>
+        <div class="tel t2"><img src="img/datos-ahorro.webp" width="540" height="960" alt="Reel de datos de una asesoría: contador de 1.792 € a tu favor"></div>
+        <div class="tel t3"><img src="img/historia-anden.webp" width="540" height="960" alt="Reel de historia ilustrada: un cocinero y un anciano en el andén del metro"></div>
+        <span class="rotulo">Fotogramas reales de la skill</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRECIO DE LANZAMIENTO: primera tanda de 6 por versión. Tras cada venta, baja QUEDAN (abajo, en el script) con el número REAL. Al llegar a 0, sube el precio en Gumroad a 49/89 y cambia aquí los precios. -->
+  <section class="oferta" id="oferta">
+    <div class="ancho">
+      <div class="of-cab">
+        <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Primera tanda: solo 6 licencias de cada versión. Después, el precio sube.</span></div>
+      </div>
+      <div class="of-pack">
+        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b><span class="of-luego">Después, 49 €</span></span><span class="of-quedan">Quedan <b id="quedan-esencial">6</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b><span class="of-luego">Después, 89 €</span></span><span class="of-quedan">Quedan <b id="quedan-completo">6</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
+      </div>
+      <div class="of-pie">
+        <p>Sin cuotas · Tuyo para siempre · Descarga al momento. Las licencias que quedan se actualizan a mano tras cada venta.</p>
+        <a class="boton tinta" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. REELS DE MUESTRA: fotogramas reales renderizados por la skill (img/). Cuando haya vídeos, sustituir cada <img> por <video src="..." muted loop playsinline autoplay preload="none"></video>. -->
+  <section class="muestras" id="muestras">
+    <div class="ancho cab-m rv">
+      <h2>Lo que sale de una frase.</h2>
+      <p>Fotogramas de reels hechos con la skill, sin retocar. Cada estilo se elige al pedir el vídeo.</p>
+    </div>
+    <div class="cinta" id="cinta">
+      <div class="pista" id="pista">
+        <figure class="reel"><div class="tel"><img src="img/historia-anden.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: andén del metro"></div><figcaption><b>Historia ilustrada</b>Personajes, escenarios y giro final</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/tienda-bombilla.webp" width="540" height="960" loading="lazy" alt="Motion graphics para una tienda"></div><figcaption><b>Motion graphics</b>Tienda: el gancho en el primer segundo</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/datos-grafica.webp" width="540" height="960" loading="lazy" alt="Gráfica animada de una asesoría"></div><figcaption><b>Datos</b>Gráficas y cifras con su fuente</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt="Reel de tono lujo con fotos de producto"></div><figcaption><b>Foto de producto</b>Tono lujo para un salón</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/curiosidad.webp" width="540" height="960" loading="lazy" alt="Reel de curiosidades con tipografía grande"></div><figcaption><b>Curiosidades</b>Mitos y tópicos, en serie</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/historia-final.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: final en un restaurante"></div><figcaption><b>Historia ilustrada</b>Cierre con pregunta al espectador</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/clinica.webp" width="540" height="960" loading="lazy" alt="Reel explicativo para una clínica"></div><figcaption><b>Explicativo</b>Clínica: consejo práctico paso a paso</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/datos-ahorro.webp" width="540" height="960" loading="lazy" alt="Contador de ahorro de una asesoría"></div><figcaption><b>Datos</b>Asesoría: el dato que importa al cliente</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/animales.webp" width="540" height="960" loading="lazy" alt="Reel con animales animados en un salón"></div><figcaption><b>Personajes animados</b>Animales con su propio movimiento</figcaption></figure>
+        <figure class="reel"><div class="tel"><img src="img/historia-cocina.webp" width="540" height="960" loading="lazy" alt="Historia ilustrada: cocina de un restaurante"></div><figcaption><b>Historia ilustrada</b>Subtítulos palabra a palabra</figcaption></figure>
+      </div>
+    </div>
+    <div class="ancho">
+      <div class="demo-fila rv">
+        <figure>
+          <div class="tel" id="demo">
+            <video src="demo.mp4" poster="img/historia-cocina.webp" controls playsinline preload="none"></video>
+          </div>
+        </figure>
+        <div><h3>De la frase escrita al vídeo final.</h3><p>La frase que se escribió y el reel que salió, sin retocar. En medio, el trabajo de la skill resumido en cinco segundos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CÓMO TRABAJA -->
+  <section id="como">
+    <div class="ancho fila rv">
+      <header><h2>Tú decides el tema. Claude Code hace el resto.</h2><p class="suave">Todo ocurre en tu ordenador. Nada se genera sin tu visto bueno al guion.</p></header>
+      <ol class="proceso">
+        <li><div><b>Escribes una frase con el tema.</b><span class="suave">En español, como se lo contarías a alguien.</span></div></li>
+        <li><div><b>Eliges gancho y apruebas el guion.</b><span class="suave">Propone cuatro ganchos y un guion con fuentes. No se genera la voz hasta que das el visto bueno.</span></div></li>
+        <li><div><b>Produce y revisa el vídeo.</b><span class="suave">Voz, animación, música y subtítulos. Una revisión automática busca solapes, desincronías y planos quietos antes de entregarlo.</span></div></li>
+        <li><div><b>Recibes los archivos.</b><span class="suave">El mp4, la portada y el texto del post para Instagram y TikTok. Con Completo, además, se publica.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. QUÉ HACE -->
+  <section style="padding-top:0">
+    <div class="ancho fila rv">
+      <header><h2>Qué hace</h2></header>
+      <dl class="ficha">
+        <div><dt>Calidad</dt><dd>Tres niveles: buena (la más rápida), mejor (la predeterminada) y máxima (más vueltas de revisión, la más lenta).</dd></div>
+        <div><dt>Estilos</dt><dd>Motion graphics 2D, ilustración, collage con fotos reales y 3D con personajes y animales.</dd></div>
+        <div><dt>Tono</dt><dd>Serio, cercano, divertido, lujo o técnico.</dd></div>
+        <div><dt>Datos</dt><dd>Cada dato del guion lleva su fuente. Si no la tiene, no entra.</dd></div>
+        <div><dt>Voz</dt><dd>ElevenLabs con tu cuenta, o una voz local gratuita incluida.</dd></div>
+        <div><dt>Música</dt><dd>Generada por la skill con licencia comercial, la tuya o ninguna.</dd></div>
+        <div><dt>Subtítulos</dt><dd>Palabra a palabra, sincronizados con la voz.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. PARA QUIÉN + ALTERNATIVAS -->
+  <section style="padding-top:0">
+    <div class="ancho rv">
+      <h2>Para quién es</h2>
+      <div class="dos">
+        <div><h3>Encaja si tienes</h3>
+          <ul class="lista"><li>Un negocio que necesita explicar lo que hace.</li><li>Una marca personal y no quieres salir en cámara.</li><li>Una cuenta de divulgación, curiosidades o series.</li></ul></div>
+        <div><h3>No encaja si buscas</h3>
+          <ul class="lista"><li>Algo gratuito: necesitas un plan de Claude.</li><li>Grabarte a ti: los vídeos son animados.</li><li>Visitas garantizadas: nadie puede garantizarlas.</li><li>Vídeos largos u horizontales: son de 20 a 70 s, verticales.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="ancho rv">
+      <header><h2>Lo que haría falta sin ella.</h2></header>
+      <ol class="oficios">
+        <li><b>Redactor</b><span>Guion</span><i>½ día</i></li>
+        <li><b>Locutor</b><span>Voz</span><i>1 día</i></li>
+        <li><b>Ilustrador</b><span>Dibujos</span><i>1–2 días</i></li>
+        <li><b>Animador</b><span>Animación</span><i>1–3 días</i></li>
+        <li><b>Editor</b><span>Montaje y música</span><i>½ día</i></li>
+      </ol>
+      <div class="versus">
+        <div class="vs-a"><h3 class="vs-tit">Por encargo</h3>
+          <ul class="vs-lineas"><li><b>5</b> personas</li><li><b>3–7</b> días</li><li><b>300–1.000 €</b> por vídeo</li></ul></div>
+        <div class="vs-b"><h3 class="vs-tit">Con la skill</h3>
+          <ul class="vs-lineas"><li><b>1</b> frase</li><li><b>30 min – 2 h</b> sin ti delante</li><li><b>39 €</b> una vez</li></ul></div>
+      </div>
+      <p class="suave peq nota">Por encargo: estimación con tarifas freelance habituales en España. Con la skill: según la complejidad y el nivel de calidad.</p>
+    </div>
+  </section>
+
+  <!-- 7. REQUISITOS Y QUÉ RECIBES -->
+  <section style="padding-top:0">
+    <div class="ancho fila rv">
+      <header><h2>Requisitos y costes aparte</h2><p class="suave">Lo que necesitas además de la skill, y quién lo cobra.</p></header>
+      <dl class="ficha">
+        <div><dt>Plan de Claude</dt><dd>Pro o superior, con Claude Code. Lo pagas a Anthropic, no está incluido. Para varios vídeos al día, Max.</dd></div>
+        <div><dt>Ordenador</dt><dd>Windows 10 u 11, o macOS. 8 GB de RAM (16 GB recomendados) y 3 GB de disco libre.</dd></div>
+        <div><dt>Instalación</dt><dd>De 20 a 30 minutos con la guía, sin programar.</dd></div>
+        <div><dt>Opcional</dt><dd>ElevenLabs para la voz y Gemini como revisor, con tus cuentas y a tu cargo. Sin ellos, voz local gratuita.</dd></div>
+        <div><dt>Solo Completo</dt><dd>Apps propias de Meta y Google (gratuitas, unos 60 min de configuración) y la API de Anthropic para el bot de comentarios, que se paga según uso.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="ancho fila rv">
+      <header><h2>Qué recibes</h2><p class="suave">Un archivo .zip que descargas desde Gumroad nada más pagar.</p></header>
+      <div>
+        <table class="archivos">
+          <thead><tr><th>Contenido</th><th>Qué es</th></tr></thead>
+          <tbody>
+            <tr><th class="mono">SKILL.md</th><td>Las instrucciones que sigue Claude Code</td></tr>
+            <tr><th class="mono">skill/</th><td>Guías de guion, gancho, dirección visual y movimiento</td></tr>
+            <tr><th class="mono">motor/</th><td>Render, revisión automática y música, 151 archivos</td></tr>
+            <tr><th class="mono">INSTALACION.md</th><td>Instalación paso a paso en Windows y Mac</td></tr>
+            <tr><th class="mono">GUIA-USO.md</th><td>Uso diario y guía de ideas por sectores</td></tr>
+            <tr><th class="mono">pro/</th><td>Solo en Completo. Publicación en Instagram, YouTube y Facebook, bot de comentarios, tandas y métricas</td></tr>
+            <tr><th>Tamaño</th><td><span class="mono">39 MB</span> en las dos versiones</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PRECIOS -->
+  <section id="comprar" style="padding-top:0">
+    <div class="ancho rv">
+      <div class="precios-cab"><h2>Dos versiones. Sin cuotas.</h2><p class="suave">Completo hace los vídeos, los publica solo y responde comentarios. Esencial, solo los vídeos.</p></div>
+      <div class="precios">
+        <div class="precio recomendada"><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Para hacerlos, publicarlos y atender comentarios.</p>
+          <div class="cifra">69 €</div>
+          <div class="despues">Precio de lanzamiento. Después, 89 €.</div>
+          <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo, paso a paso</li><li>Bot que responde comentarios con tu tono</li><li>Plantillas por cuenta y producción en tanda</li><li>Métricas semanales</li></ul>
+          <a class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
+          <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
+        <div class="precio"><h3>Esencial</h3><p class="suave peq para">Para hacer los vídeos.</p>
+          <div class="cifra">39 €</div>
+          <div class="despues">Precio de lanzamiento. Después, 49 €.</div>
+          <ul class="lista"><li>De una frase a un reel terminado</li><li>2D, ilustración, collage y 3D</li><li>Revisión automática y música propia</li><li>Guías de uso y por sectores</li><li>Instalación guiada en Windows y Mac</li></ul>
+          <a class="boton tinta" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
+          <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
+      </div>
+      <p class="garantia-boton">✅ Si no consigues instalarla en Windows o Mac, te devolvemos el dinero.</p>
+      <!-- PRECIOS: 39 € / 69 € de lanzamiento; después 49 € / 89 €. -->
+      <div class="consent"><b>Entrega inmediata y desistimiento.</b> Es contenido digital que se entrega al instante. Al comprar, aceptas expresamente que la entrega empiece de inmediato y que, una vez entregado, pierdes el derecho de desistimiento de 14 días. No afecta a tus derechos de conformidad ni a la garantía de instalación.</div>
+      <p class="suave peq pie-precio">IVA incluido. El pago se hace en Gumroad, que cobra, gestiona el IVA y te envía la factura. No vemos ni guardamos tus datos de pago. <a href="#terminos">Licencia y términos de venta</a>.</p>
+    </div>
+  </section>
+
+  <!-- 9. GARANTÍA, VENDEDOR, OPINIONES -->
+  <section style="padding-top:0">
+    <div class="ancho rv">
+      <div class="tres">
+        <div><h3>Garantía de instalación</h3>
+          <p class="peq">Si en los 14 días siguientes a la compra no consigues instalarla siguiendo la guía, escribe a <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a> con el error. Si en 7 días no lo resolvemos, te devolvemos el importe completo.</p>
+          <p class="peq suave">La skill se entrega tal cual, sin garantía de resultados ni de visitas.</p></div>
+        <div><h3>Quién la vende</h3>
+          <p class="peq">GVIA Media.</p>
+          <p class="peq">Soporte por email en <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a>. Respuesta en 48 horas laborables.</p></div>
+        <div><h3>Versión</h3>
+          <p class="peq">Versión 1, publicada en diciembre de 2026, para Windows 10 y 11 y macOS.</p>
+          <p class="peq suave">Licencia de uso incluida en el .zip: uso comercial de tus vídeos, para ti y para tus clientes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIONES: se pintan desde resenas.json (solo las que tienen texto y nombre: reseñas REALES con permiso). -->
+  <section id="resenas" style="padding-top:0">
+    <div class="ancho rv">
+      <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p></header>
+      <div class="resenas" id="resenas-lista"></div>
+      <figure class="vistas"><img src="img/vistas-reales.webp" width="800" height="550" loading="lazy" alt="Vistas reales en Instagram de cuatro reels de nuestras cuentas @chivatonipon y @mamaestoybien: 204.136, 143.431, 93.972 y 82.256 vistas"><figcaption>Reels de nuestras cuentas, con sus vistas reales (datos de Instagram a 10/12/2026).</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10. PREGUNTAS -->
+  <section id="preguntas" style="padding-top:0">
+    <div class="ancho fila rv">
+      <header><h2>Preguntas frecuentes</h2></header>
+      <div class="preguntas">
+        <details><summary>¿Necesito saber programar?</summary><p>No. Copias y pegas unas líneas de la guía de instalación y después hablas con Claude en español.</p></details>
+        <details><summary>¿Cuánto tarda un vídeo?</summary><p>Entre 30 minutos y 2 horas, según la complejidad, el nivel de calidad y tu ordenador. Claude trabaja solo: tú escribes la frase y no tienes que estar delante.</p></details>
+        <details><summary>¿Tengo que pagar algo más?</summary><p>Tu plan de Claude, Pro o superior. Opcional: ElevenLabs y Gemini. En Completo, la API de Anthropic para el bot. La skill no es una suscripción: se paga una vez.</p></details>
+        <details><summary>¿Los vídeos salen sin errores?</summary><p>No siempre. La revisión automática detecta los fallos más comunes, y si quieres cambiar un plano se lo pides y rehace solo ese. Revisa los datos antes de publicar: la responsabilidad del contenido es tuya.</p></details>
+        <details><summary>¿Puedo usarlos para mi negocio o mis clientes?</summary><p>Sí, con uso comercial y monetizado. Si usas música o voz de ElevenLabs propias, rigen sus condiciones. Si una red pide marcar el contenido hecho con IA, márcalo.</p></details>
+        <details><summary>¿Tengo derecho de desistimiento de 14 días?</summary><p>No. Es contenido digital con entrega inmediata y lo aceptas al comprar. Para cubrir ese caso existe la garantía de instalación.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CIERRE -->
+  <section class="cierre">
+    <div class="ancho">
+      <div class="rv">
+        <h2>Tu próximo reel empieza con una frase.</h2>
+        <p>Completo hace los vídeos, los publica solo y responde comentarios. Esencial, solo los vídeos. Para Windows y Mac.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="tel"><img src="img/historia-final.webp" width="540" height="960" loading="lazy" alt=""></div>
+          <div class="tel"><img src="img/datos-grafica.webp" width="540" height="960" loading="lazy" alt=""></div>
+          <div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt=""></div>
+        </div>
+      </div>
+      <a class="boton tinta" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- PIE LEGAL -->
+<footer id="legal">
+  <div class="ancho">
+    <p><b>Vendedor:</b> GVIA Media · <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a></p>
+    <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata y renuncia al desistimiento aceptada al comprar; garantía de instalación de 14 días; sin garantía de resultados.</p>
+    <p><b>Privacidad y cookies:</b> esta página solo usa el píxel de Meta (para medir los anuncios) si lo aceptas en el aviso de cookies; si lo rechazas, no se carga nada de terceros. <a href="#" id="cookies-cambiar">Cambiar mi elección</a>. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
+    <p><b>Impuestos:</b> Gumroad actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
+    <p>Las imágenes de esta página son fotogramas de vídeos hechos con la skill. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
+  </div>
+</footer>
+
+<!-- Barra de compra fija (móvil y escritorio) -->
+<div class="pegajoso" id="pegajoso">
+  <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+  <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">6</b> de 6</small>
+</div>
+<div class="cookies" id="cookies" hidden>
+  <p>Usamos el píxel de Meta para saber qué anuncios funcionan. ¿Lo aceptas? <a href="licencia.html">Más info</a></p>
+  <div><button type="button" id="ck-no">Rechazar</button><button type="button" id="ck-si">Aceptar</button></div>
+</div>
+
+<script>
+// ===== EL DUEÑO ACTUALIZA ESTO A MANO, CON LAS VENTAS REALES DE GUMROAD =====
+var QUEDAN = { esencial: 6, completo: 6 };
+(function () {
+  ["esencial", "completo"].forEach(function (v) {
+    var n = document.getElementById("quedan-" + v); if (n) n.textContent = QUEDAN[v];
+    var b = document.querySelector('.of-barra[data-id="' + v + '"]'); if (!b) return;
+    for (var k = 0; k < +b.dataset.total; k++) { var i = document.createElement("i"); if (k < QUEDAN[v]) i.className = "on"; b.appendChild(i); }
+  });
+})();
+var PIXEL = "1517382723618493";
+// Barra fija: quedan X de 6 de la Completa
+(function () { var b = document.getElementById("peg-quedan"); if (b) b.textContent = QUEDAN.completo; })();
+
+// Reseñas: se pintan desde resenas.json. Solo cuentan las que tienen texto y nombre (reales, con permiso).
+(function () {
+  var lista = document.getElementById("resenas-lista"), media = document.getElementById("resenas-media");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function vacio() { lista.innerHTML = '<div class="resenas-vacio">Acabamos de lanzar: aún no hay valoraciones de compradores. Las primeras saldrán aquí tal cual nos lleguen.</div>'; media.textContent = ""; }
+  fetch("resenas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    var r = (Array.isArray(d) ? d : d.resenas || []).filter(function (x) { return x && String(x.texto || "").trim() && String(x.nombre || "").trim(); });
+    if (!r.length) return vacio();
+    var suma = 0;
+    lista.innerHTML = r.map(function (x) {
+      var e = Math.max(1, Math.min(5, Math.round(+x.estrellas || 5))); suma += e;
+      return '<article class="resena"><div class="est" aria-label="' + e + ' de 5 estrellas">' + "★★★★★".slice(0, e) + '<span style="opacity:.25">' + "★★★★★".slice(e) + '</span></div>' +
+        '<p>' + esc(x.texto) + '</p><div class="quien"><span class="av">' + esc(String(x.nombre).trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(x.nombre) + '</b>' +
+        (x.cuenta ? ' · ' + esc(x.cuenta) : '') + (x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
+    }).join("");
+    media.textContent = "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones");
+  }).catch(vacio);
+})();
+
+// Píxel de Meta: solo con consentimiento.
+(function () {
+  var caja = document.getElementById("cookies"), CLAVE = "cookies-pixel";
+  function cargar() {
+    if (window.fbq) return;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PIXEL); fbq("track", "PageView");
+  }
+  var v = null; try { v = localStorage.getItem(CLAVE); } catch (e) {}
+  if (v === "si") cargar(); else if (v !== "no") caja.hidden = false;
+  document.getElementById("ck-si").onclick = function () { try { localStorage.setItem(CLAVE, "si"); } catch (e) {} caja.hidden = true; cargar(); };
+  document.getElementById("ck-no").onclick = function () { try { localStorage.setItem(CLAVE, "no"); } catch (e) {} caja.hidden = true; };
+  var cambiar = document.getElementById("cookies-cambiar");
+  if (cambiar) cambiar.onclick = function (ev) { ev.preventDefault(); try { localStorage.removeItem(CLAVE); } catch (e) {} caja.hidden = false; };
+  // Clic en comprar: evento para el píxel (si está aceptado)
+  document.querySelectorAll("a[data-comprar][data-v]").forEach(function (a) {
+    a.addEventListener("click", function () { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: a.dataset.v, currency: "EUR", value: a.dataset.v === "completo" ? 69 : 39 }); });
+  });
+})();
+
+// Movimiento: aparición al hacer scroll y cinta de reels. Nada si el sistema pide reducir el movimiento.
+(function () {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js");
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".rv, #escena").forEach(function (el) { obs.observe(el); });
+
+  var pista = document.getElementById("pista");
+  Array.prototype.slice.call(pista.children).forEach(function (f) {
+    var c = f.cloneNode(true); c.setAttribute("aria-hidden", "true");
+    c.querySelectorAll("img").forEach(function (i) { i.alt = ""; });
+    pista.appendChild(c);
+  });
+  document.getElementById("cinta").classList.add("anima");
+})();
+</script>
+</body>
+</html>
