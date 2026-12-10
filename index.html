@@ -495,6 +495,70 @@
   .peg-es b { display:block; font-family:var(--serif); font-size:22px; font-weight:600; line-height:1; }
   .peg-es small { color:var(--suave) !important; }
   .peg-es:hover { background:var(--papel2) !important; }
+  /* ===== PRIMERA PANTALLA: precios, comparar y vídeo sin hacer scroll ===== */
+  .pegajoso { transition:transform .25s ease; }
+  .pegajoso.peg-oculta { transform:translateY(110%); }
+  @media (min-width:961px) {
+    .portada { padding:22px 0 60px; }
+    .portada .ancho { gap:0 48px; }
+    .portada .etiqueta { font-size:14px; }
+    .portada h1 { font-size:clamp(44px, min(5.2vw, 8.4vh), 76px) !important; margin:8px 0 14px; max-width:13ch; }
+    .entradilla { font-size:17px; line-height:1.45; }
+    .chips { margin-top:12px; } .chips li { font-size:13.5px; padding:4px 11px; }
+    .portada .acciones { margin-top:24px; gap:10px; }
+    .video-portada { width:min(400px, calc((100vh - 150px) * 9 / 16)) !important; max-width:none !important; align-self:start !important; margin-top:6px; }
+  }
+  @media (max-width:960px) {
+    .portada { padding:12px 0 48px; }
+    .portada .ancho { grid-template-columns:44% 1fr !important; gap:0 14px !important;
+      grid-template-areas:"tit tit" "esc eli" "ver ver" "pie pie" "ent ent" "chi chi" "pru pru" !important; align-items:start; }
+    .p-cuerpo, .portada .acciones { display:contents; }
+    .p-tit { grid-area:tit; } .escena { grid-area:esc; } .elige { grid-area:eli; } .ver-versiones { grid-area:ver; }
+    .acc-pie { grid-area:pie; } .entradilla { grid-area:ent; } .chips { grid-area:chi; } .p-pruebas { grid-area:pru; }
+    .portada .etiqueta { font-size:12.5px; }
+    .portada h1 { font-size:clamp(30px, 8.6vw, 52px) !important; margin:4px 0 14px !important; max-width:none !important; line-height:.98; }
+    .video-portada { width:100% !important; max-width:none !important; margin:0 !important; justify-self:stretch; }
+    .video-portada .bloque { right:-4% !important; bottom:-3% !important; }
+    .sonido { font-size:11px !important; padding:5px 8px !important; }
+    .elige { grid-template-columns:1fr !important; gap:14px !important; align-self:center; }
+    .portada .acciones .el-co { padding:22px 30px 12px 12px !important; }
+    .el-co::after { right:10px !important; }
+    .portada .ver-versiones { margin-top:16px !important; }
+    .acc-pie { margin-top:8px !important; }
+    .entradilla { margin-top:22px; font-size:17px; }
+    .chips { margin-top:14px; }
+    .p-pruebas { margin-top:26px; }
+  }
+  @media (min-width:961px) {
+    .portada h1 { font-size:clamp(40px, min(4.6vw, 7.2vh), 72px) !important; max-width:14ch; }
+    .video-portada { width:min(380px, calc((100vh - 200px) * 9 / 16)) !important; }
+    .entradilla { max-width:44ch; }
+  }
+  @media (max-width:960px) {
+    .portada { padding-top:6px; }
+    .portada .ancho { grid-template-columns:40% 1fr !important; }
+    .portada h1 { font-size:clamp(28px, 8vw, 50px) !important; margin:2px 0 12px !important; }
+    .portada .etiqueta { font-size:12px; }
+    .elige { gap:12px !important; }
+    .portada .ver-versiones { margin-top:14px !important; padding:8px 10px !important; }
+  }
+  @media (max-width:960px) and (max-height:700px) {
+    .el-pre { font-size:34px !important; } .el-es .el-pre { font-size:28px !important; }
+    .portada .ver-versiones .vv-txt small { display:none; }
+  }
+  @media (min-width:961px) and (max-height:820px) {
+    .portada { padding-top:10px; }
+    .portada h1 { font-size:clamp(38px, min(4.4vw, 6.6vh), 64px) !important; margin:4px 0 10px; }
+    .entradilla { font-size:15.5px; line-height:1.4; }
+    .chips { margin-top:8px; }
+    .portada .acciones { margin-top:20px; gap:8px; }
+    .portada .acciones .el-co { padding:20px 44px 10px 16px; }
+    .el-pre { font-size:36px; } .el-es .el-pre { font-size:30px; }
+    .el-es { padding:10px 14px; }
+    .portada .ver-versiones { padding:7px 12px; }
+    .portada .ver-versiones .vv-txt small { display:none; }
+    .acc-pie { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -977,8 +1041,18 @@ var PIXEL = "1517382723618493";
 })();
 (function () {
   var b = document.getElementById("pegajoso"); if (!b) return;
-  function medir() { document.documentElement.style.setProperty("--alto-barra", b.offsetHeight + "px"); }
+  function medir() { document.documentElement.style.setProperty("--alto-barra", (b.classList.contains("peg-oculta") ? 0 : b.offsetHeight) + "px"); }
   medir(); window.addEventListener("resize", medir);
+})();
+(function () {
+  var b = document.getElementById("pegajoso"), e = document.querySelector(".elige");
+  if (!b || !e) return;
+  function mirar() {
+    var r = e.getBoundingClientRect(), ver = r.bottom > 0 && r.top < window.innerHeight;
+    b.classList.toggle("peg-oculta", ver);
+    document.documentElement.style.setProperty("--alto-barra", ver ? "0px" : b.offsetHeight + "px");
+  }
+  mirar(); window.addEventListener("scroll", mirar, { passive: true }); window.addEventListener("resize", mirar); window.addEventListener("load", mirar); setTimeout(mirar, 600);
 })();
 </script>
 </body>
