@@ -468,6 +468,33 @@
     .portada .acciones .boton { font-size:15.5px; padding-left:10px; padding-right:10px; }
     .pruebas dt { white-space:nowrap; font-size:clamp(30px, 9vw, 44px); }
   }
+  /* portada: las dos versiones a la vista, empujando la Completa */
+  .elige { display:grid; grid-template-columns:1.5fr 1fr; gap:12px; align-items:stretch; }
+  .portada .acciones .el-co { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; padding:26px 44px 16px 18px; text-align:left; line-height:1.15; }
+  .el-co::after { position:absolute; right:16px; top:50%; margin-top:-12px; font-size:24px; }
+  .el-sello { position:absolute; top:-12px; left:14px; background:var(--tinta); color:var(--cta); font-size:12.5px; font-weight:800; padding:3px 9px; border-radius:3px; letter-spacing:.02em; }
+  .el-nom { font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+  .el-pre { font-family:var(--serif); font-size:44px; font-weight:600; line-height:1; letter-spacing:-.02em; }
+  .el-que { font-size:14.5px; font-weight:600; }
+  .el-es { display:flex; flex-direction:column; justify-content:center; gap:2px; padding:16px 16px 14px; border:2px solid var(--tinta); border-radius:3px; background:#fffdf8; color:var(--tinta); text-decoration:none; line-height:1.15; transition:background .15s; }
+  .el-es .el-pre { font-size:34px; font-weight:500; }
+  .el-es .el-nom { font-size:13.5px; }
+  .el-es .el-que { font-size:13.5px; font-weight:500; color:var(--suave); }
+  .el-es:hover { background:var(--papel2); }
+  .portada .ver-versiones { padding:9px 12px; box-shadow:3px 3px 0 var(--tinta); }
+  .portada .ver-versiones .vv-txt b { font-size:15.5px; }
+  @media (max-width:520px) {
+    .elige { grid-template-columns:1.35fr 1fr; gap:10px; }
+    .portada .acciones .el-co { padding:24px 30px 14px 13px; }
+    .el-co::after { right:10px; font-size:20px; }
+    .el-pre { font-size:38px; } .el-es .el-pre { font-size:30px; }
+    .el-nom { font-size:13px; } .el-que, .el-es .el-que { font-size:12.5px; }
+    .el-es { padding:14px 11px 12px; }
+  }
+  .peg-es { background:#fffdf8 !important; color:var(--tinta) !important; border:2px solid #fffdf8 !important; font-size:13px; }
+  .peg-es b { display:block; font-family:var(--serif); font-size:22px; font-weight:600; line-height:1; }
+  .peg-es small { color:var(--suave) !important; }
+  .peg-es:hover { background:var(--papel2) !important; }
 </style>
 </head>
 <body>
@@ -492,9 +519,12 @@
         <p class="entradilla">Escribes el tema. Claude hace el guion, la voz, la animación, la música y los subtítulos. <b>Tú solo escribes la frase.</b></p>
         <ul class="chips"><li class="c1">+35 estilos</li><li class="c2">Windows y Mac</li><li class="c3">Se publica solo</li><li class="c4">Sin cuotas</li></ul>
         <div class="acciones">
-          <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
-          <a class="ver-versiones" href="#versiones"><span class="vv-ico">🔍</span><span class="vv-txt"><b>¿Qué incluye cada versión?</b><small>Esencial o Completo, de un vistazo</small></span><span class="vv-ir">Compáralas ↓</span></a>
-          <p class="acc-pie"><span class="desde">Sin cuotas · Tuyo para siempre · Descarga al momento</span><a class="acc-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">¿Solo los vídeos? Esencial · 39 €</a></p>
+          <div class="elige">
+            <a class="boton el-co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="el-sello">⭐ Recomendada</span><span class="el-nom">Completo</span><span class="el-pre">69 €</span><span class="el-que">Hace, <b>publica</b> y <b>responde</b></span></a>
+            <a class="el-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="el-nom">Esencial</span><span class="el-pre">39 €</span><span class="el-que">Solo hace los vídeos</span></a>
+          </div>
+          <a class="ver-versiones" href="#versiones"><span class="vv-ico">🔍</span><span class="vv-txt"><b>¿Qué diferencia hay?</b><small>Lo que incluye cada una, de un vistazo</small></span><span class="vv-ir">Compáralas ↓</span></a>
+          <p class="acc-pie"><span class="desde">Pago único · Sin cuotas · Tuyo para siempre · 7 días de garantía</span></p>
         </div>
       </div>
       <div class="p-pruebas">
@@ -854,7 +884,7 @@
 <div class="pegajoso" id="pegajoso">
   <div class="peg-fila">
     <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="peg-largo">Quiero mi piloto automático</span><span class="peg-corto">Mi piloto automático</span>&nbsp;· 69 €</a>
-    <a class="peg-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><small>o solo vídeos</small>Esencial · 39 €</a>
+    <a class="peg-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><small>o solo vídeos</small>Esencial <b>39 €</b></a>
   </div>
   <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">4</b> de 6</small>
 </div>
