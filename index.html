@@ -402,6 +402,10 @@
   .of-sube b { font-family:var(--serif); font-size:32px; font-weight:600; line-height:1; }
   .of-sube em { font-style:normal; background:#d93a1f; color:#fff; border-radius:4px; padding:2px 8px; font-size:16px; font-weight:800; }
   .peq-sube { margin-top:14px; font-size:16px; } .peq-sube b { font-size:26px; }
+  /* aviso de cookies: tira fina sobre la barra de compra, sin tapar nada */
+  .cookies { left:0 !important; right:0 !important; bottom:var(--alto-barra,104px) !important; max-width:none !important; margin:0 !important; border:0 !important; border-top:1px solid #3a362c !important; box-shadow:none !important; background:#26231b !important; color:#e9e2d2; flex-direction:row !important; align-items:center; justify-content:center; gap:14px !important; padding:7px 12px !important; font-size:13.5px !important; }
+  .cookies a { color:#e9e2d2; }
+  .cookies button { padding:4px 14px !important; font-size:13.5px !important; border:1px solid #e9e2d2 !important; background:transparent !important; color:#e9e2d2 !important; border-radius:3px; }
 </style>
 </head>
 <body>
@@ -777,8 +781,8 @@
   <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">4</b> de 6 · <a href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial">o la Esencial · 39 €</a></small>
 </div>
 <div class="cookies" id="cookies" hidden>
-  <p>Usamos el píxel de Meta para saber qué anuncios funcionan. ¿Lo aceptas? <a href="licencia.html">Más info</a></p>
-  <div><button type="button" id="ck-no">Rechazar</button><button type="button" id="ck-si">Aceptar</button></div>
+  <p>🍪 ¿Cookies de Meta? <a href="#legal">Info</a></p>
+  <div><button type="button" id="ck-no">No</button><button type="button" id="ck-si">Vale</button></div>
 </div>
 
 <script>
@@ -862,6 +866,11 @@ var PIXEL = "1517382723618493";
     v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
     b.textContent = v.muted ? "🔊 Con sonido" : "🔇 Silenciar"; b.setAttribute("aria-pressed", String(!v.muted));
   });
+})();
+(function () {
+  var b = document.getElementById("pegajoso"); if (!b) return;
+  function medir() { document.documentElement.style.setProperty("--alto-barra", b.offsetHeight + "px"); }
+  medir(); window.addEventListener("resize", medir);
 })();
 </script>
 </body>
