@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contenido en Piloto Automático · Skill para Claude Code que hace reels verticales</title>
 <meta name="description" content="Skill para Claude Code: escribe un tema y recibe un reel vertical de 20 a 70 segundos con guion con fuentes, voz, animación, música y subtítulos. Para Windows y Mac. Sin cuotas.">
-<!-- Sin fuentes ni recursos externos. Píxel de Meta solo si el visitante lo acepta (banner de cookies). -->
+<link rel="canonical" href="https://gviamedia.github.io/piloto-automatico/">
+<link rel="preload" as="image" href="img/anuncio-poster.webp" fetchpriority="high">
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preconnect" href="https://www.clarity.ms">
+<!-- Medición (decisión de Martín, 10/12 15:20): píxel de Meta y Microsoft Clarity se cargan al entrar; el aviso de cookies es solo informativo. Cloudflare Web Analytics (sin cookies) al final del body. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","1486383586759122");
+fbq("track","PageView");
+fbq("track","ViewContent",{content_name:"Contenido en Piloto Automático",content_category:"skill",content_ids:["piloto-automatico-completo","piloto-automatico-esencial"],content_type:"product",currency:"EUR",value:69});
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqwyj83oj1");
+clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
+</script>
 <style>
   :root {
     --papel:#f4efe4; --papel2:#e9e2d2; --tinta:#17150f; --suave:#5a554b; --regla:#d2c9b5;
@@ -598,6 +612,16 @@
     .el-es .el-pre { font-size:32px !important; }
     .portada .ver-versiones .vv-txt small { display:none !important; }
   }
+  /* barra fija: sello Recomendado y Esencial más visible */
+  .peg-fila .boton { flex-direction:column !important; gap:1px !important; padding-top:7px !important; padding-bottom:8px !important; line-height:1.15; }
+  .peg-fila .boton::after { display:none; }
+  .peg-rec { font-size:11.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; background:var(--tinta); color:var(--cta); padding:1px 8px; border-radius:3px; }
+  .peg-txt::after { content:" \2192"; }
+  .peg-es { min-width:118px; padding:6px 14px !important; font-size:14.5px !important; }
+  .peg-es small { font-size:11.5px !important; }
+  .peg-es-n { font-weight:800; }
+  .peg-es b { font-size:26px !important; }
+  @media (max-width:420px) { .peg-es { min-width:96px; padding:5px 8px !important; } .peg-es b { font-size:23px !important; } .peg-fila .boton { font-size:14.5px !important; } }
 </style>
 </head>
 <body>
@@ -624,8 +648,8 @@
         <div class="acciones">
           <p class="acc-tit">Elige tu versión <span>· pago único</span></p>
           <div class="elige">
-            <a class="boton el-co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="el-sello">⭐ Recomendada</span><span class="el-nom">Completo</span><span class="el-pre">69 €</span><span class="el-que">Hace, <b>publica</b> y <b>responde</b></span></a>
-            <a class="el-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="el-nom">Esencial</span><span class="el-pre">39 €</span><span class="el-que">Solo hace los vídeos</span></a>
+            <a id="hero-completo" class="boton el-co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="el-sello">⭐ Recomendada</span><span class="el-nom">Completo</span><span class="el-pre">69 €</span><span class="el-que">Hace, <b>publica</b> y <b>responde</b></span></a>
+            <a id="hero-esencial" class="el-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="el-nom">Esencial</span><span class="el-pre">39 €</span><span class="el-que">Solo hace los vídeos</span></a>
           </div>
           <a class="ver-versiones" href="#versiones"><span class="vv-ico">🔍</span><span class="vv-txt"><b>¿Qué diferencia hay?</b><small>Lo que incluye cada una, de un vistazo</small></span><span class="vv-ir">Compáralas ↓</span></a>
           <p class="acc-pie"><span class="desde">Pago único · Sin cuotas · Tuyo para siempre · 7 días de garantía</span></p>
@@ -641,7 +665,7 @@
       <div class="escena video-portada" id="escena">
         <div class="bloque"></div>
         <div class="tel tv">
-          <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de presentación de la skill"></video>
+          <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" muted loop playsinline preload="metadata" aria-label="Vídeo de presentación de la skill"></video>
           <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
         </div>
       </div>
@@ -660,7 +684,7 @@
       </div>
       <div class="of-pie">
         <p>Sin cuotas · Tuyo para siempre · Descarga al momento<br><a class="of-ver" href="#versiones">🔍 ¿Qué incluye cada versión?</a></p>
-        <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+        <a id="oferta-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
       </div>
     </div>
   </section>
@@ -899,13 +923,13 @@
           <div class="cifra">69 €</div>
           <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>89 €</b> <em>+20 €</em></div>
           <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo</li><li>Bot que responde comentarios</li><li>Vídeos en tanda</li><li>Métricas semanales</li></ul>
-          <a class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
+          <a id="precios-completo" class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
         <div class="precio"><h3>Esencial</h3><p class="suave peq para">Solo hace los vídeos.</p>
           <div class="cifra">39 €</div>
           <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>49 €</b> <em>+10 €</em></div>
           <ul class="lista"><li>De una frase a un reel</li><li>Más de 35 estilos</li><li>Revisión y música propias</li><li>Guías por sectores</li><li>Windows y Mac</li></ul>
-          <a class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
+          <a id="precios-esencial" class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
       </div>
       <p class="garantia-boton">✅ 7 días de garantía: si no te convence, te devolvemos el dinero.</p>
@@ -967,7 +991,7 @@
           <div class="tel"><img src="img/lujo-salon.webp" width="540" height="960" loading="lazy" alt=""></div>
         </div>
       </div>
-      <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
+      <a id="cierre-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
     </div>
   </section>
 
@@ -978,7 +1002,7 @@
   <div class="ancho">
     <p><b>Vendedor:</b> GVIA Media · <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a></p>
     <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata y renuncia al desistimiento aceptada al comprar; garantía de 7 días con devolución del dinero; sin garantía de resultados.</p>
-    <p><b>Privacidad y cookies:</b> esta página solo usa el píxel de Meta (para medir los anuncios) si lo aceptas en el aviso de cookies; si lo rechazas, no se carga nada de terceros. <a href="#" id="cookies-cambiar">Cambiar mi elección</a>. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
+    <p><b>Privacidad y cookies:</b> esta página usa el píxel de Meta (para medir los anuncios) y Microsoft Clarity (mapas de calor y grabaciones anónimas de la visita), que guardan cookies de medición. También usamos Cloudflare Web Analytics, que no usa cookies. Puedes bloquearlas o borrarlas desde los ajustes de tu navegador. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
     <p><b>Impuestos:</b> Gumroad actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
     <p>Los fotogramas de estilos son de vídeos hechos con la skill. Las portadas de «Formatos que ya arrasan» son de cada cuenta y enlazan a su reel en Instagram. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
   </div>
@@ -987,14 +1011,14 @@
 <!-- Barra de compra fija (móvil y escritorio) -->
 <div class="pegajoso" id="pegajoso">
   <div class="peg-fila">
-    <a class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="peg-largo">Quiero mi piloto automático</span><span class="peg-corto">Mi piloto automático</span>&nbsp;· 69 €</a>
-    <a class="peg-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><small>o solo vídeos</small>Esencial <b>39 €</b></a>
+    <a id="barra-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="peg-rec">⭐ Recomendado</span><span class="peg-txt"><span class="peg-largo">Quiero mi piloto automático</span><span class="peg-corto">Mi piloto automático</span>&nbsp;· 69 €</span></a>
+    <a id="barra-esencial" class="peg-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><small>o solo vídeos</small><span class="peg-es-n">Esencial</span><b>39 €</b></a>
   </div>
   <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">4</b> de 6</small>
 </div>
 <div class="cookies" id="cookies" hidden>
-  <p>🍪 ¿Cookies de Meta? <a href="#legal">Info</a></p>
-  <div><button type="button" id="ck-no">No</button><button type="button" id="ck-si">Vale</button></div>
+  <p>🍪 Usamos cookies de medición (Meta y Clarity). <a href="#legal">Info</a></p>
+  <div><button type="button" id="ck-si">Vale</button></div>
 </div>
 
 <script>
@@ -1007,7 +1031,6 @@ var QUEDAN = { esencial: 4, completo: 4 };
     for (var k = 0; k < +b.dataset.total; k++) { var i = document.createElement("i"); if (k < QUEDAN[v]) i.className = "on"; b.appendChild(i); }
   });
 })();
-var PIXEL = "1517382723618493";
 // Barra fija: quedan X de 6 de la Completa
 (function () { var b = document.getElementById("peg-quedan"); if (b) b.textContent = QUEDAN.completo; })();
 
@@ -1031,26 +1054,58 @@ var PIXEL = "1517382723618493";
   }).catch(vacio);
 })();
 
-// Píxel de Meta: solo con consentimiento.
+// ===== MEDICIÓN: píxel (en el <head>), Clarity, aviso, UTM, compra, scroll y secciones =====
 (function () {
-  var caja = document.getElementById("cookies"), CLAVE = "cookies-pixel";
-  function cargar() {
-    if (window.fbq) return;
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
-      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", PIXEL); fbq("track", "PageView");
+  function ev(nombre, datos) {
+    try { if (window.fbq) fbq("trackCustom", nombre, datos || {}); } catch (e) {}
+    try { if (window.clarity) clarity("event", nombre); } catch (e) {}
   }
-  var v = null; try { v = localStorage.getItem(CLAVE); } catch (e) {}
-  if (v === "si") cargar(); else if (v !== "no") caja.hidden = false;
-  document.getElementById("ck-si").onclick = function () { try { localStorage.setItem(CLAVE, "si"); } catch (e) {} caja.hidden = true; cargar(); };
-  document.getElementById("ck-no").onclick = function () { try { localStorage.setItem(CLAVE, "no"); } catch (e) {} caja.hidden = true; };
-  var cambiar = document.getElementById("cookies-cambiar");
-  if (cambiar) cambiar.onclick = function (ev) { ev.preventDefault(); try { localStorage.removeItem(CLAVE); } catch (e) {} caja.hidden = false; };
-  // Clic en comprar: evento para el píxel (si está aceptado)
-  document.querySelectorAll("a[data-comprar][data-v]").forEach(function (a) {
-    a.addEventListener("click", function () { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: a.dataset.v, currency: "EUR", value: a.dataset.v === "completo" ? 69 : 39 }); });
+  window.gviaEvento = ev;
+
+  // Aviso de cookies: solo informa; «Vale» lo cierra para siempre.
+  var caja = document.getElementById("cookies"), CLAVE = "aviso-cookies";
+  var visto = null; try { visto = localStorage.getItem(CLAVE); } catch (e) {}
+  if (!visto) caja.hidden = false;
+  document.getElementById("ck-si").onclick = function () { try { localStorage.setItem(CLAVE, "1"); } catch (e) {} caja.hidden = true; };
+
+  // utm_* de la URL de la web → enlaces de Gumroad
+  var q = new URLSearchParams(location.search), utm = [];
+  q.forEach(function (v, k) { if (/^utm_/i.test(k)) utm.push([k, v]); });
+  var botones = document.querySelectorAll("a[data-comprar][data-v]");
+  botones.forEach(function (a) {
+    if (utm.length) { var u = new URL(a.href); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString(); }
+    a.addEventListener("click", function (e) {
+      var v = a.dataset.v, valor = v === "completo" ? 69 : 39;
+      try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: v, content_ids: ["piloto-automatico-" + v], content_type: "product", currency: "EUR", value: valor, num_items: 1 }); } catch (x) {}
+      ev("clic_comprar", { boton: a.id, version: v, value: valor, currency: "EUR" });
+      try { if (window.clarity) { clarity("set", "boton_compra", a.id); clarity("event", "clic_" + a.id); } } catch (x) {}
+      // Pequeña espera para que el evento salga antes de ir a Gumroad (no con Ctrl/Cmd o clic central).
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1 || a.target === "_blank") return;
+      e.preventDefault(); var ir = a.href; setTimeout(function () { location.href = ir; }, 300);
+    });
   });
+
+  // Puntos de control de scroll: 25, 50, 75 y 100 %
+  var marcas = [25, 50, 75, 100], hechas = {};
+  function scroll() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight; if (alto <= 0) return;
+    var pc = (window.scrollY / alto) * 100;
+    marcas.forEach(function (m) { if (!hechas[m] && pc >= m - 1) { hechas[m] = 1; ev("scroll_" + m, { percent: m }); } });
+  }
+  window.addEventListener("scroll", scroll, { passive: true });
+
+  // Cada sección vista (con IntersectionObserver)
+  var secciones = [[".portada", "cabecera"], ["#oferta", "oferta"], ["#formatos", "formatos"], ["#muestras", "estilos"], ["#como", "como_trabaja"],
+    ["#versiones", "versiones"], ["#comprar", "precios"], ["#resenas", "resenas"], ["#preguntas", "preguntas"], ["#legal", "pie"]];
+  if ("IntersectionObserver" in window) {
+    var vistas = {}, obs = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        var n = x.target.getAttribute("data-seccion");
+        if (x.isIntersecting && !vistas[n]) { vistas[n] = 1; ev("seccion_" + n); try { if (window.clarity) clarity("set", "seccion", n); } catch (e) {} obs.unobserve(x.target); }
+      });
+    }, { threshold: 0.3 });
+    secciones.forEach(function (p) { var el = document.querySelector(p[0]); if (el) { el.setAttribute("data-seccion", p[1]); obs.observe(el); } });
+  }
 })();
 
 // Movimiento: aparición al hacer scroll y cinta de reels. Nada si el sistema pide reducir el movimiento.
@@ -1074,6 +1129,8 @@ var PIXEL = "1517382723618493";
 })();
 (function () {
   var v = document.getElementById("anuncio"), b = document.getElementById("sonido"); if (!v || !b) return;
+  function arrancar() { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (document.readyState === "complete") setTimeout(arrancar, 200); else window.addEventListener("load", function () { setTimeout(arrancar, 200); });
   b.addEventListener("click", function () {
     v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
     b.textContent = v.muted ? "🔊 Con sonido" : "🔇 Silenciar"; b.setAttribute("aria-pressed", String(!v.muted));
@@ -1095,5 +1152,7 @@ var PIXEL = "1517382723618493";
   mirar(); window.addEventListener("scroll", mirar, { passive: true }); window.addEventListener("resize", mirar); window.addEventListener("load", mirar); setTimeout(mirar, 600);
 })();
 </script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1486383586759122&ev=PageView&noscript=1"></noscript>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "69a12142888442368358023952fe8c31"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
