@@ -563,6 +563,41 @@
     .portada .ancho { max-width:560px !important; margin-left:auto !important; margin-right:auto !important; }
     .portada .ancho { grid-template-columns:42% 1fr !important; }
   }
+  /* ===== ORDENADOR: la compra manda ===== */
+  .acc-tit { display:none; }
+  @media (min-width:961px) {
+    .portada .ancho { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) !important; gap:0 56px !important; }
+    .portada h1 { font-size:clamp(40px, min(4.2vw, 7vh), 64px) !important; max-width:none !important; margin:6px 0 18px !important; }
+    .p-cuerpo { display:flex; flex-direction:column; }
+    .p-cuerpo .acciones { order:-1; margin:0 0 22px !important; max-width:none !important; gap:12px !important;
+      background:var(--tinta); padding:20px 22px 18px; border-radius:12px; box-shadow:8px 8px 0 rgba(23,21,15,.18); }
+    .acc-tit { display:block; margin:0 0 4px; color:var(--papel); font-family:var(--serif); font-size:26px; line-height:1.1; }
+    .acc-tit span { font-family:inherit; font-size:15px; color:#bdb5a4; }
+    .elige { grid-template-columns:1.45fr 1fr !important; gap:14px !important; margin-top:12px; }
+    .portada .acciones .el-co { padding:26px 52px 16px 20px !important; box-shadow:none; border-color:var(--cta) !important; }
+    .portada .acciones .el-co .el-pre { font-size:58px !important; }
+    .el-co .el-que { font-size:15.5px; }
+    .el-co::after { font-size:30px !important; right:18px !important; }
+    .el-sello { background:var(--cta) !important; color:var(--tinta) !important; top:-13px; font-size:13px; }
+    .el-es { padding:14px 16px !important; border-color:#fffdf8 !important; }
+    .el-es .el-pre { font-size:38px !important; }
+    .portada .ver-versiones { box-shadow:none !important; border-color:#a9ccff !important; padding:9px 12px !important; }
+    .portada .ver-versiones .vv-txt small { display:block !important; }
+    .acc-pie { display:block !important; margin:0 !important; } .acc-pie .desde { color:#bdb5a4; font-size:13.5px; }
+    .entradilla { font-size:16.5px !important; margin:0; }
+    .chips { margin-top:12px !important; }
+    .p-pruebas { margin-top:30px; }
+    .video-portada { width:min(360px, calc((100vh - 190px) * 9 / 16)) !important; justify-self:center !important; margin-top:20px !important; }
+  }
+  @media (min-width:961px) and (max-height:820px) {
+    .portada h1 { font-size:clamp(36px, min(3.8vw, 6.4vh), 56px) !important; margin:2px 0 12px !important; }
+    .p-cuerpo .acciones { padding:14px 18px 12px; gap:9px !important; }
+    .acc-tit { font-size:22px; }
+    .portada .acciones .el-co { padding:20px 48px 10px 16px !important; }
+    .portada .acciones .el-co .el-pre { font-size:46px !important; }
+    .el-es .el-pre { font-size:32px !important; }
+    .portada .ver-versiones .vv-txt small { display:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -587,6 +622,7 @@
         <p class="entradilla">Escribes el tema. Claude hace el guion, la voz, la animación, la música y los subtítulos. <b>Tú solo escribes la frase.</b></p>
         <ul class="chips"><li class="c1">+35 estilos</li><li class="c2">Windows y Mac</li><li class="c3">Se publica solo</li><li class="c4">Sin cuotas</li></ul>
         <div class="acciones">
+          <p class="acc-tit">Elige tu versión <span>· pago único</span></p>
           <div class="elige">
             <a class="boton el-co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="el-sello">⭐ Recomendada</span><span class="el-nom">Completo</span><span class="el-pre">69 €</span><span class="el-que">Hace, <b>publica</b> y <b>responde</b></span></a>
             <a class="el-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="el-nom">Esencial</span><span class="el-pre">39 €</span><span class="el-que">Solo hace los vídeos</span></a>
