@@ -679,8 +679,8 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Solo 6 licencias por versión. Luego sube.</span></div>
       </div>
       <div class="of-pack">
-        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>49 €</b> <em>+10 €</em></span><span class="of-quedan">Quedan <b id="quedan-esencial">4</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
         <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>89 €</b> <em>+20 €</em></span><span class="of-quedan">Quedan <b id="quedan-completo">2</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>49 €</b> <em>+10 €</em></span><span class="of-quedan">Quedan <b id="quedan-esencial">4</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
       </div>
       <div class="of-pie">
         <p>Sin cuotas · Tuyo para siempre · Descarga al momento<br><a class="of-ver" href="#versiones">🔍 ¿Qué incluye cada versión?</a></p>
@@ -861,7 +861,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <div class="vs-a"><h3 class="vs-tit"><span class="vs-marca">✗</span> Por encargo</h3>
           <ul class="vs-lineas"><li><span class="vs-ico">👥</span><b>5</b> personas</li><li><span class="vs-ico">⏳</span><b>3–7</b> días</li><li><span class="vs-ico">💸</span><b>300–1.000 €</b> por vídeo</li></ul></div>
         <div class="vs-b"><h3 class="vs-tit"><span class="vs-marca">✓</span> Con la skill</h3>
-          <ul class="vs-lineas"><li><span class="vs-ico">💬</span><b>1</b> frase</li><li><span class="vs-ico">⚡</span><b>30 min – 2 h</b> sin ti delante</li><li><span class="vs-ico">💰</span><b>39 €</b> una vez</li></ul></div>
+          <ul class="vs-lineas"><li><span class="vs-ico">💬</span><b>1</b> frase</li><li><span class="vs-ico">⚡</span><b>30 min – 2 h</b> sin ti delante</li><li><span class="vs-ico">💰</span>desde <b>39 €</b>, una vez</li></ul></div>
       </div>
       <p class="suave peq nota">Tarifas freelance habituales en España.</p>
     </div>
@@ -874,7 +874,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
       <dl class="ficha">
         <div><dt>Claude</dt><dd>Plan Pro o superior. Se paga aparte, a Anthropic.</dd></div>
         <div><dt>Ordenador</dt><dd>Windows 10/11 o Mac. 8 GB de RAM.</dd></div>
-        <div><dt>Instalación</dt><dd>20 minutos. Sin programar.</dd></div>
+        <div><dt>Instalación</dt><dd>20-30 minutos. Sin programar.</dd></div>
         <div><dt>Opcional</dt><dd>ElevenLabs y Gemini, con tus cuentas.</dd></div>
         <div><dt>Solo Completo</dt><dd>Apps gratis de Meta y Google. Claude te guía. El bot usa la API de Anthropic (pago por uso).</dd></div>
       </dl>
@@ -1076,7 +1076,12 @@ var QUEDAN = { esencial: 4, completo: 2 };
     if (utm.length) { var u = new URL(a.href); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString(); }
     a.addEventListener("click", function (e) {
       var v = a.dataset.v, valor = v === "completo" ? 69 : 39;
-      try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: v, content_ids: ["piloto-automatico-" + v], content_type: "product", currency: "EUR", value: valor, num_items: 1 }); } catch (x) {}
+      // InitiateCheckout una sola vez por visita (doble clic, volver atrás y pulsar otra vez…)
+      var ya = window.__ic; try { ya = ya || sessionStorage.getItem("ic-enviado"); } catch (x) {}
+      if (!ya) {
+        window.__ic = 1; try { sessionStorage.setItem("ic-enviado", "1"); } catch (x) {}
+        try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: v, content_ids: ["piloto-automatico-" + v], content_type: "product", currency: "EUR", value: valor, num_items: 1 }); } catch (x) {}
+      }
       ev("clic_comprar", { boton: a.id, version: v, value: valor, currency: "EUR" });
       try { if (window.clarity) { clarity("set", "boton_compra", a.id); clarity("event", "clic_" + a.id); } } catch (x) {}
       // Pequeña espera para que el evento salga antes de ir a Gumroad (no con Ctrl/Cmd o clic central).
