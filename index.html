@@ -315,6 +315,13 @@
   .resena .quien { display:flex; gap:12px; align-items:center; margin-top:auto; font-size:15px; }
   .resena .av { width:40px; height:40px; border-radius:50%; background:var(--tinta); color:var(--claro); display:grid; place-items:center; font-weight:700; }
   .resena .tipo { color:var(--suave); font-size:13.5px; }
+  .resena-ejemplo { position:relative; border-style:dashed; border-color:var(--regla); background:transparent; color:var(--suave); }
+  .resena-ejemplo .ej { position:absolute; top:-11px; right:14px; background:var(--claro); border:1.5px dashed var(--regla); padding:1px 8px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .resena-ejemplo .est { color:var(--regla); }
+  .resena-ejemplo .hueco { font-style:italic; }
+  .resena-ejemplo .raya { display:block; height:9px; border-radius:5px; background:var(--regla); opacity:.5; }
+  .resena-ejemplo .raya.corta { width:60%; }
+  .resena-ejemplo .av { background:var(--regla); }
   .resenas-vacio { grid-column:1/-1; border:2px dashed var(--regla); padding:24px; text-align:center; color:var(--suave); }
   .vistas { margin:36px 0 0; } .vistas img { width:100%; height:auto; border:2px solid var(--tinta); display:block; }
   .vistas figcaption { font-size:14px; color:var(--suave); margin-top:8px; }
@@ -637,17 +644,27 @@ var PIXEL = "1517382723618493";
   var lista = document.getElementById("resenas-lista"), media = document.getElementById("resenas-media");
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
   function vacio() { lista.innerHTML = '<div class="resenas-vacio">Acabamos de lanzar: aún no hay valoraciones de compradores. Las primeras saldrán aquí tal cual nos lleguen.</div>'; media.textContent = ""; }
+  // Hueco «Ejemplo»: tarjeta maquetada sin texto ni nombre (nada inventado), hasta que llegue una reseña real.
+  function ejemplo(x) {
+    return '<article class="resena resena-ejemplo"><span class="ej">Ejemplo</span><div class="est" aria-hidden="true">★★★★★</div>' +
+      '<p class="hueco">Aquí irá la opinión real de un comprador.</p><span class="raya"></span><span class="raya corta"></span>' +
+      '<div class="quien"><span class="av">?</span><span><b>Nombre</b> · @cuenta' + (x && x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
+  }
   fetch("resenas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    var r = (Array.isArray(d) ? d : d.resenas || []).filter(function (x) { return x && String(x.texto || "").trim() && String(x.nombre || "").trim(); });
-    if (!r.length) return vacio();
+    var todas = (Array.isArray(d) ? d : d.resenas || []).filter(Boolean);
+    function real(x) { return String(x.texto || "").trim() && String(x.nombre || "").trim(); }
+    var r = todas.filter(real), huecos = todas.filter(function (x) { return !real(x); });
+    if (!todas.length) return vacio();
     var suma = 0;
     lista.innerHTML = r.map(function (x) {
       var e = Math.max(1, Math.min(5, Math.round(+x.estrellas || 5))); suma += e;
       return '<article class="resena"><div class="est" aria-label="' + e + ' de 5 estrellas">' + "★★★★★".slice(0, e) + '<span style="opacity:.25">' + "★★★★★".slice(e) + '</span></div>' +
         '<p>' + esc(x.texto) + '</p><div class="quien"><span class="av">' + esc(String(x.nombre).trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(x.nombre) + '</b>' +
         (x.cuenta ? ' · ' + esc(x.cuenta) : '') + (x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
-    }).join("");
-    media.textContent = "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones");
+    }).join("") + huecos.map(ejemplo).join("");
+    media.textContent = r.length
+      ? "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones")
+      : "Acabamos de lanzar: aún no hay valoraciones. Las tarjetas marcadas «Ejemplo» se cambian por reseñas reales según lleguen.";
   }).catch(vacio);
 })();
 
