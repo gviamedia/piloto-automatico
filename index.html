@@ -647,16 +647,17 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .p2-sello { position:absolute; top:-10px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--cta); color:var(--tinta); font-size:11px; font-weight:750; padding:2px 8px; border-radius:99px; border:1.5px solid var(--tinta); }
   .p2-boton { border-radius:12px !important; font-family:var(--sans); font-weight:750; letter-spacing:.005em; }
   .p2-pie { font-size:14px; color:var(--suave); margin:10px 0 0; }
+  .p2-ver { margin-top:12px; font-size:15px; color:var(--tinta); text-decoration:underline; text-decoration-color:var(--rojo); text-underline-offset:3px; }
   /* aviso de cookies: franja fina arriba, sin tapar el vídeo ni el botón */
   .cookies { top:0 !important; bottom:auto !important; left:0 !important; right:0 !important; max-width:none !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--regla) !important; box-shadow:none !important; padding:6px 12px !important; font-size:12.5px !important; flex-direction:row !important; align-items:center; justify-content:space-between; gap:8px !important; }
   .cookies button { padding:4px 10px !important; font-size:12.5px !important; }
   @media (min-width:900px) {
     .p2 { padding:56px 0 72px; }
-    .p2 .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"eti vid" "h1 vid" "sub vid" "bot vid" "pre vid" "pie vid"; grid-template-rows:auto auto auto auto auto 1fr; max-width:1080px; text-align:left; justify-items:start; align-items:start; column-gap:72px; }
+    .p2 .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"eti vid" "h1 vid" "sub vid" "bot vid" "pre vid" "ver vid" "pie vid"; grid-template-rows:auto auto auto auto auto auto 1fr; max-width:1080px; text-align:left; justify-items:start; align-items:start; column-gap:72px; }
     .p2-eti { grid-area:eti; } .p2-h1 { grid-area:h1; font-size:clamp(48px,5.2vw,78px); margin:10px 0 16px; }
     .p2-sub { grid-area:sub; font-size:19px; max-width:38ch; margin-bottom:24px; }
     .p2-video { grid-area:vid; width:300px; align-self:center; }
-    .p2-boton { grid-area:bot; margin-top:0; } .p2-precios { grid-area:pre; margin-top:22px; } .p2-pie { grid-area:pie; }
+    .p2-boton { grid-area:bot; margin-top:0; } .p2-precios { grid-area:pre; margin-top:22px; } .p2-ver { grid-area:ver; } .p2-pie { grid-area:pie; }
     .cookies { top:auto !important; bottom:calc(var(--alto-barra, 0px) + 14px) !important; left:16px !important; right:auto !important; width:auto !important; border:1px solid var(--regla) !important; border-radius:8px; }
   }
 </style>
@@ -683,7 +684,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
       </div>
       <a class="boton p2-boton" href="#muestras" id="p2-ver">Ver reels hechos así</a>
-      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><p class="p2-pie">Pago único · sin cuotas · 7 días de garantía</p>
+      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="#versiones"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="#versiones"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Pago único · sin cuotas · 7 días de garantía</p>
     </div>
   </section>
 
