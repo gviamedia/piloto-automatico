@@ -623,6 +623,34 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .peg-es b { font-size:26px !important; }
   @media (max-width:420px) { .peg-es { min-width:96px; padding:5px 8px !important; } .peg-es b { font-size:23px !important; } .peg-fila .boton { font-size:14.5px !important; } }
 </style>
+
+<style>
+  /* PORTADA v2 (borrador 11/12) */
+  .p2 { padding:30px 0 36px; }
+  .p2 .ancho { display:flex; flex-direction:column; align-items:center; text-align:center; max-width:620px; }
+  .p2-eti { font-size:13px; font-weight:650; color:var(--suave); letter-spacing:.02em; }
+  .p2-h1 { font-size:clamp(32px,9vw,64px); line-height:1; letter-spacing:-.025em; margin:8px 0 10px; }
+  .p2-h1 em { font-style:italic; text-decoration:underline; text-decoration-color:var(--rojo); text-decoration-thickness:.09em; text-underline-offset:.1em; }
+  .p2-sub { font-size:15.5px; line-height:1.4; margin:0 0 14px; max-width:34ch; }
+  .p2-video { position:relative; width:min(40vw,210px); aspect-ratio:9/16; border:3px solid var(--tinta); border-radius:18px; overflow:hidden; background:var(--tinta); box-shadow:8px 8px 0 var(--rojo); }
+  .p2-video video { width:100%; height:100%; object-fit:cover; display:block; }
+  .p2-boton { margin-top:16px; justify-content:center; width:min(100%,360px); }
+  .p2-precios { display:grid; grid-template-columns:1.12fr 1fr; gap:10px; margin-top:16px; width:min(100%,360px); }
+  .p2-pr { position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; text-decoration:none; border-radius:12px; padding:14px 10px 11px; line-height:1.15; transition:transform .15s ease; }
+  .p2-pr:active { transform:scale(.98); }
+  .p2-nom { font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .p2-pr b { font-family:var(--serif); font-weight:600; font-size:30px; letter-spacing:-.01em; }
+  .p2-pr small { font-family:var(--sans); font-size:12.5px; font-weight:600; opacity:.8; }
+  .p2-pr.co { background:var(--tinta); color:var(--claro); box-shadow:4px 4px 0 var(--rojo); }
+  .p2-pr.co b { color:var(--cta); font-size:32px; }
+  .p2-pr.es { background:var(--claro); color:var(--tinta); border:1.5px solid var(--regla); }
+  .p2-sello { position:absolute; top:-10px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--cta); color:var(--tinta); font-size:11px; font-weight:750; padding:2px 8px; border-radius:99px; border:1.5px solid var(--tinta); }
+  .p2-boton { border-radius:12px !important; font-family:var(--sans); font-weight:750; letter-spacing:.005em; }
+  .p2-pie { font-size:14px; color:var(--suave); margin:10px 0 0; }
+  /* aviso de cookies: franja fina arriba, sin tapar el vídeo ni el botón */
+  .cookies { top:0 !important; bottom:auto !important; left:0 !important; right:0 !important; max-width:none !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--regla) !important; box-shadow:none !important; padding:6px 12px !important; font-size:12.5px !important; flex-direction:row !important; align-items:center; justify-content:space-between; gap:8px !important; }
+  .cookies button { padding:4px 10px !important; font-size:12.5px !important; }
+</style>
 </head>
 <body>
 
@@ -635,40 +663,18 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 
 <main>
 
-  <!-- 1. PORTADA -->
-  <section class="portada">
+  <!-- 1. PORTADA v2 (borrador 11/12): sigue el gancho del anuncio, vídeo arriba, un solo botón; los precios bajan a la sección siguiente -->
+  <section class="p2" id="portada">
     <div class="ancho">
-      <div class="p-tit">
-        <span class="etiqueta">Skill para Claude Code · versión 1, diciembre de 2026</span>
-        <h1>De una frase a un reel <em>terminado</em>… y se publica solo.</h1>
+      <span class="p2-eti">Skill para Claude Code · Windows y Mac</span>
+      <h1 class="p2-h1" id="p2-h1">Escribes una frase. Te llega el reel <em>terminado</em>.</h1>
+      <p class="p2-sub" id="p2-sub">Guion, voz, animación y subtítulos. <b>Y se publica solo.</b></p>
+      <div class="p2-video">
+        <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Así se hace un reel con la skill"></video>
+        <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
       </div>
-      <div class="p-cuerpo">
-        <p class="entradilla">Escribes el tema. Claude hace el guion, la voz, la animación, la música y los subtítulos. <b>Tú solo escribes la frase.</b></p>
-        <ul class="chips"><li class="c1">+35 estilos</li><li class="c2">Windows y Mac</li><li class="c3">Se publica solo</li><li class="c4">Sin cuotas</li></ul>
-        <div class="acciones">
-          <p class="acc-tit">Elige tu versión <span>· pago único</span></p>
-          <div class="elige">
-            <a id="hero-completo" class="boton el-co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="el-sello">⭐ Recomendada</span><span class="el-nom">Completo</span><span class="el-pre">69 €</span><span class="el-que">Hace, <b>publica</b> y <b>responde</b></span></a>
-            <a id="hero-esencial" class="el-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="el-nom">Esencial</span><span class="el-pre">39 €</span><span class="el-que">Solo hace los vídeos</span></a>
-          </div>
-          <a class="ver-versiones" href="#versiones"><span class="vv-ico">🔍</span><span class="vv-txt"><b>¿Qué diferencia hay?</b><small>Lo que incluye cada una, de un vistazo</small></span><span class="vv-ir">Compáralas ↓</span></a>
-          <p class="acc-pie"><span class="desde">Pago único · Sin cuotas · Tuyo para siempre · 7 días de garantía</span></p>
-        </div>
-      </div>
-      <div class="p-pruebas">
-        <dl class="pruebas">
-          <div><dt>1 frase</dt><dd>Es lo que escribes.</dd></div>
-          <div><dt>30 min – 2 h</dt><dd>Según calidad y modelo. Sin ti delante.</dd></div>
-        </dl>
-        <p class="ficha-corta">Vertical 1080 × 1920 · 20 a 70 s · Uso comercial</p>
-      </div>
-      <div class="escena video-portada" id="escena">
-        <div class="bloque"></div>
-        <div class="tel tv">
-          <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" muted loop playsinline preload="metadata" aria-label="Vídeo de presentación de la skill"></video>
-          <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
-        </div>
-      </div>
+      <a class="boton p2-boton" href="#muestras" id="p2-ver">Ver reels hechos así</a>
+      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><p class="p2-pie">Pago único · sin cuotas · 7 días de garantía</p>
     </div>
   </section>
 
@@ -1017,7 +1023,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">2</b> de 6</small>
 </div>
 <div class="cookies" id="cookies" hidden>
-  <p>🍪 Usamos cookies de medición (Meta y Clarity). <a href="#legal">Info</a></p>
+  <p>🍪 Cookies de medición. <a href="#legal">Info</a></p>
   <div><button type="button" id="ck-si">Vale</button></div>
 </div>
 
@@ -1147,7 +1153,7 @@ var QUEDAN = { esencial: 4, completo: 2 };
   medir(); window.addEventListener("resize", medir);
 })();
 (function () {
-  var b = document.getElementById("pegajoso"), e = document.querySelector(".elige");
+  var b = document.getElementById("pegajoso"), e = document.querySelector("#p2-ver");
   if (!b || !e) return;
   function mirar() {
     var r = e.getBoundingClientRect(), ver = r.bottom > 0 && r.top < window.innerHeight;
@@ -1159,5 +1165,15 @@ var QUEDAN = { esencial: 4, completo: 2 };
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1486383586759122&ev=PageView&noscript=1"></noscript>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "69a12142888442368358023952fe8c31"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Titular según el anuncio (utm_content), para que la web siga lo que prometía el vídeo */
+(function(){
+  var c=""; try{ c=new URLSearchParams(location.search).get("utm_content")||""; }catch(e){}
+  var t=document.getElementById("p2-h1"), s=document.getElementById("p2-sub"); if(!t||!s) return;
+  if(/^A2/.test(c)){ t.innerHTML="Tú a lo tuyo. Claude hace los reels <em>y los publica</em>."; s.innerHTML="Una frase y te llega el reel hecho. <b>Y se sube solo.</b>"; }
+  else if(/^A3/.test(c)){ t.innerHTML="Los vídeos de tu negocio, <em>sin grabar nada</em>."; s.innerHTML="Escribes de qué va y Claude lo hace entero. <b>Y lo publica.</b>"; }
+  else if(/^A4/.test(c)){ t.innerHTML="Le pides un reel a Claude. <em>Lo hace, lo revisa y lo publica.</em>"; }
+})();
+</script>
 </body>
 </html>
