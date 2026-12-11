@@ -1087,7 +1087,7 @@ var QUEDAN = { esencial: 4, completo: 2 };
   // Aviso de cookies: solo informa; «Vale» lo cierra para siempre.
   var caja = document.getElementById("cookies"), CLAVE = "aviso-cookies";
   var visto = null; try { visto = localStorage.getItem(CLAVE); } catch (e) {}
-  if (!visto) caja.hidden = false;
+  /* aviso de cookies desactivado por decisión de Martín (11/12): la info está en el pie */
   document.getElementById("ck-si").onclick = function () { try { localStorage.setItem(CLAVE, "1"); } catch (e) {} caja.hidden = true; };
 
   // utm_* de la URL de la web → enlaces de Gumroad
