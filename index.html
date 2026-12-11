@@ -651,9 +651,13 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   /* tabla de versiones: la cabecera tiene 3 celdas y las filas 4; la primera ocupa icono + texto */
   .vr-head > span:first-child { grid-column:1 / 3; }
   .versiones .vr-cab h2 { margin-left:auto; margin-right:auto; }
+  /* revisión 11/12: titulares sin palabras sueltas, tabla en móvil y aviso de cookies flotante abajo */
+  h1, h2, h3 { text-wrap:balance; }
+  @media (max-width:600px) { .vr-head, .vr-tabla li { grid-template-columns:26px 1fr 66px 66px !important; } .vr-h b { font-size:12px !important; letter-spacing:-.01em; } }
   /* aviso de cookies: franja fina arriba, sin tapar el vídeo ni el botón */
   .cookies { top:0 !important; bottom:auto !important; left:0 !important; right:0 !important; max-width:none !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--regla) !important; box-shadow:none !important; padding:6px 12px !important; font-size:12.5px !important; flex-direction:row !important; align-items:center; justify-content:space-between; gap:8px !important; }
   .cookies button { padding:4px 10px !important; font-size:12.5px !important; }
+  .cookies { top:auto !important; bottom:calc(var(--alto-barra, 0px) + 10px) !important; left:10px !important; right:10px !important; width:auto !important; max-width:420px !important; margin:0 auto !important; border:1px solid var(--regla) !important; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.25) !important; }
   @media (min-width:900px) {
     .p2 { padding:56px 0 72px; }
     .p2 .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"eti vid" "h1 vid" "sub vid" "bot vid" "pre vid" "ver vid" "pie vid"; grid-template-rows:auto auto auto auto auto auto 1fr; max-width:1080px; text-align:left; justify-items:start; align-items:start; column-gap:72px; }
@@ -661,7 +665,6 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
     .p2-sub { grid-area:sub; font-size:19px; max-width:38ch; margin-bottom:24px; }
     .p2-video { grid-area:vid; width:300px; align-self:center; }
     .p2-boton { grid-area:bot; margin-top:0; } .p2-precios { grid-area:pre; margin-top:22px; } .p2-ver { grid-area:ver; } .p2-pie { grid-area:pie; }
-    .cookies { top:auto !important; bottom:calc(var(--alto-barra, 0px) + 14px) !important; left:16px !important; right:auto !important; width:auto !important; border:1px solid var(--regla) !important; border-radius:8px; }
   }
 </style>
 </head>
@@ -687,7 +690,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
       </div>
       <a class="boton p2-boton" href="#muestras" id="p2-ver">Ver reels hechos así</a>
-      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="#versiones"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="#versiones"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Pago único · sin cuotas · 7 días de garantía</p>
+      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="#versiones"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="#versiones"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Pago único · sin cuotas · 14 días de garantía</p>
     </div>
   </section>
 
@@ -951,9 +954,9 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
           <a id="precios-esencial" class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
           <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
       </div>
-      <p class="garantia-boton">✅ 7 días de garantía: si no te convence, te devolvemos el dinero.</p>
+      <p class="garantia-boton">✅ 14 días de garantía: si no te convence, te devolvemos el dinero.</p>
       <!-- PRECIOS: 39 € / 69 € de lanzamiento; después 49 € / 89 €. -->
-      <div class="consent"><b>Entrega inmediata y desistimiento.</b> Es contenido digital que se entrega al instante. Al comprar, aceptas expresamente que la entrega empiece de inmediato y que, una vez entregado, pierdes el derecho de desistimiento de 14 días. No afecta a tus derechos de conformidad ni a la garantía de 7 días.</div>
+      <div class="consent"><b>Entrega inmediata y 14 días para devolverlo.</b> Es contenido digital y te llega al instante. Aunque ya lo hayas descargado, tienes 14 días desde la compra para pedirnos que te devolvamos el dinero. Además conservas tus derechos de conformidad.</div>
       <p class="suave peq pie-precio">IVA incluido. Pagas en Gumroad. <a href="#terminos">Licencia y términos</a>.</p>
     </div>
   </section>
@@ -962,8 +965,8 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <section style="padding-top:0">
     <div class="ancho rv">
       <div class="tres">
-        <div><h3>7 días de garantía</h3>
-          <p class="peq">¿No te convence o no se instala? Escríbenos en los 7 días siguientes a la compra a <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a> y te devolvemos el dinero. Sin preguntas.</p>
+        <div><h3>14 días de garantía</h3>
+          <p class="peq">¿No te convence o no se instala? Escríbenos en los 14 días siguientes a la compra a <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a> y te devolvemos el dinero. Sin preguntas.</p>
           <p class="peq suave">Sin garantía de visitas.</p></div>
         <div><h3>Quién la vende</h3>
           <p class="peq">GVIA Media.</p>
@@ -993,7 +996,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <details><summary>¿Tengo que pagar algo más?</summary><p>Tu plan de Claude (Pro o más). Lo demás es opcional. La skill se paga una vez.</p></details>
         <details><summary>¿Los vídeos salen sin errores?</summary><p>Se revisa solo y caza los fallos típicos. ¿Quieres cambiar un plano? Lo pides y lo rehace. Revisa los datos antes de publicar.</p></details>
         <details><summary>¿Puedo usarlos para mi negocio o mis clientes?</summary><p>Sí, también monetizados. Si una red pide marcar la IA, márcalo.</p></details>
-        <details><summary>¿Y si no me convence?</summary><p>Tienes 7 días de garantía. Escríbenos y te devolvemos el dinero.</p></details>
+        <details><summary>¿Y si no me convence?</summary><p>Tienes 14 días de garantía. Escríbenos y te devolvemos el dinero.</p></details>
       </div>
     </div>
   </section>
@@ -1020,7 +1023,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 <footer id="legal">
   <div class="ancho">
     <p><b>Vendedor:</b> GVIA Media · <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a></p>
-    <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata y renuncia al desistimiento aceptada al comprar; garantía de 7 días con devolución del dinero; sin garantía de resultados.</p>
+    <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata; 14 días desde la compra para desistir y recuperar el dinero; sin garantía de resultados.</p>
     <p><b>Privacidad y cookies:</b> esta página usa el píxel de Meta (para medir los anuncios) y Microsoft Clarity (mapas de calor y grabaciones anónimas de la visita), que guardan cookies de medición. También usamos Cloudflare Web Analytics, que no usa cookies. Puedes bloquearlas o borrarlas desde los ajustes de tu navegador. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
     <p><b>Impuestos:</b> Gumroad actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
     <p>Los fotogramas de estilos son de vídeos hechos con la skill. Las portadas de «Formatos que ya arrasan» son de cada cuenta y enlazan a su reel en Instagram. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
