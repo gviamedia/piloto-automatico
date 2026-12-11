@@ -1088,7 +1088,7 @@ var QUEDAN = { esencial: 4, completo: 2 };
   q.forEach(function (v, k) { if (/^utm_/i.test(k)) utm.push([k, v]); });
   var botones = document.querySelectorAll("a[data-comprar][data-v]");
   botones.forEach(function (a) {
-    if (utm.length) { var u = new URL(a.href); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString(); }
+    var u = new URL(a.href); u.searchParams.set("wanted", "true"); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString();
     a.addEventListener("click", function (e) {
       var v = a.dataset.v, valor = v === "completo" ? 69 : 39;
       // InitiateCheckout una sola vez por visita (doble clic, volver atrás y pulsar otra vez…)
