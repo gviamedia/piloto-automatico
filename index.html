@@ -648,6 +648,9 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .p2-boton { border-radius:12px !important; font-family:var(--sans); font-weight:750; letter-spacing:.005em; }
   .p2-pie { font-size:14px; color:var(--suave); margin:10px 0 0; }
   .p2-ver { margin-top:12px; font-size:15px; color:var(--tinta); text-decoration:underline; text-decoration-color:var(--rojo); text-underline-offset:3px; }
+  /* tabla de versiones: la cabecera tiene 3 celdas y las filas 4; la primera ocupa icono + texto */
+  .vr-head > span:first-child { grid-column:1 / 3; }
+  .versiones .vr-cab h2 { margin-left:auto; margin-right:auto; }
   /* aviso de cookies: franja fina arriba, sin tapar el vídeo ni el botón */
   .cookies { top:0 !important; bottom:auto !important; left:0 !important; right:0 !important; max-width:none !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--regla) !important; box-shadow:none !important; padding:6px 12px !important; font-size:12.5px !important; flex-direction:row !important; align-items:center; justify-content:space-between; gap:8px !important; }
   .cookies button { padding:4px 10px !important; font-size:12.5px !important; }
