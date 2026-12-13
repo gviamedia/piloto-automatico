@@ -641,6 +641,21 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .al-correo-caja { max-width:760px; margin:14px auto 0; text-align:center; }
   .solo-movil { display:none; }
   @media (max-width:760px) { .solo-movil { display:block; margin-top:14px; padding:12px 14px; border:2px solid var(--tinta); background:var(--claro); text-decoration:none; } }
+
+  /* bloque de confianza bajo los precios y botón de reseñas en la portada (13/12) */
+  .confianza { max-width:760px; margin:22px auto 0; display:grid; gap:0; border:2px solid var(--tinta); background:var(--claro); }
+  .cf-item { display:flex; gap:14px; align-items:flex-start; padding:14px 18px; }
+  .cf-item + .cf-item { border-top:1px solid var(--regla); }
+  .cf-ico { font-size:20px; line-height:1.3; }
+  .cf-item b { display:block; font-size:15.5px; }
+  .cf-item span { font-size:14px; color:var(--suave); line-height:1.45; }
+  .cf-item span b { display:inline; color:var(--tinta); font-size:inherit; }
+  .al-correo-btn { display:inline-block; margin-top:4px; padding:11px 16px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); text-decoration:none; font-size:15px; }
+  .al-correo-btn:hover { background:var(--claro); }
+  .pie-precio { text-align:center; }
+  .p2-resenas { display:inline-block; margin:12px 0 0; color:var(--tinta); text-decoration:none; font-size:15px; }
+  .p2-resenas[hidden] { display:none; }
+  .p2-est { color:#e0a100; letter-spacing:1px; }
 </style>
 
 <style>
@@ -711,7 +726,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
       </div>
       <a class="boton p2-boton" href="#muestras" id="p2-ver">Ver reels hechos así</a>
-      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="p2-nom">Esencial</span><b>39 €</b><small>Reels listos para subir</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Sin mensualidades · tuyo para siempre · 14 días de garantía</p><p class="p2-req">✅ Funciona con tu <b>Claude Pro</b> (o superior) en <b>Windows o Mac</b>. Instalación guiada en 20-30 min.</p><a class="al-correo solo-movil" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-portada">📩 ¿Estás en el móvil? <b>Mándatelo al correo</b> y míralo luego en el ordenador</a>
+      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><span class="p2-nom">Esencial</span><b>39 €</b><small>Reels listos para subir</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><a class="p2-resenas" id="p2-resenas" href="#resenas" hidden><span class="p2-est">★★★★★</span> <b id="p2-media"></b> · <u>Ver reseñas</u></a><p class="p2-pie">Sin mensualidades · tuyo para siempre · 14 días de garantía</p><p class="p2-req">✅ Funciona con tu <b>Claude Pro</b> (o superior) en <b>Windows o Mac</b>. Instalación guiada en 20-30 min.</p><a class="al-correo solo-movil" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-portada">📩 ¿Estás en el móvil? <b>Mándatelo al correo</b> y míralo luego en el ordenador</a>
     </div>
   </section>
 
@@ -730,6 +745,14 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <p>Sin mensualidades · Tuyo para siempre · Descarga al momento<br><a class="of-ver" href="#versiones">🔍 ¿Qué incluye cada versión?</a></p>
         <a id="oferta-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
       </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS (se editan en editar-resenas.html) -->
+  <section id="resenas" hidden>
+    <div class="ancho rv">
+      <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p></header>
+      <div class="resenas" id="resenas-lista"></div>
     </div>
   </section>
 
@@ -976,12 +999,13 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
           <a id="precios-esencial" class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
           <p class="bajo-boton">Sin mensualidades · Tuyo para siempre · Descarga al momento</p></div>
       </div>
-      <p class="garantia-boton">✅ 14 días de garantía: si no te convence, te devolvemos el dinero.</p>
-      <p class="aviso-pago">🔒 <b>Al pulsar vas a Gumroad</b>, nuestra plataforma de cobro (la página está en inglés). Allí verás el precio sin IVA y el IVA aparte: <b>32,23 € + 6,77 € de IVA = 39 €</b> en la Esencial y <b>57,02 € + 11,97 € = 68,99 €</b> en la Completa. El archivo te llega al momento a tu correo.</p>
-      <p class="al-correo-caja"><a class="al-correo" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-precios">📩 <b>¿Ahora no puedes?</b> Mándatelo al correo: te enviamos la web, un vídeo de cómo se hace un reel y la lista de lo que necesitas. Gratis.</a></p>
-      <!-- PRECIOS: 39 € / 69 € de lanzamiento; después 49 € / 89 €. -->
-      <div class="consent"><b>Entrega inmediata y 14 días para devolverlo.</b> Es contenido digital y te llega al instante. Aunque ya lo hayas descargado, tienes 14 días desde la compra para pedirnos que te devolvamos el dinero. Además conservas tus derechos de conformidad.</div>
-      <p class="suave peq pie-precio">Precios con IVA incluido. Pagas en Gumroad. <a href="#terminos">Licencia y términos</a>.</p>
+      <div class="confianza">
+        <div class="cf-item"><span class="cf-ico">✅</span><div><b>14 días de garantía</b><span>Si no te convence, te devolvemos el dinero, aunque ya lo hayas descargado.</span></div></div>
+        <div class="cf-item"><span class="cf-ico">⚡</span><div><b>Entrega al momento</b><span>Te llega a tu correo nada más pagar.</span></div></div>
+        <div class="cf-item"><span class="cf-ico">🔒</span><div><b>Pago seguro con Gumroad</b><span>Su página está en inglés y separa el IVA: verás 32,23 € + 6,77 € = <b>39 €</b> (Completa: <b>68,99 €</b>).</span></div></div>
+      </div>
+      <p class="al-correo-caja"><a class="al-correo-btn" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-precios">📩 ¿Ahora no puedes? <b>Mándatelo al correo</b> →</a></p>
+      <p class="suave peq pie-precio">Precios con IVA incluido · Conservas tus derechos de conformidad · <a href="#terminos">Licencia y términos</a></p>
     </div>
   </section>
 
@@ -1003,12 +1027,6 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   </section>
 
   <!-- OPINIONES: se pintan desde resenas.json (solo las que tienen texto y nombre: reseñas REALES con permiso). -->
-  <section id="resenas" style="padding-top:0" hidden>
-    <div class="ancho rv">
-      <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p></header>
-      <div class="resenas" id="resenas-lista"></div>
-    </div>
-  </section>
 
   <!-- 10. PREGUNTAS -->
   <section id="preguntas" style="padding-top:0">
@@ -1110,6 +1128,7 @@ var FIN_LANZAMIENTO = new Date("2026-12-18T23:59:59+01:00").getTime();
         '<p>' + esc(x.texto) + '</p><div class="quien"><span class="av">' + esc(String(x.nombre).trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(x.nombre) + '</b>' +
         (x.cuenta ? ' · ' + esc(x.cuenta) : '') + (x.tipo ? '<br><span class="tipo">' + esc(x.tipo) + '</span>' : '') + '</span></div></article>';
     }).join("");
+    var pb = document.getElementById("p2-resenas"); if (pb) { document.getElementById("p2-media").textContent = (suma / r.length).toFixed(1).replace(".", ",") + " de 5 (" + r.length + " reseñas)"; pb.hidden = false; }
     media.textContent = "Media " + (suma / r.length).toFixed(1).replace(".", ",") + " de 5 · " + r.length + (r.length === 1 ? " valoración" : " valoraciones");
   }).catch(vacio);
 })();
