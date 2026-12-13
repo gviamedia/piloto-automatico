@@ -1100,7 +1100,7 @@ var FIN_LANZAMIENTO = new Date("2026-12-18T23:59:59+01:00").getTime();
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
   function vacio() { var sec = document.getElementById("resenas"); if (sec) sec.hidden = true; }
   fetch("resenas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    var r = (Array.isArray(d) ? d : d.resenas || []).filter(function (x) { return x && String(x.texto || "").trim() && String(x.nombre || "").trim(); });
+    var r = (Array.isArray(d) ? d : d.resenas || []).filter(function (x) { return x && x.visible !== false && String(x.texto || "").trim() && String(x.nombre || "").trim(); });
     if (!r.length) return vacio();
     document.getElementById("resenas").hidden = false;
     var suma = 0;

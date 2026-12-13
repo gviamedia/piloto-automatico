@@ -1,5 +1,5 @@
 {
-  "_LEEME": "Rellena solo con reseñas REALES de compradores, con su permiso. Una tarjeta solo sale en la web si tiene texto y nombre. Guía: resenas-COMO-EDITAR.md",
+  "_LEEME": "Se edita desde el panel: https://gviamedia.github.io/piloto-automatico/editar-resenas.html . Una tarjeta solo sale en la web si tiene texto, nombre y visible distinto de false.",
   "resenas": [
     {
       "estrellas": 5,

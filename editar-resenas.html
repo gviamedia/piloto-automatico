@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editar reseñas · Piloto Automático</title>
+<style>
+  :root { --papel:#f4efe4; --tinta:#17150f; --suave:#5a554b; --regla:#d2c9b5; --rojo:#c8361a; --cta:#c6ff1a; --claro:#fbf7ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; background:var(--papel); color:var(--tinta); font-size:16px; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 120px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  p.suave { color:var(--suave); margin:0 0 18px; font-size:14px; line-height:1.5; }
+  .caja { background:var(--claro); border:2px solid var(--tinta); padding:14px; margin-bottom:14px; }
+  label { display:block; font-size:13px; font-weight:650; margin:10px 0 4px; }
+  input, textarea, select { width:100%; font:inherit; padding:10px; border:1px solid var(--suave); background:#fff; border-radius:3px; }
+  textarea { min-height:90px; resize:vertical; }
+  .fila { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cab { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .cab b { font-size:15px; }
+  .estado { font-size:12px; font-weight:700; padding:3px 8px; border-radius:20px; }
+  .estado.si { background:var(--cta); } .estado.no { background:var(--regla); }
+  button { font:inherit; font-weight:700; padding:12px 16px; border:2px solid var(--tinta); background:var(--claro); cursor:pointer; border-radius:3px; }
+  button.prin { background:var(--cta); }
+  button.borrar { background:none; border:0; color:var(--rojo); padding:6px 0; font-size:14px; }
+  .barra { position:fixed; left:0; right:0; bottom:0; background:var(--papel); border-top:2px solid var(--tinta); padding:12px 16px; display:flex; gap:10px; justify-content:center; }
+  .barra button { flex:1; max-width:340px; }
+  #msg { font-size:14px; font-weight:650; margin:10px 0; min-height:20px; }
+  #msg.error { color:var(--rojo); }
+  .oculto { display:none; }
+  a { color:var(--tinta); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reseñas de la web</h1>
+  <p class="suave">Lo que guardes aquí sale en la web en 1-2 minutos. Una reseña solo se ve si tiene <b>texto</b> y <b>nombre</b> y está marcada como <b>visible</b>. La media de estrellas se calcula sola.</p>
+
+  <section id="acceso" class="caja oculto">
+    <b>Conectar con GitHub (solo la primera vez en este móvil u ordenador)</b>
+    <p class="suave" style="margin-top:8px">Pega aquí tu token de GitHub con permiso de escritura en <b>gviamedia/piloto-automatico</b>. Se guarda solo en este navegador; no se envía a ningún sitio salvo a GitHub.</p>
+    <label for="token">Token</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <p style="margin:12px 0 0"><button class="prin" id="conectar">Conectar</button></p>
+  </section>
+
+  <div id="msg"></div>
+  <div id="lista"></div>
+  <p><button id="nueva" class="oculto">+ Añadir reseña</button></p>
+  <p class="suave"><a href="./#resenas" target="_blank">Ver la web</a> · <a href="#" id="salir">Desconectar este navegador</a></p>
+</main>
+
+<div class="barra oculto" id="barra"><button class="prin" id="guardar">Guardar y publicar</button></div>
+
+<script>
+var REPO = "gviamedia/piloto-automatico", RUTA = "resenas.json", RAMA = "main";
+var CLAVE = "gh-token-resenas", datos = null, sha = null;
+var $ = function (id) { return document.getElementById(id); };
+function token() { try { return localStorage.getItem(CLAVE) || ""; } catch (e) { return ""; } }
+function msg(t, err) { var m = $("msg"); m.textContent = t; m.className = err ? "error" : ""; }
+function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+
+// UTF-8 seguro para base64
+function aB64(txt) { return btoa(unescape(encodeURIComponent(txt))); }
+function deB64(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, "")))); }
+
+function api(metodo, cuerpo) {
+  return fetch("https://api.github.com/repos/" + REPO + "/contents/" + RUTA + (metodo === "GET" ? "?ref=" + RAMA + "&t=" + Date.now() : ""), {
+    method: metodo,
+    headers: { "Authorization": "Bearer " + token(), "Accept": "application/vnd.github+json" },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || ("Error " + r.status)); return j; }); });
+}
+
+function cargar() {
+  msg("Cargando…");
+  api("GET").then(function (j) {
+    sha = j.sha; datos = JSON.parse(deB64(j.content));
+    if (!Array.isArray(datos.resenas)) datos.resenas = [];
+    datos.resenas.forEach(function (r) { if (r.visible === undefined) r.visible = true; });
+    pintar(); msg("");
+    $("acceso").classList.add("oculto"); $("nueva").classList.remove("oculto"); $("barra").classList.remove("oculto");
+  }).catch(function (e) {
+    msg("No se pudo cargar: " + e.message + ". Revisa el token.", true);
+    $("acceso").classList.remove("oculto");
+  });
+}
+
+function pintar() {
+  $("lista").innerHTML = datos.resenas.map(function (r, i) {
+    var lista = !!(String(r.texto || "").trim() && String(r.nombre || "").trim() && r.visible !== false);
+    return '<div class="caja" data-i="' + i + '">' +
+      '<div class="cab"><b>Reseña ' + (i + 1) + '</b><span class="estado ' + (lista ? "si" : "no") + '">' + (lista ? "Se ve en la web" : "No se ve") + '</span></div>' +
+      '<label>Texto</label><textarea data-k="texto">' + esc(r.texto) + '</textarea>' +
+      '<div class="fila"><div><label>Nombre</label><input data-k="nombre" value="' + esc(r.nombre) + '"></div>' +
+      '<div><label>Cuenta (opcional)</label><input data-k="cuenta" value="' + esc(r.cuenta) + '" placeholder="@usuario"></div></div>' +
+      '<div class="fila"><div><label>Sector</label><input data-k="tipo" value="' + esc(r.tipo) + '"></div>' +
+      '<div><label>Estrellas</label><select data-k="estrellas">' + [5, 4, 3, 2, 1].map(function (n) { return '<option value="' + n + '"' + ((+r.estrellas || 5) === n ? " selected" : "") + '>' + "★".repeat(n) + '</option>'; }).join("") + '</select></div></div>' +
+      '<label><input type="checkbox" data-k="visible" style="width:auto"' + (r.visible !== false ? " checked" : "") + '> Visible en la web</label>' +
+      '<button class="borrar" data-borrar="' + i + '">Borrar esta reseña</button></div>';
+  }).join("") || '<p class="suave">Todavía no hay reseñas. Pulsa «Añadir reseña».</p>';
+}
+
+function leerFormulario() {
+  document.querySelectorAll("#lista .caja").forEach(function (c) {
+    var r = datos.resenas[+c.dataset.i];
+    c.querySelectorAll("[data-k]").forEach(function (el) {
+      var k = el.dataset.k;
+      r[k] = el.type === "checkbox" ? el.checked : (k === "estrellas" ? +el.value : el.value.trim());
+    });
+  });
+}
+
+$("lista").addEventListener("click", function (e) {
+  var b = e.target.getAttribute("data-borrar"); if (b === null) return;
+  if (!confirm("¿Borrar esta reseña?")) return;
+  leerFormulario(); datos.resenas.splice(+b, 1); pintar();
+});
+$("lista").addEventListener("input", function () { leerFormulario(); });
+$("nueva").onclick = function () { leerFormulario(); datos.resenas.unshift({ estrellas: 5, texto: "", nombre: "", cuenta: "", tipo: "", visible: true }); pintar(); window.scrollTo(0, 0); };
+
+$("guardar").onclick = function () {
+  leerFormulario(); var b = this; b.disabled = true; msg("Guardando…");
+  var txt = JSON.stringify(datos, null, 2) + "\n";
+  api("PUT", { message: "Reseñas: actualizadas desde el panel", content: aB64(txt), sha: sha, branch: RAMA })
+    .then(function (j) { sha = j.content.sha; msg("Guardado. Sale en la web en 1-2 minutos."); pintar(); })
+    .catch(function (e) { msg("No se pudo guardar: " + e.message + (/sha/i.test(e.message) ? ". Alguien lo cambió a la vez: recarga la página." : ""), true); })
+    .then(function () { b.disabled = false; });
+};
+
+$("conectar").onclick = function () {
+  var t = $("token").value.trim(); if (!t) return;
+  try { localStorage.setItem(CLAVE, t); } catch (e) {}
+  $("token").value = ""; cargar();
+};
+$("salir").onclick = function (e) { e.preventDefault(); try { localStorage.removeItem(CLAVE); } catch (x) {} location.reload(); };
+
+if (token()) cargar(); else $("acceso").classList.remove("oculto");
+</script>
+</body>
+</html>
