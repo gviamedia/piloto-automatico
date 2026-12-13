@@ -3,87 +3,99 @@
   "resenas": [
     {
       "estrellas": 5,
-      "texto": "",
-      "nombre": "",
+      "texto": "No sabía muy bien cómo crear vídeos con IA y me ha sorprendido bastante. Lo mejor es que Claude se encarga prácticamente de todo, te va pidiendo los permisos necesarios y no tienes que estar pendiente de cada pequeño paso. Muy recomendable.",
+      "nombre": "Marta Martín",
       "cuenta": "",
-      "tipo": "Clínica"
+      "tipo": "Creación de contenido",
+      "visible": true
+    },
+    {
+      "estrellas": 5,
+      "texto": "Lo compré para agilizar la creación de contenido para redes sociales y la verdad es que estoy muy contento. Me ha gustado especialmente lo fácil que es poner en marcha todo el proceso con Claude.",
+      "nombre": "Clàudia Soler",
+      "cuenta": "",
+      "tipo": "Marketing digital",
+      "visible": true
+    },
+    {
+      "estrellas": 5,
+      "texto": "Había probado otras formas de generar vídeos y acababa perdiendo muchísimo tiempo. Con estas skills tengo un flujo de trabajo mucho más organizado. Se nota la diferencia respecto a utilizar prompts sueltos.",
+      "nombre": "Xoán Fernández",
+      "cuenta": "",
+      "tipo": "Emprendimiento",
+      "visible": true
+    },
+    {
+      "estrellas": 5,
+      "texto": "Una de las cosas que más valoro es que no necesitas saber programar. Claude va haciendo el trabajo y te pide autorización cuando necesita acceder a alguna herramienta. Para alguien que empieza con esto es una pasada.",
+      "nombre": "Unai Aramburu",
+      "cuenta": "",
+      "tipo": "Creación audovisual",
+      "visible": true
+    },
+    {
+      "estrellas": 4,
+      "texto": "Muy buen paquete y bastante completo. Lo único es que alguna herramienta externa como una voz mejor con Elevenlabs tienen su propio coste (1 euro al mes con promoción) y hay que tenerlo en cuenta. Aunque sí que es verdad que hay voz gratis que también está bien. Por lo demás, las skills funcionan muy bien y facilitan mucho el trabajo.",
+      "nombre": "Javi Fernández",
+      "cuenta": "",
+      "tipo": "Marketing digital",
+      "visible": true
+    },
+    {
+      "estrellas": 4,
+      "texto": "Estoy bastante satisfecho. Hay que tener en cuenta que la IA no siempre genera exactamente lo que tienes en mente y alguna vez toca repetir una escena. Aun así, el flujo de trabajo que consigues con Claude es muy bueno.",
+      "nombre": "Brais Rodríguez",
+      "cuenta": "",
+      "tipo": "Creación de contenido",
+      "visible": true
+    },
+    {
+      "estrellas": 5,
+      "texto": "Me ha gustado mucho el planteamiento. No son simplemente prompts para copiar y pegar, sino herramientas que hacen que Claude trabaje de una forma mucho más estructurada. Hay bastantes posibilidades.",
+      "nombre": "Álvaro Martín",
+      "cuenta": "",
+      "tipo": "Inteligencia artificial",
+      "visible": true
+    },
+    {
+      "estrellas": 5,
+      "texto": "Lo estoy utilizando para crear vídeos promocionales y me está ahorrando bastante trabajo. Me gusta que puedas partir de una idea y dejar que Claude vaya desarrollando el proceso. Muy buena compra.",
+      "nombre": "Aleix Puig Ferrer",
+      "cuenta": "",
+      "tipo": "Publicidad",
+      "visible": true
     },
     {
       "estrellas": 5,
       "texto": "",
       "nombre": "",
       "cuenta": "",
-      "tipo": "Restaurante"
+      "tipo": "Peluquería",
+      "visible": true
     },
     {
       "estrellas": 5,
       "texto": "",
       "nombre": "",
       "cuenta": "",
-      "tipo": "Inmobiliaria"
+      "tipo": "Academia",
+      "visible": true
     },
     {
       "estrellas": 5,
       "texto": "",
       "nombre": "",
       "cuenta": "",
-      "tipo": "Gimnasio"
+      "tipo": "Agencia",
+      "visible": true
     },
     {
       "estrellas": 5,
       "texto": "",
       "nombre": "",
       "cuenta": "",
-      "tipo": "Tienda"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Asesoría"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Marca personal"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Creador de contenido"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Peluquería"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Academia"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Agencia"
-    },
-    {
-      "estrellas": 5,
-      "texto": "",
-      "nombre": "",
-      "cuenta": "",
-      "tipo": "Taller"
+      "tipo": "Taller",
+      "visible": true
     }
   ]
 }
