@@ -656,6 +656,14 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .p2-resenas { display:inline-block; margin:12px 0 0; color:var(--tinta); text-decoration:none; font-size:15px; }
   .p2-resenas[hidden] { display:none; }
   .p2-est { color:#e0a100; letter-spacing:1px; }
+
+  /* reseñas en carrusel deslizable en el móvil (13/12) */
+  .res-desliza { display:none; }
+  @media (max-width:760px) {
+    .resenas { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding-bottom:10px; margin-left:-20px; margin-right:-20px; padding-left:20px; padding-right:20px; scroll-padding-left:20px; -webkit-overflow-scrolling:touch; }
+    .resenas .resena { flex:0 0 84%; scroll-snap-align:start; }
+    .res-desliza { display:block; font-size:13.5px; color:var(--suave); margin-top:6px; }
+  }
 </style>
 
 <style>
@@ -694,7 +702,8 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .cookies { top:auto !important; bottom:calc(var(--alto-barra, 0px) + 10px) !important; left:10px !important; right:10px !important; width:auto !important; max-width:420px !important; margin:0 auto !important; border:1px solid var(--regla) !important; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.25) !important; }
   @media (min-width:900px) {
     .p2 { padding:56px 0 72px; }
-    .p2 .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"eti vid" "h1 vid" "sub vid" "bot vid" "pre vid" "ver vid" "pie vid"; grid-template-rows:auto auto auto auto auto auto 1fr; max-width:1080px; text-align:left; justify-items:start; align-items:start; column-gap:72px; }
+    .p2 .ancho { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"eti vid" "h1 vid" "sub vid" "bot vid" "pre vid" "ver vid" "res vid" "pie vid" "req vid" "cor vid"; grid-template-rows:auto auto auto auto auto auto auto auto auto 1fr; max-width:1080px; text-align:left; justify-items:start; align-items:start; column-gap:72px; }
+    .p2-resenas { grid-area:res; } .p2-req { grid-area:req; } .p2 .al-correo { grid-area:cor; }
     .p2-eti { grid-area:eti; } .p2-h1 { grid-area:h1; font-size:clamp(48px,5.2vw,78px); margin:10px 0 16px; }
     .p2-sub { grid-area:sub; font-size:19px; max-width:38ch; margin-bottom:24px; }
     .p2-video { grid-area:vid; width:300px; align-self:center; }
@@ -751,7 +760,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <!-- RESEÑAS (se editan en editar-resenas.html) -->
   <section id="resenas" hidden>
     <div class="ancho rv">
-      <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p></header>
+      <header><h2>Lo que dicen los compradores</h2><p class="suave" id="resenas-media"></p><p class="res-desliza">Desliza para ver más →</p></header>
       <div class="resenas" id="resenas-lista"></div>
     </div>
   </section>
