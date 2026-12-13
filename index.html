@@ -622,6 +622,25 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .peg-es-n { font-weight:800; }
   .peg-es b { font-size:26px !important; }
   @media (max-width:420px) { .peg-es { min-width:96px; padding:5px 8px !important; } .peg-es b { font-size:23px !important; } .peg-fila .boton { font-size:14.5px !important; } }
+
+  /* === 13/12: banner de lanzamiento, cinta diagonal, aviso de pago y «al correo» === */
+  .banner-lanz { position:fixed; top:0; left:0; right:0; z-index:30; display:flex; align-items:center; justify-content:center; gap:10px; padding:9px 14px; background:var(--rojo); color:#fff; text-decoration:none; font-size:14.5px; line-height:1.25; text-align:center; box-shadow:0 2px 0 var(--tinta); }
+  .banner-lanz b { font-weight:750; }
+  .banner-lanz .bl-falta b { font-variant-numeric:tabular-nums; background:#fff; color:var(--rojo2); padding:1px 6px; border-radius:3px; white-space:nowrap; }
+  .banner-lanz .bl-ir { font-weight:750; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+  .banner-lanz .bl-fuego { font-size:18px; }
+  body.con-banner { padding-top:44px; }
+  @media (max-width:640px) { .banner-lanz { font-size:12.5px; padding:7px 10px; gap:6px; } .banner-lanz .bl-ir { display:none; } body.con-banner { padding-top:52px; } }
+  .precio { position:relative; }
+  .cinta-caja { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+  .cinta-lanz { position:absolute; top:38px; right:-40px; width:210px; transform:rotate(45deg); background:var(--rojo); color:#fff; text-align:center; font-size:13px; font-weight:800; letter-spacing:.03em; padding:6px 0; box-shadow:0 2px 0 var(--tinta); z-index:2; pointer-events:none; white-space:nowrap; text-transform:uppercase; }
+  .oferta .reloj b { color:var(--cta); }
+  .p2-req { font-size:14px; margin:8px 0 0; color:var(--tinta); }
+  .aviso-pago { max-width:760px; margin:14px auto 0; padding:14px 16px; border:1px dashed var(--suave); font-size:14.5px; line-height:1.5; background:var(--claro); }
+  .al-correo { display:inline-block; color:var(--tinta); font-size:15px; text-underline-offset:3px; }
+  .al-correo-caja { max-width:760px; margin:14px auto 0; text-align:center; }
+  .solo-movil { display:none; }
+  @media (max-width:760px) { .solo-movil { display:block; margin-top:14px; padding:12px 14px; border:2px solid var(--tinta); background:var(--claro); text-decoration:none; } }
 </style>
 
 <style>
@@ -669,6 +688,8 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 </style>
 </head>
 <body>
+<a class="banner-lanz" id="banner-lanz" href="#comprar" data-reloj-banner><span class="bl-fuego">🔥</span><span><b>Precio de lanzamiento</b> hasta el viernes 18/12 a las 23:59 · <span class="bl-falta">quedan <b data-reloj-corto>—</b></span></span><span class="bl-ir">Ver precios →</span></a>
+
 
 <header class="cab">
   <div class="ancho">
@@ -690,22 +711,23 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
       </div>
       <a class="boton p2-boton" href="#muestras" id="p2-ver">Ver reels hechos así</a>
-      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="#versiones"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="#versiones"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Pago único · sin cuotas · 14 días de garantía</p>
+      <div class="p2-precios"><a id="hero-completo" class="p2-pr co" href="#versiones"><span class="p2-sello">⭐ Recomendada</span><span class="p2-nom">Completo</span><b>69 €</b><small>Hace y publica</small></a><a id="hero-esencial" class="p2-pr es" href="#versiones"><span class="p2-nom">Esencial</span><b>39 €</b><small>Solo hace los vídeos</small></a></div><a class="p2-ver" href="#versiones">🔍 ¿Qué incluye cada una? <b>Compáralas ↓</b></a><p class="p2-pie">Sin mensualidades · tuyo para siempre · 14 días de garantía</p><p class="p2-req">✅ Funciona con tu <b>Claude Pro</b> (o superior) en <b>Windows o Mac</b>. Instalación guiada en 20-30 min.</p><a class="al-correo solo-movil" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-portada">📩 ¿Estás en el móvil? <b>Mándatelo al correo</b> y míralo luego en el ordenador</a>
     </div>
   </section>
 
-  <!-- 2. PRECIO DE LANZAMIENTO: primera tanda de 6 por versión. Tras cada venta, baja QUEDAN (abajo, en el script) con el número REAL. Al llegar a 0, sube el precio en Gumroad a 49/89 y cambia aquí los precios. -->
+  <!-- 2. PRECIO DE LANZAMIENTO con fecha límite REAL: termina el viernes 18/12/2026 a las 23:59 (hora de Madrid). El 19/12 hay que subir Gumroad a 49/89 y quitar este bloque (el script lo oculta solo al pasar la fecha). -->
   <section class="oferta" id="oferta">
     <div class="ancho">
       <div class="of-cab">
-        <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Solo 6 licencias por versión. Luego sube.</span></div>
+        <div><span class="etiqueta">Precio de lanzamiento</span><span class="of-tit">Termina el viernes 18 a las 23:59. Luego sube.</span></div>
+        <div class="reloj" data-reloj aria-label="Tiempo que queda del precio de lanzamiento"><div><b data-d>0</b><span>días</span></div><div><b data-h>00</b><span>horas</span></div><div><b data-m>00</b><span>min</span></div><div><b data-s>00</b><span>seg</span></div></div>
       </div>
       <div class="of-pack">
-        <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>89 €</b> <em>+20 €</em></span><span class="of-quedan">Quedan <b id="quedan-completo">2</b> de 6</span><span class="of-barra" data-total="6" data-id="completo"></span></a>
-        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b></span><span class="of-sube">⚠️ Al acabarse: <b>49 €</b> <em>+10 €</em></span><span class="of-quedan">Quedan <b id="quedan-esencial">4</b> de 6</span><span class="of-barra" data-total="6" data-id="esencial"></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Completo</span><span class="of-pre"><b>69 €</b></span><span class="of-sube">⚠️ Desde el sábado 19: <b>89 €</b> <em>+20 €</em></span></a>
+        <a class="of-item" href="#comprar"><span class="of-nom">Esencial</span><span class="of-pre"><b>39 €</b></span><span class="of-sube">⚠️ Desde el sábado 19: <b>49 €</b> <em>+10 €</em></span></a>
       </div>
       <div class="of-pie">
-        <p>Sin cuotas · Tuyo para siempre · Descarga al momento<br><a class="of-ver" href="#versiones">🔍 ¿Qué incluye cada versión?</a></p>
+        <p>Sin mensualidades · Tuyo para siempre · Descarga al momento<br><a class="of-ver" href="#versiones">🔍 ¿Qué incluye cada versión?</a></p>
         <a id="oferta-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 69 €</a>
       </div>
     </div>
@@ -939,25 +961,27 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <!-- 8. PRECIOS -->
   <section id="comprar" style="padding-top:0">
     <div class="ancho rv">
-      <div class="precios-cab"><h2>Dos versiones. Sin cuotas.</h2><p class="suave">Completo: hace, publica y responde. Esencial: solo hace. <a href="#versiones">Compáralas</a></p></div>
+      <div class="precios-cab"><h2>Dos versiones. Sin mensualidades.</h2><p class="suave">Completo: hace, publica y responde. Esencial: solo hace. <a href="#versiones">Compáralas</a></p></div>
       <div class="precios">
-        <div class="precio recomendada"><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Hace, publica y responde.</p>
+        <div class="precio recomendada"><span class="cinta-caja" data-cinta><span class="cinta-lanz">Hasta el 18/12</span></span><span class="sello">Recomendada</span><h3>Completo</h3><p class="suave peq para">Hace, publica y responde.</p>
           <div class="cifra">69 €</div>
-          <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>89 €</b> <em>+20 €</em></div>
+          <div class="of-sube peq-sube">⚠️ Desde el sábado 19: <b>89 €</b> <em>+20 €</em></div>
           <ul class="lista"><li>Todo lo de Esencial</li><li>Publicación en Instagram, YouTube y Facebook</li><li>Claude conecta tus cuentas contigo</li><li>Bot que responde comentarios</li><li>Vídeos en tanda</li><li>Métricas semanales</li></ul>
           <a id="precios-completo" class="boton" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Quiero mi piloto automático · 69 €</a>
-          <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
-        <div class="precio"><h3>Esencial</h3><p class="suave peq para">Solo hace los vídeos.</p>
+          <p class="bajo-boton">Sin mensualidades · Tuyo para siempre · Descarga al momento</p></div>
+        <div class="precio"><span class="cinta-caja" data-cinta><span class="cinta-lanz">Hasta el 18/12</span></span><h3>Esencial</h3><p class="suave peq para">Solo hace los vídeos.</p>
           <div class="cifra">39 €</div>
-          <div class="of-sube peq-sube">⚠️ Al acabarse las 6: <b>49 €</b> <em>+10 €</em></div>
+          <div class="of-sube peq-sube">⚠️ Desde el sábado 19: <b>49 €</b> <em>+10 €</em></div>
           <ul class="lista"><li>De una frase a un reel</li><li>Más de 35 estilos</li><li>Revisión y música propias</li><li>Guías por sectores</li><li>Windows y Mac</li></ul>
           <a id="precios-esencial" class="boton-2 ancho-total" data-comprar data-v="esencial" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial">Quiero la Esencial · 39 €</a>
-          <p class="bajo-boton">Sin cuotas · Tuyo para siempre · Descarga al momento</p></div>
+          <p class="bajo-boton">Sin mensualidades · Tuyo para siempre · Descarga al momento</p></div>
       </div>
       <p class="garantia-boton">✅ 14 días de garantía: si no te convence, te devolvemos el dinero.</p>
+      <p class="aviso-pago">🔒 <b>Al pulsar vas a Gumroad</b>, nuestra plataforma de cobro (la página está en inglés). Allí verás el precio sin IVA y el IVA aparte: <b>32,23 € + 6,77 € de IVA = 39 €</b> en la Esencial y <b>57,02 € + 11,97 € = 68,99 €</b> en la Completa. El archivo te llega al momento a tu correo.</p>
+      <p class="al-correo-caja"><a class="al-correo" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-precios">📩 <b>¿Ahora no puedes?</b> Mándatelo al correo: te enviamos la web, un vídeo de cómo se hace un reel y la lista de lo que necesitas. Gratis.</a></p>
       <!-- PRECIOS: 39 € / 69 € de lanzamiento; después 49 € / 89 €. -->
       <div class="consent"><b>Entrega inmediata y 14 días para devolverlo.</b> Es contenido digital y te llega al instante. Aunque ya lo hayas descargado, tienes 14 días desde la compra para pedirnos que te devolvamos el dinero. Además conservas tus derechos de conformidad.</div>
-      <p class="suave peq pie-precio">IVA incluido. Pagas en Gumroad. <a href="#terminos">Licencia y términos</a>.</p>
+      <p class="suave peq pie-precio">Precios con IVA incluido. Pagas en Gumroad. <a href="#terminos">Licencia y términos</a>.</p>
     </div>
   </section>
 
@@ -1036,7 +1060,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
     <a id="barra-completo" class="boton" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo"><span class="peg-rec">⭐ Recomendado</span><span class="peg-txt"><span class="peg-largo">Quiero mi piloto automático</span><span class="peg-corto">Mi piloto automático</span>&nbsp;· 69 €</span></a>
     <a id="barra-esencial" class="peg-es" href="https://gviamedia.gumroad.com/l/piloto-automatico-esencial" data-comprar data-v="esencial"><small>o solo vídeos</small><span class="peg-es-n">Esencial</span><b>39 €</b></a>
   </div>
-  <small id="peg-texto">Sin cuotas · Tuyo para siempre · quedan <b id="peg-quedan">2</b> de 6</small>
+  <small id="peg-texto">⏳ Precio de lanzamiento: termina en <b data-reloj-corto>—</b></small>
 </div>
 <div class="cookies" id="cookies" hidden>
   <p>🍪 Cookies de medición. <a href="#legal">Info</a></p>
@@ -1044,17 +1068,31 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 </div>
 
 <script>
-// ===== EL DUEÑO ACTUALIZA ESTO A MANO, CON LAS VENTAS REALES DE GUMROAD =====
-var QUEDAN = { esencial: 4, completo: 2 };
+// ===== FECHA LÍMITE REAL DEL PRECIO DE LANZAMIENTO: viernes 18/12/2026 a las 23:59:59 (Madrid, UTC+1) =====
+var FIN_LANZAMIENTO = new Date("2026-12-18T23:59:59+01:00").getTime();
 (function () {
-  ["esencial", "completo"].forEach(function (v) {
-    var n = document.getElementById("quedan-" + v); if (n) n.textContent = QUEDAN[v];
-    var b = document.querySelector('.of-barra[data-id="' + v + '"]'); if (!b) return;
-    for (var k = 0; k < +b.dataset.total; k++) { var i = document.createElement("i"); if (k < QUEDAN[v]) i.className = "on"; b.appendChild(i); }
-  });
+  function dos(n) { return (n < 10 ? "0" : "") + n; }
+  function pinta() {
+    var r = FIN_LANZAMIENTO - Date.now();
+    if (r <= 0) {
+      // Pasada la fecha: no se alarga nunca. Se oculta todo lo del lanzamiento.
+      document.querySelectorAll("#banner-lanz,#oferta,[data-cinta]").forEach(function (e) { e.style.display = "none"; });
+      document.body.classList.remove("con-banner");
+      var t = document.getElementById("peg-texto"); if (t) t.textContent = "Sin mensualidades · Tuyo para siempre";
+      return false;
+    }
+    var d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60;
+    document.querySelectorAll("[data-reloj]").forEach(function (c) {
+      c.querySelector("[data-d]").textContent = d; c.querySelector("[data-h]").textContent = dos(h);
+      c.querySelector("[data-m]").textContent = dos(m); c.querySelector("[data-s]").textContent = dos(s);
+    });
+    var corto = (d > 0 ? d + "d " : "") + dos(h) + "h " + dos(m) + "m " + dos(s) + "s";
+    document.querySelectorAll("[data-reloj-corto]").forEach(function (e) { e.textContent = corto; });
+    return true;
+  }
+  document.body.classList.add("con-banner");
+  if (pinta()) var iv = setInterval(function () { if (!pinta()) clearInterval(iv); }, 1000);
 })();
-// Barra fija: quedan X de 6 de la Completa
-(function () { var b = document.getElementById("peg-quedan"); if (b) b.textContent = QUEDAN.completo; })();
 
 // Reseñas: se pintan desde resenas.json. Solo cuentan las que tienen texto y nombre (reales, con permiso).
 (function () {
@@ -1108,6 +1146,17 @@ var QUEDAN = { esencial: 4, completo: 2 };
       try { if (window.clarity) { clarity("set", "boton_compra", a.id); clarity("event", "clic_" + a.id); } } catch (x) {}
       // Pequeña espera para que el evento salga antes de ir a Gumroad (no con Ctrl/Cmd o clic central).
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1 || a.target === "_blank") return;
+      e.preventDefault(); var ir = a.href; setTimeout(function () { location.href = ir; }, 300);
+    });
+  });
+
+  // «Mándatelo al correo»: Lead (para retargeting) sin contar como compra
+  document.querySelectorAll("a[data-lead]").forEach(function (a) {
+    var u = new URL(a.href); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString();
+    a.addEventListener("click", function (e) {
+      try { if (window.fbq) fbq("track", "Lead", { content_name: "guia-gratis", currency: "EUR", value: 0 }); } catch (x) {}
+      ev("clic_correo", { boton: a.id });
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
       e.preventDefault(); var ir = a.href; setTimeout(function () { location.href = ir; }, 300);
     });
   });
