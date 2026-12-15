@@ -321,6 +321,10 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 @media (prefers-reduced-motion:reduce){.tira-pista{animation:none}}
 @media (max-width:600px){.portada{padding-top:22px}.chips{margin-bottom:14px}.chips li{font-size:12px;padding:5px 10px}.portada h1{font-size:clamp(36px,10.5vw,56px)}.portada .sub{margin-bottom:14px}}
 @media (min-width:900px){.tira{display:none}}
+.incluye{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.incluye li{position:relative;padding-left:24px;font-size:15px;color:var(--texto);line-height:1.35}
+.incluye li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:600px){.tira img{width:84px;height:150px}.tira{margin-bottom:16px}}
 </style>
 
 </head>
@@ -341,14 +345,16 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <section class="portada" id="portada">
     <div class="ancho portada-grid">
       <div class="portada-txt">
-        <ul class="chips" aria-label="Lo esencial">
-          <li>Skill para Claude Code</li><li>Windows y Mac</li><li>Pago único</li>
-        </ul>
         <h1 id="p2-h1">Escribes una frase. Te llega el reel terminado.</h1>
         <p class="sub" id="p2-sub">Guion, voz, animación y subtítulos. <b>Y, si quieres, se publica solo.</b></p>
         <a class="tira" href="#muestras" aria-label="Ver reels hechos con la skill"><span class="tira-et">Hechos con la skill</span><span class="tira-pista"><img src="img/mini/e-sitcom3d.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-gym3d.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/datos-grafica.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-gato.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/historia-cocina.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-retro.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-restaurante3d.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-paises.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/lujo-salon.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-mecanica.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/animales.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-pop.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-viaje3d.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/clinica.webp" width="108" height="192" alt="" decoding="async"><img src="img/mini/e-sitcom3d.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-gym3d.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/datos-grafica.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-gato.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/historia-cocina.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-retro.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-restaurante3d.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-paises.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/lujo-salon.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-mecanica.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/animales.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-pop.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/e-viaje3d.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"><img src="img/mini/clinica.webp" width="108" height="192" alt="" aria-hidden="true" decoding="async"></span></a>
+        <ul class="incluye">
+          <li>Skill para Claude Code · Windows y Mac</li>
+          <li>Más de 35 estilos de vídeo, con música</li>
+          <li>Pago único · 14 días de garantía</li>
+        </ul>
         <a id="hero-completo" class="btn btn-grande" href="https://whop.com/checkout/plan_TgPAQNSF3l1uN" data-comprar data-v="completo">Quiero mi piloto automático · 39 €</a>
-        <p class="precio-linea"><s>69 €</s> <b>39 €</b> una vez. Publicación automática: +9,99 €, opcional.</p>
+        <p class="precio-linea"><s>69 €</s> <b>39 €</b> precio de Navidad. Necesitas Claude Pro o superior. Publicación automática: +9,99 €, opcional.</p>
         <a class="p2-resenas" id="p2-resenas" href="#resenas" hidden><span class="estrellas">★★★★★</span> <b id="p2-media"></b></a>
         <a class="btn-sec" href="#muestras" id="p2-ver">Ver reels hechos así</a>
       </div>
