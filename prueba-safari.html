@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba: salir del navegador de Instagram</title>
+<style>
+  body { margin:0; padding:24px 18px; background:#f4efe4; color:#17150f; font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p { margin:0 0 14px; }
+  .ua { font:12px/1.4 ui-monospace,Menlo,monospace; background:#fffdf8; border:1px solid #d2c9b5; padding:8px; border-radius:6px; word-break:break-all; }
+  a.b { display:block; margin:12px 0; padding:15px 14px; border-radius:10px; border:2px solid #17150f; background:#c6ff1a; color:#17150f; font-weight:800; text-decoration:none; text-align:center; }
+  a.b.s { background:#fffdf8; }
+  small { color:#5a554b; }
+</style>
+</head>
+<body>
+<h1>Prueba: salir de Instagram</h1>
+<p>Pulsa cada botón y apunta si se abre fuera de Instagram. No compra nada: abre la web normal.</p>
+<p><b>Estás en:</b> <span id="donde">—</span></p>
+<a class="b" id="ios-safari" href="#">1 · Abrir en Safari (iPhone)</a>
+<a class="b s" id="ios-chrome" href="#">2 · Abrir en Chrome (iPhone, si lo tienes)</a>
+<a class="b s" id="android" href="#">3 · Abrir en Chrome (Android)</a>
+<p><small>Navegador detectado:</small></p>
+<p class="ua" id="ua"></p>
+<script>
+  var destino = "gviamedia.github.io/piloto-automatico/?utm_source=prueba-safari";
+  var ua = navigator.userAgent;
+  document.getElementById("ua").textContent = ua;
+  document.getElementById("donde").textContent = /Instagram/i.test(ua) ? "navegador de Instagram" : /FBAN|FBAV|FB_IAB/i.test(ua) ? "navegador de Facebook" : "navegador normal";
+  document.getElementById("ios-safari").href = "x-safari-https://" + destino;
+  document.getElementById("ios-chrome").href = "googlechromes://" + destino;
+  document.getElementById("android").href = "intent://" + destino + "#Intent;scheme=https;package=com.android.chrome;end";
+</script>
+</body>
+</html>
