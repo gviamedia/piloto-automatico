@@ -173,7 +173,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 
   /* precios */
   .precios-cab { display:flex; justify-content:space-between; align-items:end; gap:16px 40px; flex-wrap:wrap; margin-bottom:36px; }
-  .precios { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--tinta); }
+  .precios { display:grid; grid-template-columns:1fr; max-width:620px; margin:0 auto; border:2px solid var(--tinta); }
   .precio { padding:34px 34px 36px; display:flex; flex-direction:column; }
   .precio + .precio { background:var(--tinta); color:var(--claro); }
   .precio + .precio .suave, .precio + .precio .despues { color:#bdb5a4; }
