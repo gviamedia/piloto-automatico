@@ -308,6 +308,11 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   /* Aparición al hacer scroll: solo el bloque de precio, una vez */
   .js .rv { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
   .js .rv.visto { opacity:1; transform:none; }
+.extra{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:18px 0 14px;padding:14px 16px;border:1px solid var(--linea);border-radius:12px;background:var(--capa2);cursor:pointer}
+.extra input{width:20px;height:20px;margin-top:2px;accent-color:var(--cta);flex:none}
+.extra b{display:block;color:var(--texto);margin-bottom:3px}
+.extra span{color:var(--suave);font-size:14px;line-height:1.45}
+.extra:has(input:checked){border-color:var(--cta)}
 </style>
 
 </head>
@@ -379,7 +384,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
           <p>Termina el martes 6 de enero a las 23:59. Desde el 7 de enero cuesta <b>69 €</b>.</p>
         </div>
         <div class="reloj" data-reloj aria-label="Tiempo que queda de la oferta"><div><b data-d>0</b><span>días</span></div><div><b data-h>00</b><span>horas</span></div><div><b data-m>00</b><span>min</span></div></div>
-        <a id="oferta-completo" class="btn" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Comprar por 39 €</a>
+        <a id="oferta-completo" class="btn" href="https://whop.com/checkout/plan_TgPAQNSF3l1uN" data-comprar data-v="completo">Comprar por 39 €</a>
       </div>
     </div>
   </section>
@@ -590,7 +595,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <!-- PRECIO -->
   <section class="bloque" id="comprar">
     <div class="ancho">
-      <header class="cab-sec centro"><h2>Una sola versión. Sin mensualidades.</h2><p>Crea tus reels de principio a fin. Si quieres que además se publiquen solos, lo añades al pagar por 9,99 €.</p></header>
+      <header class="cab-sec centro"><h2>Una sola versión. Sin mensualidades.</h2><p>Crea tus reels de principio a fin. Si quieres que además se publiquen solos, marca la casilla de la publicación automática (+9,99 €).</p></header>
       <div class="precio-caja rv">
         <span class="cinta-lanz" data-cinta>Precio de Navidad hasta el 6/1</span>
         <h3>Contenido en Piloto Automático</h3>
@@ -603,15 +608,15 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
           <li>Revisión automática antes de entregarte el vídeo</li>
           <li>Guías por sectores</li>
           <li>Windows y Mac</li>
-          <li><b>Extra opcional al pagar (+9,99 €):</b> publicación automática en Instagram, YouTube y Facebook, bot que responde comentarios y métricas semanales</li>
-        </ul>
-        <a id="precios-completo" class="btn btn-grande" data-comprar data-v="completo" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo">Comprar ahora · 39 €</a>
+          </ul>
+        <label class="extra"><input type="checkbox" id="con-extra"><span><b>Añadir publicación automática · +9,99 €</b>Se publica solo en Instagram, YouTube y Facebook, con bot que responde comentarios y métricas semanales.</span></label>
+        <a id="precios-completo" class="btn btn-grande" data-comprar data-v="completo" href="https://whop.com/checkout/plan_TgPAQNSF3l1uN">Comprar ahora · <span data-total>39 €</span></a>
         <p class="bajo-boton">Sin mensualidades. Tuyo para siempre. Descarga al momento.</p>
       </div>
       <div class="confianza">
         <div><b>14 días de garantía</b><span>Si no te convence, te devolvemos el dinero, aunque ya lo hayas descargado.</span></div>
         <div><b>Entrega al momento</b><span>Te llega a tu correo nada más pagar.</span></div>
-        <div><b>Pago seguro con Gumroad</b><span>Tarjeta o PayPal. Total: 39 € con IVA. Su página está en inglés: verás 32,23 € + 6,77 € de IVA. Pulsa «Pay» para pagar.</span></div>
+        <div><b>Pago seguro con Whop</b><span>Tarjeta, Apple Pay o Google Pay. Página en español y con el IVA ya incluido: pagas lo que ves.</span></div>
       </div>
       <p class="centro"><a class="al-correo" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-precios">¿Aún no lo tienes claro? <b>Recibe gratis una guía con todo lo que necesitas y 20 ideas de reels</b></a></p>
       <p class="nota centro">Precios con IVA incluido. Conservas tus derechos de conformidad. <a href="#terminos">Licencia y términos</a></p>
@@ -652,7 +657,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
       </div>
       <h2>Tu próximo reel empieza con una frase.</h2>
       <p>Hace los vídeos. Los publica. Responde. Windows y Mac.</p>
-      <a id="cierre-completo" class="btn btn-grande" href="https://gviamedia.gumroad.com/l/piloto-automatico-completo" data-comprar data-v="completo">Quiero mi piloto automático · 39 €</a>
+      <a id="cierre-completo" class="btn btn-grande" href="https://whop.com/checkout/plan_TgPAQNSF3l1uN" data-comprar data-v="completo">Quiero mi piloto automático · 39 €</a>
     </div>
   </section>
 
@@ -662,8 +667,8 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   <div class="ancho">
     <p><b>Vendedor:</b> GVIA Media · <a href="mailto:gvia.media@gmail.com">gvia.media@gmail.com</a></p>
     <p id="terminos"><a href="licencia.html">Términos de venta y licencia</a>. Resumen: uso comercial de tus vídeos para ti y tus clientes; prohibido revender o compartir la skill o la música suelta, y registrar la música en Content ID; entrega digital inmediata; 14 días desde la compra para desistir y recuperar el dinero; sin garantía de resultados.</p>
-    <p><b>Privacidad y cookies:</b> esta página usa el píxel de Meta (para medir los anuncios) y Microsoft Clarity (mapas de calor y grabaciones anónimas de la visita), que guardan cookies de medición. También usamos Cloudflare Web Analytics, que no usa cookies. Puedes bloquearlas o borrarlas desde los ajustes de tu navegador. El pago lo gestiona Gumroad según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
-    <p><b>Impuestos:</b> Gumroad actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
+    <p><b>Privacidad y cookies:</b> esta página usa el píxel de Meta (para medir los anuncios) y Microsoft Clarity (mapas de calor y grabaciones anónimas de la visita), que guardan cookies de medición. También usamos Cloudflare Web Analytics, que no usa cookies. Puedes bloquearlas o borrarlas desde los ajustes de tu navegador. El pago lo gestiona Whop según su política de privacidad. Solo usamos tu email para entregarte el producto y darte soporte.</p>
+    <p><b>Impuestos:</b> Whop actúa como vendedor de registro: cobra, declara y paga el IVA aplicable y te envía el recibo.</p>
     <p>Los fotogramas de estilos son de vídeos hechos con la skill. Las portadas de «Formatos que ya suman millones» son de cada cuenta y enlazan a su reel en Instagram. No afiliado a Anthropic, Meta, Instagram, Facebook, TikTok, YouTube, Google ni ElevenLabs. Claude y Claude Code son marcas de Anthropic. Versión 1, diciembre de 2026.</p>
   </div>
 </footer>
@@ -742,8 +747,8 @@ var FIN_LANZAMIENTO = new Date("2027-01-06T23:59:59+01:00").getTime();
   /* aviso de cookies desactivado (11/12): la info está en el pie */
   document.getElementById("ck-si").onclick = function () { try { localStorage.setItem(CLAVE, "1"); } catch (e) {} caja.hidden = true; };
 
-  // Pago en Gumroad (Esencial 39 €; la publicación automática se ofrece al pagar como extra de 9,99 €).
-  var PAGO = "https://gviamedia.gumroad.com/l/piloto-automatico-esencial";
+  // Pago en Whop (vendedor de registro, IVA incluido). Plan 1: 39 €. Plan 2: 48,99 € (con publicación automática).
+  var PLAN = { base: "plan_TgPAQNSF3l1uN", extra: "plan_MDLRbi0Zs2cA2" };
   var q = new URLSearchParams(location.search), utm = [];
   q.forEach(function (v, k) { if (/^utm_/i.test(k)) utm.push([k, v]); });
   // Cupón VUELVE20 (20 %) automático para quien vuelve otro día sin haber comprado
@@ -753,12 +758,30 @@ var FIN_LANZAMIENTO = new Date("2027-01-06T23:59:59+01:00").getTime();
     if (!primera) localStorage.setItem("pa-primera-visita", String(ahora));
     else if (ahora - primera > 6 * 3600 * 1000) vuelve = true;
   } catch (x) {}
+  var casilla = document.getElementById("con-extra");
+  function conExtra() { return !!(casilla && casilla.checked); }
+  function precio(a) { var p = extraEn(a) ? 48.99 : 39; return vuelve ? Math.round(p * 80) / 100 : p; }
+  function euros(n) { return n.toFixed(2).replace(".", ",").replace(",00", "") + " €"; }
   var botones = document.querySelectorAll("a[data-comprar][data-v]");
+  // La casilla solo cambia el botón que tiene al lado; el resto lleva siempre al de 39 €.
+  function extraEn(a) { return a.id === "precios-completo" && conExtra(); }
+  function enlaces() {
+    botones.forEach(function (a) {
+      var u = new URL("https://whop.com/checkout/" + (extraEn(a) ? PLAN.extra : PLAN.base));
+      if (vuelve) u.searchParams.set("promoCode", "VUELVE20");
+      utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+      a.href = u.toString();
+    });
+    document.querySelectorAll("[data-total]").forEach(function (t) { t.textContent = euros(conExtra() ? 48.99 : 39); });
+  }
+  enlaces();
+  if (casilla) casilla.addEventListener("change", function () {
+    enlaces(); ev("cambia_extra", { extra: conExtra() ? 1 : 0 });
+    try { if (window.clarity) clarity("event", conExtra() ? "marca_extra" : "quita_extra"); } catch (x) {}
+  });
   botones.forEach(function (a) {
-    var u = new URL(PAGO + (vuelve ? "/VUELVE20" : "")); u.searchParams.set("wanted", "true"); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
-    a.href = u.toString();
     a.addEventListener("click", function (e) {
-      var v = "completo", valor = vuelve ? 31.2 : 39;
+      var v = extraEn(a) ? "completo-extra" : "completo", valor = precio(a);
       // InitiateCheckout una sola vez por visita (doble clic, volver atrás y pulsar otra vez…)
       var ya = window.__ic; try { ya = ya || sessionStorage.getItem("ic-enviado"); } catch (x) {}
       if (!ya) {
