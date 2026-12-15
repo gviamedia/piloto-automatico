@@ -1152,6 +1152,7 @@ var FIN_LANZAMIENTO = new Date("2027-01-06T23:59:59+01:00").getTime();
   } catch (x) {}
   var botones = document.querySelectorAll("a[data-comprar][data-v]");
   botones.forEach(function (a) {
+    if (!/^https:/.test(HOTMART)) return; // sin enlace de Hotmart: se queda el de reserva
     var u = new URL(HOTMART); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
     var c = q.get("utm_content"), so = q.get("utm_source"); if (c) u.searchParams.set("sck", c); if (so) u.searchParams.set("src", so);
     if (vuelve) u.searchParams.set("offDiscount", "VUELVE20");
