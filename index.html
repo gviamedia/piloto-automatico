@@ -104,6 +104,10 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
   .sub { font-size:18px; color:var(--suave); margin:20px 0 28px; max-width:36ch; line-height:1.45; }
   .sub b { color:var(--texto); font-weight:600; }
   .precio-linea { font-size:14px; color:var(--suave); margin:12px 0 0; }
+  .precio-linea b { color:var(--texto); }
+  s { color:#7c7d84; text-decoration-thickness:1.5px; }
+  .cifra s { display:block; font-size:24px; font-weight:600; letter-spacing:-.01em; margin-bottom:4px; color:#7c7d84; }
+  .aviso s { color:#8b8c93; font-weight:400; }
   .p2-resenas { margin-top:14px; font-size:14.5px; text-decoration:none; color:var(--texto); }
   .p2-resenas .estrellas { color:#ffc531; letter-spacing:1px; }
   #p2-ver { margin-top:22px; }
@@ -308,7 +312,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 
 </head>
 <body>
-<a class="aviso" id="banner-lanz" href="#comprar" data-reloj-banner data-a-precios><span class="av-punto" aria-hidden="true"></span><span><b>Oferta de Navidad:</b> 39 €<span class="av-largo"> hasta el 6 de enero</span><span class="bl-falta"> · quedan <b data-reloj-corto>—</b></span></span></a>
+<a class="aviso" id="banner-lanz" href="#comprar" data-reloj-banner data-a-precios><span class="av-punto" aria-hidden="true"></span><span><b>Oferta de Navidad:</b> <s>69 €</s> 39 €<span class="av-largo"> hasta el 6 de enero</span><span class="bl-falta"> · quedan <b data-reloj-corto>—</b></span></span></a>
 
 <header class="cab">
   <div class="ancho cab-fila">
@@ -330,7 +334,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <h1 id="p2-h1">Escribes una frase. Te llega el reel terminado.</h1>
         <p class="sub" id="p2-sub">Guion, voz, animación y subtítulos. <b>Y, si quieres, se publica solo.</b></p>
         <a id="hero-completo" class="btn btn-grande" href="#comprar" data-a-precios>Quiero mi piloto automático · 39 €</a>
-        <p class="precio-linea">39 € una vez. Publicación automática: +9,99 €, opcional.</p>
+        <p class="precio-linea"><s>69 €</s> <b>39 €</b> una vez. Publicación automática: +9,99 €, opcional.</p>
         <a class="p2-resenas" id="p2-resenas" href="#resenas" hidden><span class="estrellas">★★★★★</span> <b id="p2-media"></b></a>
         <a class="btn-sec" href="#muestras" id="p2-ver">Ver reels hechos así</a>
       </div>
@@ -590,7 +594,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
       <div class="precio-caja rv">
         <span class="cinta-lanz" data-cinta>Precio de Navidad hasta el 6/1</span>
         <h3>Contenido en Piloto Automático</h3>
-        <div class="cifra">39 €</div>
+        <div class="cifra"><s>69 €</s>39 €</div>
         <p class="of-sube">Desde el 7 de enero: 69 €</p>
         <ul class="lista si">
           <li>De una frase a un reel terminado</li>
