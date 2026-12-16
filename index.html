@@ -386,7 +386,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
     <div class="ancho portada-pie">
       <p>✓ Funciona con tu <b>Claude Pro</b> o superior. Instalación guiada en 20-30 min.</p>
       <p>✓ 14 días de garantía. Sin mensualidades.</p>
-      <a class="al-correo" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-portada">¿Estás en el móvil? <b>Recibe gratis la guía en tu correo</b> y míralo luego en el ordenador.</a>
+      <a class="al-correo" href="guia-primer-reel.pdf" download data-lead id="lead-portada">¿Estás en el móvil? <b>Descarga gratis la guía en PDF</b> y míralo luego en el ordenador.</a>
     </div>
   </section>
 
@@ -633,7 +633,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
         <div><b>Entrega al momento</b><span>Te llega a tu correo nada más pagar.</span></div>
         <div><b>Pago seguro con Whop</b><span>Tarjeta, Apple Pay o Google Pay. Página en español y con el IVA ya incluido: pagas lo que ves.</span></div>
       </div>
-      <p class="centro"><a class="al-correo" href="https://gviamedia.gumroad.com/l/piloto-automatico-guia?wanted=true" data-lead id="lead-precios">¿Aún no lo tienes claro? <b>Recibe gratis una guía con todo lo que necesitas y 20 ideas de reels</b></a></p>
+      <p class="centro"><a class="al-correo" href="guia-primer-reel.pdf" download data-lead id="lead-precios">¿Aún no lo tienes claro? <b>Descarga gratis una guía con todo lo que necesitas y 20 ideas de reels</b> (PDF)</a></p>
       <p class="nota centro">Precios con IVA incluido. Conservas tus derechos de conformidad. <a href="#terminos">Licencia y términos</a></p>
     </div>
   </section>
@@ -819,7 +819,7 @@ var FIN_LANZAMIENTO = new Date("2027-01-06T23:59:59+01:00").getTime();
     });
   });
 
-  // «Mándatelo al correo»: Lead (para retargeting) sin contar como compra
+  // Guía gratis en PDF (desde el 16/12 sin Gumroad): Lead (para retargeting) sin contar como compra
   document.querySelectorAll("a[data-lead]").forEach(function (a) {
     var u = new URL(a.href); utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); }); a.href = u.toString();
     a.addEventListener("click", function (e) {
