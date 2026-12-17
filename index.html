@@ -29,12 +29,14 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"
 fbq("init","1486383586759122");
 fbq("track","PageView");
 fbq("track","ViewContent",{content_name:"Contenido en Piloto Automático",content_category:"skill",content_ids:["piloto-automatico"],content_type:"product",currency:"EUR",value:29});
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqwyj83oj1");
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}if(l.readyState==="complete")setTimeout(go,1500);else c.addEventListener("load",function(){setTimeout(go,1500);});})(window,document,"clarity","script","zqwyj83oj1");
 clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet"></noscript>
 <meta name="theme-color" content="#000000">
 <style>
   :root {
@@ -374,7 +376,7 @@ clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
               </ul>
               <p>Así trabajo, en 49 segundos:</p>
               <div class="video">
-                <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Así se hace un reel con la skill"></video>
+                <video id="anuncio" src="anuncio.mp4" poster="img/anuncio-poster.webp" muted loop playsinline preload="none" aria-label="Así se hace un reel con la skill"></video>
                 <button type="button" class="sonido" id="sonido" aria-label="Activar el sonido">🔊 Con sonido</button>
               </div>
             </div>
